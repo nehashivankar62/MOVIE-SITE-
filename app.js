@@ -1,55 +1,53 @@
 document.addEventListener('DOMContentLoaded', function () {
     const button = document.querySelector('.comment-form button');
     const textarea = document.querySelector('.comment-form textarea');
-    const communitySection = document.querySelector('.community-section');
+    const commentForm = document.querySelector('.comment-form');
 
-    if (!button || !textarea || !communitySection) return;
+    if (!button || !textarea || !commentForm) return;
 
     const API_URL = 'https://e05ec91e-b1e7-450f-8d03-764316aa2849.gateway.boltic.app/record';
 
-    // Create posts container and insert after the comment form
+    // Create posts container and insert right after the comment form
     const postsContainer = document.createElement('div');
-    postsContainer.className = 'posts-container';
-    postsContainer.style.cssText = 'margin-top: 3rem;';
-    communitySection.appendChild(postsContainer);
+    postsContainer.style.cssText = 'margin-top: 2rem;';
+    commentForm.parentNode.insertBefore(postsContainer, commentForm.nextSibling);
 
     function renderPost(text) {
         const post = document.createElement('div');
-        post.style.cssText = `
-            border-top: 1px solid rgba(255,255,255,0.08);
-            padding: 1.5rem 0;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 300;
-            line-height: 1.7;
-            opacity: 0.85;
-        `;
+        post.style.cssText = [
+            'border-top: 1px solid rgba(255,255,255,0.15)',
+            'padding: 1.2rem 0',
+            'font-family: Inter, sans-serif',
+            'font-size: 1rem',
+            'font-weight: 300',
+            'line-height: 1.7',
+            'color: inherit',
+            'opacity: 0.85',
+            'word-break: break-word'
+        ].join(';');
         post.textContent = text;
         postsContainer.appendChild(post);
     }
 
     // Fetch existing posts
-    async function loadPosts() {
-        try {
-            const res = await fetch(API_URL);
-            if (!res.ok) return;
-            const data = await res.json();
-            const records = data.data || data.records || data || [];
-            const list = Array.isArray(records) ? records : [];
+    fetch(API_URL)
+        .then(r => r.json())
+        .then(data => {
+            const list = data.data || data.records || (Array.isArray(data) ? data : []);
             list.forEach(item => {
-                const text = item.post_decoded || item.fields?.post_decoded;
+                const text = item.post_decoded || (item.fields && item.fields.post_decoded);
                 if (text) renderPost(text);
             });
-        } catch (e) {
-            // silently fail — posts just won't load
-        }
-    }
-
-    loadPosts();
+        })
+        .catch(() => {});
 
     button.addEventListener('click', async function () {
         const text = textarea.value.trim();
         if (!text) return;
+
+        // Render immediately — don't wait for API
+        renderPost(text);
+        textarea.value = '';
 
         button.disabled = true;
         button.textContent = 'POSTING...';
@@ -60,21 +58,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ post_decoded: text })
             });
-
-            if (response.ok) {
-                renderPost(text);
-                textarea.value = '';
-                button.textContent = 'POSTED ✓';
-                setTimeout(() => {
-                    button.textContent = 'POST';
-                    button.disabled = false;
-                }, 2000);
-            } else {
-                throw new Error('Failed');
-            }
+            button.textContent = response.ok ? 'POSTED ✓' : 'ERROR — TRY AGAIN';
         } catch (err) {
             button.textContent = 'ERROR — TRY AGAIN';
-            button.disabled = false;
         }
+
+        setTimeout(() => {
+            button.textContent = 'POST';
+            button.disabled = false;
+        }, 2000);
     });
 });
