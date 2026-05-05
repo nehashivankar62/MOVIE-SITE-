@@ -1,35 +1,28 @@
 document.addEventListener('DOMContentLoaded', function () {
     const button = document.querySelector('.comment-form button');
     const textarea = document.querySelector('.comment-form textarea');
-    const commentForm = document.querySelector('.comment-form');
+    const postsList = document.getElementById('posts-list');
 
-    if (!button || !textarea || !commentForm) return;
+    if (!button || !textarea || !postsList) return;
 
     const API_URL = 'https://e05ec91e-b1e7-450f-8d03-764316aa2849.gateway.boltic.app/record';
 
-    // Create posts container and insert right after the comment form
-    const postsContainer = document.createElement('div');
-    postsContainer.style.cssText = 'margin-top: 2rem;';
-    commentForm.parentNode.insertBefore(postsContainer, commentForm.nextSibling);
-
     function renderPost(text) {
         const post = document.createElement('div');
-        post.style.cssText = [
-            'border-top: 1px solid rgba(255,255,255,0.15)',
-            'padding: 1.2rem 0',
-            'font-family: Inter, sans-serif',
-            'font-size: 1rem',
-            'font-weight: 300',
-            'line-height: 1.7',
-            'color: inherit',
-            'opacity: 0.85',
-            'word-break: break-word'
-        ].join(';');
+        post.style.borderTop = '1px solid rgba(255,255,255,0.15)';
+        post.style.padding = '1.2rem 0';
+        post.style.fontFamily = 'Inter, sans-serif';
+        post.style.fontSize = '1rem';
+        post.style.fontWeight = '300';
+        post.style.lineHeight = '1.7';
+        post.style.color = '#f0e8d8';
+        post.style.opacity = '0.9';
+        post.style.wordBreak = 'break-word';
         post.textContent = text;
-        postsContainer.appendChild(post);
+        postsList.appendChild(post);
     }
 
-    // Fetch existing posts
+    // Load existing posts
     fetch(API_URL)
         .then(r => r.json())
         .then(data => {
@@ -45,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const text = textarea.value.trim();
         if (!text) return;
 
-        // Render immediately — don't wait for API
+        // Render immediately
         renderPost(text);
         textarea.value = '';
 
@@ -58,9 +51,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ post_decoded: text })
             });
-            button.textContent = response.ok ? 'POSTED ✓' : 'ERROR — TRY AGAIN';
+            button.textContent = response.ok ? 'POSTED ✓' : 'ERROR';
         } catch (err) {
-            button.textContent = 'ERROR — TRY AGAIN';
+            button.textContent = 'ERROR';
         }
 
         setTimeout(() => {
