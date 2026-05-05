@@ -7,13 +7,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const API_URL = 'https://e05ec91e-b1e7-450f-8d03-764316aa2849.gateway.boltic.app/record';
 
-    // Create posts container and insert before the community-section
+    // Create posts container and insert after the comment form
     const postsContainer = document.createElement('div');
     postsContainer.className = 'posts-container';
-    postsContainer.style.cssText = 'max-width: 800px; margin: 0 auto 4rem auto; padding: 0 2rem;';
-    communitySection.parentNode.insertBefore(postsContainer, communitySection);
+    postsContainer.style.cssText = 'margin-top: 3rem;';
+    communitySection.appendChild(postsContainer);
 
-    function renderPost(text, prepend = false) {
+    function renderPost(text) {
         const post = document.createElement('div');
         post.style.cssText = `
             border-top: 1px solid rgba(255,255,255,0.08);
@@ -25,11 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
             opacity: 0.85;
         `;
         post.textContent = text;
-        if (prepend && postsContainer.firstChild) {
-            postsContainer.insertBefore(post, postsContainer.firstChild);
-        } else {
-            postsContainer.appendChild(post);
-        }
+        postsContainer.appendChild(post);
     }
 
     // Fetch existing posts
@@ -66,7 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             if (response.ok) {
-                renderPost(text, true);
+                renderPost(text);
                 textarea.value = '';
                 button.textContent = 'POSTED ✓';
                 setTimeout(() => {
