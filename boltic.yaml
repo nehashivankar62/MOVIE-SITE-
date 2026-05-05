@@ -53,12 +53,16 @@
 # ============================================================================
 
 app: movie-site
-build:
-    builtin: dockerfile
-    ignorefile: .gitignore
-language: nodejs/24
 region: asia-south1
+entrypoint: "index.js"
+build:
+    builtin: nodejs
+    ignorefile: .gitignore
 serverlessConfig:
+    PortMap:
+        - Name: "http"
+          Port: 8080
+          Protocol: "http"
     Scaling:
         AutoStop: false
         Min: 1
