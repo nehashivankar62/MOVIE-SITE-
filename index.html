@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineArchive | The Community Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        .home-hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 4rem;
+        }
+        .home-hero h1 {
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.85;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+        }
+        .home-hero .meta-info {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3rem;
+            margin-top: 2rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CineArchive</div>
+        <div class="nav-links">
+            <a href="index.html">Library</a>
+            <a href="#">Decoded</a>
+            <a href="#">Community</a>
+        </div>
+    </nav>
+
+    <main class="archive-container">
+        <header class="home-hero">
+            <h1>THE<br>COMMUNITY<br>ARCHIVE</h1>
+            <div class="meta-info">DECODING CINEMATIC VISUAL SYSTEMS</div>
+        </header>
+
+        <section class="archive-header" style="border: none; margin-bottom: 2rem;">
+            <div class="archive-filters">
+                <div class="filter-item active">All</div>
+                <div class="filter-item">Romantic</div>
+                <div class="filter-item">Comedy</div>
+                <div class="filter-item">Drama</div>
+                <div class="filter-item">Horror</div>
+                <div class="filter-item">Romance</div>
+                <div class="filter-item">Sci-Fi</div>
+                <div class="filter-item">Fantasy</div>
+                <div class="filter-item">Thriller</div>
+                <div class="filter-item">Action</div>
+            </div>
+        </section>
+
+        <section class="movie-list">
+            <!-- Fallen Angels -->
+            <a href="fallen-angels.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/4/5/4/8/9/45489-fallen-angels-0-500-0-750-crop.jpg?v=26d8dd7207" alt="Fallen Angels" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">NOCTURNAL NEON // DECODED</div>
+                    <h2>Fallen<br>Angels</h2>
+                    <div class="meta">Wong Kar-wai // 1995</div>
+                </div>
+            </a>
+
+            <!-- Grand Budapest -->
+            <a href="grand-budapest.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/9/5/1/1/3/95113-the-grand-budapest-hotel-0-500-0-750-crop.jpg?v=6ac71cf4ba" alt="The Grand Budapest Hotel" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">PASTEL SYMMETRY // DECODED</div>
+                    <h2>The Grand<br>Budapest Hotel</h2>
+                    <div class="meta">Wes Anderson // 2014</div>
+                </div>
+            </a>
+
+            <!-- The Matrix -->
+            <a href="matrix.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe" alt="The Matrix" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">CYBERPUNK CODE // DECODED</div>
+                    <h2>The<br>Matrix</h2>
+                    <div class="meta">The Wachowskis // 1999</div>
+                </div>
+            </a>
+
+            <!-- Parasite -->
+            <a href="parasite.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-500-0-750-crop.jpg?v=8f5653f710" alt="Parasite" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">ARCHITECTURAL CLASS // DECODED</div>
+                    <h2>Parasite</h2>
+                    <div class="meta">Bong Joon-ho // 2019</div>
+                </div>
+            </a>
+
+            <!-- Dune -->
+            <a href="dune.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-500-0-750-crop.jpg?v=49eed12751" alt="Dune" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">MONUMENTAL DESERT // DECODED</div>
+                    <h2>Dune</h2>
+                    <div class="meta">Denis Villeneuve // 2021</div>
+                </div>
+            </a>
+
+            <!-- Moonlight -->
+            <a href="moonlight.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/sm/upload/90/gn/c7/9k/qAwFbszz0kRyTuXmMeKQZCX3Q2O-0-500-0-750-crop.jpg?v=192bde15c6" alt="Moonlight" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">POETIC GRADIENT // DECODED</div>
+                    <h2>Moonlight</h2>
+                    <div class="meta">Barry Jenkins // 2016</div>
+                </div>
+            </a>
+            <!-- In the Mood for Love -->
+            <a href="in-the-mood-for-love.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/sm/upload/g1/7l/2j/qk/tSRdvZY1waXrTeMqeLBmq9IRs08-0-500-0-750-crop.jpg?v=938633fc19" alt="In the Mood for Love" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">TENDER LONGING // DECODED</div>
+                    <h2>In the Mood<br>for Love</h2>
+                    <div class="meta">Wong Kar-wai // 2000</div>
+                </div>
+            </a>
+
+            <!-- Chungking Express -->
+            <a href="chungking-express.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/4/5/6/0/2/45602-chungking-express-0-500-0-750-crop.jpg?v=9475abb05b" alt="Chungking Express" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">URBAN LONELINESS // DECODED</div>
+                    <h2>Chungking<br>Express</h2>
+                    <div class="meta">Wong Kar-wai // 1994</div>
+                </div>
+            </a>
+
+            <!-- Happy Together -->
+            <a href="happy-together.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/sm/upload/4w/sy/nq/o5/qrpUybe97xNRYk63TryiwbItoAV-0-500-0-750-crop.jpg?v=064ed91055" alt="Happy Together" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">TURBULENT LOVE // DECODED</div>
+                    <h2>Happy<br>Together</h2>
+                    <div class="meta">Wong Kar-wai // 1997</div>
+                </div>
+            </a>
+
+            <!-- Days of Being Wild -->
+            <a href="days-of-being-wild.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/4/0/4/3/4/40434-days-of-being-wild-0-500-0-750-crop.jpg?v=6d9f15154f" alt="Days of Being Wild" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">RESTLESS YOUTH // DECODED</div>
+                    <h2>Days of<br>Being Wild</h2>
+                    <div class="meta">Wong Kar-wai // 1990</div>
+                </div>
+            </a>
+
+            <!-- 2046 -->
+            <a href="2046.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/5/1/3/0/8/51308-2046-0-500-0-750-crop.jpg?v=52246d30bc" alt="2046" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">MEMORY & TIME // DECODED</div>
+                    <h2>2046</h2>
+                    <div class="meta">Wong Kar-wai // 2004</div>
+                </div>
+            </a>
+
+            <!-- The Grandmaster -->
+            <a href="the-grandmaster.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/2/0/3/3/6/20336-the-grandmaster-0-500-0-750-crop.jpg?v=5042364bc8" alt="The Grandmaster" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">MARTIAL ELEGANCE // DECODED</div>
+                    <h2>The<br>Grandmaster</h2>
+                    <div class="meta">Wong Kar-wai // 2013</div>
+                </div>
+            </a>
+
+            <!-- Ashes of Time -->
+            <a href="ashes-of-time.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/2/4/2/2/8/24228-ashes-of-time-0-500-0-750-crop.jpg?v=da5ad3b6da" alt="Ashes of Time" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">DESERT MYTH // DECODED</div>
+                    <h2>Ashes of<br>Time</h2>
+                    <div class="meta">Wong Kar-wai // 1994</div>
+                </div>
+            </a>
+
+            <!-- As Tears Go By -->
+            <a href="as-tears-go-by.html" class="movie-card">
+                <img src="https://a.ltrbxd.com/resized/film-poster/3/6/9/7/5/36975-as-tears-go-by-0-500-0-750-crop.jpg?v=69fb90b74c" alt="As Tears Go By" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">TRIAD NOIR // DECODED</div>
+                    <h2>As Tears<br>Go By</h2>
+                    <div class="meta">Wong Kar-wai // 1988</div>
+                </div>
+            </a>
+        </section>
+    </main>
+
+    <footer style="padding: 4rem 2rem; border-top: 1px solid var(--border-color); margin-top: 8rem; text-align: center; font-family: 'JetBrains Mono'; font-size: 0.7rem; opacity: 0.5;">
+        CINEARCHIVE // A COMMUNITY MUSEUM OF CINEMA // 2026
+    </footer>
+</body>
+</html>

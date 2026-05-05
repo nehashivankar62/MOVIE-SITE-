@@ -1,0 +1,373 @@
+/* GLOBAL STYLES & RESET */
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #e0e0e0;
+    --accent-color: #ffffff;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Playfair Display', serif;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* NAVIGATION */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.8), transparent);
+    backdrop-filter: blur(5px);
+}
+
+.logo {
+    font-weight: 800;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    opacity: 0.6;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+/* EDITORIAL LAYOUT UTILITIES */
+.editorial-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10vh 2rem;
+    position: relative;
+}
+
+.text-column {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.full-bleed {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.full-bleed img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.image-break {
+    width: 100%;
+    max-width: 1200px;
+    margin: 6rem auto;
+    display: block;
+    position: relative;
+}
+
+.image-break img {
+    width: 100%;
+    height: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.side-image {
+    position: absolute;
+    width: 400px;
+    z-index: -1;
+    opacity: 0.4;
+}
+
+.side-image.left {
+    left: -100px;
+}
+
+.side-image.right {
+    right: -100px;
+}
+
+.side-image img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(0.5) contrast(1.2);
+    transition: all 0.5s ease;
+}
+
+.side-image img:hover {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+.image-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    margin-top: 1rem;
+    opacity: 0.5;
+}
+
+/* HOME PAGE - ARCHIVE LAYOUT */
+.archive-container {
+    padding: 8rem 2rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.archive-header {
+    margin-bottom: 4rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+}
+
+.archive-header h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin-bottom: 1rem;
+}
+
+.archive-filters {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    flex-wrap: wrap;
+}
+
+.filter-item {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-item:hover, .filter-item.active {
+    background: white;
+    color: black;
+}
+
+/* MOVIE GRID/LIST */
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.movie-card {
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.movie-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 1.5rem;
+    transition: opacity 0.3s ease;
+}
+
+.movie-card:hover .movie-poster {
+    opacity: 0.85;
+}
+
+.movie-card .vibe-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+.movie-card h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1rem;
+    word-break: break-word;
+}
+
+.movie-card .meta {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-bottom: 2rem;
+}
+
+.movie-card .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto;
+}
+
+.movie-card .director {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.movie-card .year {
+    font-family: monospace;
+    opacity: 0.5;
+}
+
+/* SHARED COMPONENTS FOR MOVIE PAGES */
+.section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.6;
+    display: block;
+}
+
+.content-section {
+    padding: 8rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* COMMUNITY SECTION */
+.community-section {
+    margin-top: 10vh;
+    padding: 5vw;
+    background: rgba(255, 255, 255, 0.02);
+    border-top: 1px solid var(--border-color);
+}
+
+.comment-form {
+    margin-bottom: 4rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.comment-form textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 1.5rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 150px;
+    margin-bottom: 1rem;
+}
+
+.comment-form button {
+    background: white;
+    color: black;
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.comment-item {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 1rem;
+}
+
+.comment-body {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .archive-header h1 {
+        font-size: 2.5rem;
+    }
+    .nav-links {
+        display: none;
+    }
+    .movie-card {
+        min-height: 350px;
+    }
+    .side-image {
+        display: none;
+    }
+    .full-bleed {
+        width: 100%;
+        margin: 2rem 0;
+    }
+}
