@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const API_URL = 'https://e05ec91e-b1e7-450f-8d03-764316aa2849.gateway.boltic.app/record';
 
+    // Derive movie slug from current page filename e.g. "fallen-angels"
+    const movieSlug = window.location.pathname.split('/').pop().replace('.html', '') || 'index';
+
     function renderPost(text) {
         const post = document.createElement('div');
         post.style.borderTop = '1px solid rgba(255,255,255,0.15)';
@@ -22,14 +25,16 @@ document.addEventListener('DOMContentLoaded', function () {
         postsList.appendChild(post);
     }
 
-    // Load existing posts
+    // Load posts filtered to this movie
     fetch(API_URL)
         .then(r => r.json())
         .then(data => {
             const list = data.data || data.records || (Array.isArray(data) ? data : []);
             list.forEach(item => {
                 const text = item.post_decoded || (item.fields && item.fields.post_decoded);
-                if (text) renderPost(text);
+                const movie = item.movie || (item.fields && item.fields.movie);
+                // Show only posts tagged to this movie (or untagged legacy posts are skipped)
+                if (text && movie === movieSlug) renderPost(text);
             });
         })
         .catch(() => {});
@@ -49,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const response = await fetch(API_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ post_decoded: text })
+                body: JSON.stringify({ post_decoded: text, movie: movieSlug })
             });
             button.textContent = response.ok ? 'POSTED ✓' : 'ERROR';
         } catch (err) {
