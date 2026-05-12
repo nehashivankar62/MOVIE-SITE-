@@ -56,7 +56,7 @@ app: movie-site
 region: asia-south1
 entrypoint: "index.js"
 build:
-    builtin: nodejs
+    builtin: dockerfile
 serverlessConfig:
     PortMap:
         - Name: "http"
