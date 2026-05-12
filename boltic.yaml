@@ -55,9 +55,6 @@
 app: movie-site
 region: asia-south1
 entrypoint: "index.js"
-build:
-    builtin: nodejs
-    ignorefile: .gitignore
 serverlessConfig:
     PortMap:
         - Name: "http"
