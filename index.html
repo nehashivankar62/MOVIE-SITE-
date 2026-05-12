@@ -33,11 +33,31 @@
             opacity: 0.5;
         }
         .movie-card[hidden] { display: none; }
+        .search-wrap { position: relative; }
+        #search-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            color: #e0e0e0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15rem;
+            padding: 0.4rem 0.2rem;
+            width: 220px;
+            outline: none;
+            text-transform: uppercase;
+            transition: border-color 0.3s;
+        }
+        #search-input::placeholder { opacity: 0.4; }
+        #search-input:focus { border-bottom-color: rgba(255,255,255,0.8); }
     </style>
 </head>
 <body>
     <nav>
         <div class="logo">CineArchive</div>
+        <div class="search-wrap">
+            <input type="text" id="search-input" placeholder="SEARCH ARCHIVE..." autocomplete="off">
+        </div>
     </nav>
 
     <main class="archive-container">
@@ -580,23 +600,36 @@
     <script>
         const filters = document.querySelectorAll('.filter-item');
         const cards = document.querySelectorAll('.movie-card');
+        const searchInput = document.getElementById('search-input');
+
+        let activeFilter = 'all';
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            cards.forEach(card => {
+                const genres = (card.dataset.genres || '').split(' ');
+                const title = card.querySelector('h2').textContent.toLowerCase();
+                const meta = card.querySelector('.meta').textContent.toLowerCase();
+                const matchesGenre = activeFilter === 'all' || genres.includes(activeFilter);
+                const matchesSearch = !query || title.includes(query) || meta.includes(query);
+                if (matchesGenre && matchesSearch) {
+                    card.removeAttribute('hidden');
+                } else {
+                    card.setAttribute('hidden', '');
+                }
+            });
+        }
 
         filters.forEach(btn => {
             btn.addEventListener('click', () => {
                 filters.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-
-                const selected = btn.dataset.filter;
-                cards.forEach(card => {
-                    const genres = (card.dataset.genres || '').split(' ');
-                    if (selected === 'all' || genres.includes(selected)) {
-                        card.removeAttribute('hidden');
-                    } else {
-                        card.setAttribute('hidden', '');
-                    }
-                });
+                activeFilter = btn.dataset.filter;
+                applyFilters();
             });
         });
+
+        searchInput.addEventListener('input', applyFilters);
     </script>
 </body>
 </html>
