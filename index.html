@@ -32,6 +32,7 @@
             margin-top: 2rem;
             opacity: 0.5;
         }
+        .movie-card[hidden] { display: none; }
     </style>
 </head>
 <body>
@@ -52,22 +53,22 @@
 
         <section class="archive-header" style="border: none; margin-bottom: 2rem;">
             <div class="archive-filters">
-                <div class="filter-item active">All</div>
-                <div class="filter-item">Romantic</div>
-                <div class="filter-item">Comedy</div>
-                <div class="filter-item">Drama</div>
-                <div class="filter-item">Horror</div>
-                <div class="filter-item">Romance</div>
-                <div class="filter-item">Sci-Fi</div>
-                <div class="filter-item">Fantasy</div>
-                <div class="filter-item">Thriller</div>
-                <div class="filter-item">Action</div>
+                <div class="filter-item active" data-filter="all">All</div>
+                <div class="filter-item" data-filter="romantic">Romantic</div>
+                <div class="filter-item" data-filter="comedy">Comedy</div>
+                <div class="filter-item" data-filter="drama">Drama</div>
+                <div class="filter-item" data-filter="horror">Horror</div>
+                <div class="filter-item" data-filter="romance">Romance</div>
+                <div class="filter-item" data-filter="sci-fi">Sci-Fi</div>
+                <div class="filter-item" data-filter="fantasy">Fantasy</div>
+                <div class="filter-item" data-filter="thriller">Thriller</div>
+                <div class="filter-item" data-filter="action">Action</div>
             </div>
         </section>
 
-        <section class="movie-list">
+        <section class="movie-list" id="movie-grid">
             <!-- The Matrix -->
-            <a href="matrix.html" class="movie-card">
+            <a href="matrix.html" class="movie-card" data-genre="sci-fi">
                 <img src="https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe" alt="The Matrix" class="movie-poster">
                 <div>
                     <div class="vibe-tag">CYBERPUNK CODE // DECODED</div>
@@ -77,7 +78,7 @@
             </a>
 
             <!-- Parasite -->
-            <a href="parasite.html" class="movie-card">
+            <a href="parasite.html" class="movie-card" data-genre="thriller">
                 <img src="https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-500-0-750-crop.jpg?v=8f5653f710" alt="Parasite" class="movie-poster">
                 <div>
                     <div class="vibe-tag">ARCHITECTURAL CLASS // DECODED</div>
@@ -87,7 +88,7 @@
             </a>
 
             <!-- Dune -->
-            <a href="dune.html" class="movie-card">
+            <a href="dune.html" class="movie-card" data-genre="sci-fi">
                 <img src="https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-500-0-750-crop.jpg?v=49eed12751" alt="Dune" class="movie-poster">
                 <div>
                     <div class="vibe-tag">MONUMENTAL DESERT // DECODED</div>
@@ -97,7 +98,7 @@
             </a>
 
             <!-- Moonlight -->
-            <a href="moonlight.html" class="movie-card">
+            <a href="moonlight.html" class="movie-card" data-genre="drama">
                 <img src="https://a.ltrbxd.com/resized/sm/upload/90/gn/c7/9k/qAwFbszz0kRyTuXmMeKQZCX3Q2O-0-500-0-750-crop.jpg?v=192bde15c6" alt="Moonlight" class="movie-poster">
                 <div>
                     <div class="vibe-tag">POETIC GRADIENT // DECODED</div>
@@ -105,8 +106,9 @@
                     <div class="meta">Barry Jenkins // 2016</div>
                 </div>
             </a>
+
             <!-- In the Mood for Love -->
-            <a href="in-the-mood-for-love.html" class="movie-card">
+            <a href="in-the-mood-for-love.html" class="movie-card" data-genre="romance">
                 <img src="https://a.ltrbxd.com/resized/sm/upload/g1/7l/2j/qk/tSRdvZY1waXrTeMqeLBmq9IRs08-0-500-0-750-crop.jpg?v=938633fc19" alt="In the Mood for Love" class="movie-poster">
                 <div>
                     <div class="vibe-tag">TENDER LONGING // DECODED</div>
@@ -116,7 +118,7 @@
             </a>
 
             <!-- Chungking Express -->
-            <a href="chungking-express.html" class="movie-card">
+            <a href="chungking-express.html" class="movie-card" data-genre="romance">
                 <img src="https://a.ltrbxd.com/resized/film-poster/4/5/6/0/2/45602-chungking-express-0-500-0-750-crop.jpg?v=9475abb05b" alt="Chungking Express" class="movie-poster">
                 <div>
                     <div class="vibe-tag">URBAN LONELINESS // DECODED</div>
@@ -126,7 +128,7 @@
             </a>
 
             <!-- Happy Together -->
-            <a href="happy-together.html" class="movie-card">
+            <a href="happy-together.html" class="movie-card" data-genre="romance">
                 <img src="https://a.ltrbxd.com/resized/sm/upload/4w/sy/nq/o5/qrpUybe97xNRYk63TryiwbItoAV-0-500-0-750-crop.jpg?v=064ed91055" alt="Happy Together" class="movie-poster">
                 <div>
                     <div class="vibe-tag">TURBULENT LOVE // DECODED</div>
@@ -136,7 +138,7 @@
             </a>
 
             <!-- Days of Being Wild -->
-            <a href="days-of-being-wild.html" class="movie-card">
+            <a href="days-of-being-wild.html" class="movie-card" data-genre="drama">
                 <img src="https://a.ltrbxd.com/resized/film-poster/4/0/4/3/4/40434-days-of-being-wild-0-500-0-750-crop.jpg?v=6d9f15154f" alt="Days of Being Wild" class="movie-poster">
                 <div>
                     <div class="vibe-tag">RESTLESS YOUTH // DECODED</div>
@@ -146,7 +148,7 @@
             </a>
 
             <!-- 2046 -->
-            <a href="2046.html" class="movie-card">
+            <a href="2046.html" class="movie-card" data-genre="romance">
                 <img src="https://a.ltrbxd.com/resized/film-poster/5/1/3/0/8/51308-2046-0-500-0-750-crop.jpg?v=52246d30bc" alt="2046" class="movie-poster">
                 <div>
                     <div class="vibe-tag">MEMORY & TIME // DECODED</div>
@@ -156,7 +158,7 @@
             </a>
 
             <!-- The Grandmaster -->
-            <a href="the-grandmaster.html" class="movie-card">
+            <a href="the-grandmaster.html" class="movie-card" data-genre="drama">
                 <img src="https://a.ltrbxd.com/resized/film-poster/2/0/3/3/6/20336-the-grandmaster-0-500-0-750-crop.jpg?v=5042364bc8" alt="The Grandmaster" class="movie-poster">
                 <div>
                     <div class="vibe-tag">MARTIAL ELEGANCE // DECODED</div>
@@ -166,7 +168,7 @@
             </a>
 
             <!-- Ashes of Time -->
-            <a href="ashes-of-time.html" class="movie-card">
+            <a href="ashes-of-time.html" class="movie-card" data-genre="drama">
                 <img src="https://a.ltrbxd.com/resized/film-poster/2/4/2/2/8/24228-ashes-of-time-0-500-0-750-crop.jpg?v=da5ad3b6da" alt="Ashes of Time" class="movie-poster">
                 <div>
                     <div class="vibe-tag">DESERT MYTH // DECODED</div>
@@ -176,7 +178,7 @@
             </a>
 
             <!-- As Tears Go By -->
-            <a href="as-tears-go-by.html" class="movie-card">
+            <a href="as-tears-go-by.html" class="movie-card" data-genre="drama">
                 <img src="https://a.ltrbxd.com/resized/film-poster/3/6/9/7/5/36975-as-tears-go-by-0-500-0-750-crop.jpg?v=69fb90b74c" alt="As Tears Go By" class="movie-poster">
                 <div>
                     <div class="vibe-tag">TRIAD NOIR // DECODED</div>
@@ -184,88 +186,9 @@
                     <div class="meta">Wong Kar-wai // 1988</div>
                 </div>
             </a>
-            <!-- Masaan -->
-            <a href="masaan.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/2/6/4/6/7/2/264672-masaan-0-500-0-750-crop.jpg?v=3e8bedc71e" alt="Masaan" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">LOVE & LOSS // DECODED</div>
-                    <h2>Masaan</h2>
-                    <div class="meta">Neeraj Ghaywan // 2015</div>
-                </div>
-            </a>
-
-            <!-- Udaan -->
-            <a href="udaan.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/1/9/9/2/2/19922-udaan-0-500-0-750-crop.jpg?v=2a74abcf78" alt="Udaan" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">COMING OF AGE // DECODED</div>
-                    <h2>Udaan</h2>
-                    <div class="meta">Vikramaditya Motwane // 2010</div>
-                </div>
-            </a>
-
-            <!-- Aankhon Dekhi -->
-            <a href="aankhon-dekhi.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/1/6/9/4/8/7/169487-ankhon-dekhi-0-500-0-750-crop.jpg?v=c5e5581528" alt="Aankhon Dekhi" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">PHILOSOPHICAL JOURNEY // DECODED</div>
-                    <h2>Aankhon<br>Dekhi</h2>
-                    <div class="meta">Rajat Kapoor // 2014</div>
-                </div>
-            </a>
-
-            <!-- A Death in the Gunj -->
-            <a href="a-death-in-the-gunj.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/3/4/2/7/8/7/342787-a-death-in-the-gunj-0-500-0-750-crop.jpg?v=a51964472f" alt="A Death in the Gunj" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">ATMOSPHERIC DRAMA // DECODED</div>
-                    <h2>A Death in<br>the Gunj</h2>
-                    <div class="meta">Konkona Sen Sharma // 2016</div>
-                </div>
-            </a>
-
-            <!-- Ship of Theseus -->
-            <a href="ship-of-theseus.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/9/9/9/8/0/99980-ship-of-theseus-0-500-0-750-crop.jpg?v=3d6b421ace" alt="Ship of Theseus" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">IDENTITY & ETHICS // DECODED</div>
-                    <h2>Ship of<br>Theseus</h2>
-                    <div class="meta">Anand Gandhi // 2012</div>
-                </div>
-            </a>
-
-            <!-- Aligarh -->
-            <a href="aligarh.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/3/0/6/5/4/9/306549-aligarh-0-500-0-750-crop.jpg?v=978f363b8e" alt="Aligarh" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">DIGNITY & TRUTH // DECODED</div>
-                    <h2>Aligarh</h2>
-                    <div class="meta">Hansal Mehta // 2015</div>
-                </div>
-            </a>
-
-            <!-- Love 911 -->
-            <a href="love-911.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/1/1/1/0/7/8/111078-love-911-0-500-0-750-crop.jpg?v=f53a569663" alt="Love 911" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">EMERGENCY TENDERNESS // DECODED</div>
-                    <h2>Love 911</h2>
-                    <div class="meta">Kwon Gye-hong // 2012</div>
-                </div>
-            </a>
-
-            <!-- Oldboy -->
-            <a href="oldboy.html" class="movie-card">
-                <img src="https://a.ltrbxd.com/resized/film-poster/5/1/4/5/4/51454-oldboy-0-500-0-750-crop.jpg?v=294dbcadef" alt="Oldboy" class="movie-poster">
-                <div>
-                    <div class="vibe-tag">VENGEANCE INVERTED // DECODED</div>
-                    <h2>Oldboy</h2>
-                    <div class="meta">Park Chan-wook // 2003</div>
-                </div>
-            </a>
 
             <!-- Fallen Angels -->
-            <a href="fallen-angels.html" class="movie-card">
+            <a href="fallen-angels.html" class="movie-card" data-genre="drama">
                 <img src="https://a.ltrbxd.com/resized/film-poster/4/5/4/8/9/45489-fallen-angels-0-500-0-750-crop.jpg?v=26d8dd7207" alt="Fallen Angels" class="movie-poster">
                 <div>
                     <div class="vibe-tag">NOCTURNAL NEON // DECODED</div>
@@ -275,12 +198,172 @@
             </a>
 
             <!-- My Blueberry Nights -->
-            <a href="my-blueberry-nights.html" class="movie-card">
+            <a href="my-blueberry-nights.html" class="movie-card" data-genre="romance">
                 <img src="https://a.ltrbxd.com/resized/film-poster/5/0/6/2/3/50623-my-blueberry-nights-0-500-0-750-crop.jpg?v=d8cbbb5a09" alt="My Blueberry Nights" class="movie-poster">
                 <div>
                     <div class="vibe-tag">AMERICAN DRIFT // DECODED</div>
                     <h2>My Blueberry<br>Nights</h2>
                     <div class="meta">Wong Kar-wai // 2007</div>
+                </div>
+            </a>
+
+            <!-- Masaan -->
+            <a href="masaan.html" class="movie-card" data-genre="drama">
+                <img src="https://a.ltrbxd.com/resized/film-poster/2/6/4/6/7/2/264672-masaan-0-500-0-750-crop.jpg?v=3e8bedc71e" alt="Masaan" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">LOVE & LOSS // DECODED</div>
+                    <h2>Masaan</h2>
+                    <div class="meta">Neeraj Ghaywan // 2015</div>
+                </div>
+            </a>
+
+            <!-- Udaan -->
+            <a href="udaan.html" class="movie-card" data-genre="drama">
+                <img src="https://a.ltrbxd.com/resized/film-poster/1/9/9/2/2/19922-udaan-0-500-0-750-crop.jpg?v=2a74abcf78" alt="Udaan" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">COMING OF AGE // DECODED</div>
+                    <h2>Udaan</h2>
+                    <div class="meta">Vikramaditya Motwane // 2010</div>
+                </div>
+            </a>
+
+            <!-- Aankhon Dekhi -->
+            <a href="aankhon-dekhi.html" class="movie-card" data-genre="drama">
+                <img src="https://a.ltrbxd.com/resized/film-poster/1/6/9/4/8/7/169487-ankhon-dekhi-0-500-0-750-crop.jpg?v=c5e5581528" alt="Aankhon Dekhi" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">PHILOSOPHICAL JOURNEY // DECODED</div>
+                    <h2>Aankhon<br>Dekhi</h2>
+                    <div class="meta">Rajat Kapoor // 2014</div>
+                </div>
+            </a>
+
+            <!-- A Death in the Gunj -->
+            <a href="a-death-in-the-gunj.html" class="movie-card" data-genre="drama">
+                <img src="https://a.ltrbxd.com/resized/film-poster/3/4/2/7/8/7/342787-a-death-in-the-gunj-0-500-0-750-crop.jpg?v=a51964472f" alt="A Death in the Gunj" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">ATMOSPHERIC DRAMA // DECODED</div>
+                    <h2>A Death in<br>the Gunj</h2>
+                    <div class="meta">Konkona Sen Sharma // 2016</div>
+                </div>
+            </a>
+
+            <!-- Ship of Theseus -->
+            <a href="ship-of-theseus.html" class="movie-card" data-genre="drama">
+                <img src="https://a.ltrbxd.com/resized/film-poster/9/9/9/8/0/99980-ship-of-theseus-0-500-0-750-crop.jpg?v=3d6b421ace" alt="Ship of Theseus" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">IDENTITY & ETHICS // DECODED</div>
+                    <h2>Ship of<br>Theseus</h2>
+                    <div class="meta">Anand Gandhi // 2012</div>
+                </div>
+            </a>
+
+            <!-- Aligarh -->
+            <a href="aligarh.html" class="movie-card" data-genre="drama">
+                <img src="https://a.ltrbxd.com/resized/film-poster/3/0/6/5/4/9/306549-aligarh-0-500-0-750-crop.jpg?v=978f363b8e" alt="Aligarh" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">DIGNITY & TRUTH // DECODED</div>
+                    <h2>Aligarh</h2>
+                    <div class="meta">Hansal Mehta // 2015</div>
+                </div>
+            </a>
+
+            <!-- Love 911 -->
+            <a href="love-911.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/film-poster/1/1/1/0/7/8/111078-love-911-0-500-0-750-crop.jpg?v=f53a569663" alt="Love 911" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">EMERGENCY TENDERNESS // DECODED</div>
+                    <h2>Love 911</h2>
+                    <div class="meta">Kwon Gye-hong // 2012</div>
+                </div>
+            </a>
+
+            <!-- Oldboy -->
+            <a href="oldboy.html" class="movie-card" data-genre="thriller">
+                <img src="https://a.ltrbxd.com/resized/film-poster/5/1/4/5/4/51454-oldboy-0-500-0-750-crop.jpg?v=294dbcadef" alt="Oldboy" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">VENGEANCE INVERTED // DECODED</div>
+                    <h2>Oldboy</h2>
+                    <div class="meta">Park Chan-wook // 2003</div>
+                </div>
+            </a>
+
+            <!-- When Harry Met Sally -->
+            <a href="when-harry-met-sally.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/film-poster/5/1/4/8/5/51485-when-harry-met-sally--0-500-0-750-crop.jpg?v=2f277e2fe7" alt="When Harry Met Sally" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">AUTUMNAL NEW YORK // DECODED</div>
+                    <h2>When Harry<br>Met Sally</h2>
+                    <div class="meta">Rob Reiner // 1989</div>
+                </div>
+            </a>
+
+            <!-- Pretty Woman -->
+            <a href="pretty-woman.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/film-poster/5/1/9/3/6/51936-pretty-woman-0-500-0-750-crop.jpg?v=b190c1d6bc" alt="Pretty Woman" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">CINDERELLA REVERSED // DECODED</div>
+                    <h2>Pretty<br>Woman</h2>
+                    <div class="meta">Garry Marshall // 1990</div>
+                </div>
+            </a>
+
+            <!-- Notting Hill -->
+            <a href="notting-hill.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/sm/upload/pa/ej/k3/ft/notting-hill-0-500-0-750-crop.jpg?v=a589bf6ce2" alt="Notting Hill" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">ORDINARY LIFE // DECODED</div>
+                    <h2>Notting<br>Hill</h2>
+                    <div class="meta">Roger Michell // 1999</div>
+                </div>
+            </a>
+
+            <!-- Sleepless in Seattle -->
+            <a href="sleepless-in-seattle.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/film-poster/5/1/2/9/4/51294-sleepless-in-seattle-0-500-0-750-crop.jpg?v=dfcd625aba" alt="Sleepless in Seattle" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">TRANSATLANTIC YEARNING // DECODED</div>
+                    <h2>Sleepless<br>in Seattle</h2>
+                    <div class="meta">Nora Ephron // 1993</div>
+                </div>
+            </a>
+
+            <!-- You've Got Mail -->
+            <a href="youve-got-mail.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/film-poster/4/7/1/0/9/47109-you-ve-got-mail-0-500-0-750-crop.jpg?v=4a6ca4dba1" alt="You've Got Mail" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">PARALLEL SELVES // DECODED</div>
+                    <h2>You've<br>Got Mail</h2>
+                    <div class="meta">Nora Ephron // 1998</div>
+                </div>
+            </a>
+
+            <!-- 10 Things I Hate About You -->
+            <a href="10-things-i-hate-about-you.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/film-poster/4/9/0/4/7/49047-10-things-i-hate-about-you-0-500-0-750-crop.jpg?v=55ccac3542" alt="10 Things I Hate About You" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">IAMBIC REBELLION // DECODED</div>
+                    <h2>10 Things I<br>Hate About You</h2>
+                    <div class="meta">Gil Junger // 1999</div>
+                </div>
+            </a>
+
+            <!-- Crazy, Stupid, Love -->
+            <a href="crazy-stupid-love.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/film-poster/1/5/0/5/1/15051-crazy-stupid-love--0-500-0-750-crop.jpg?v=262be4c415" alt="Crazy, Stupid, Love" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">ENSEMBLE ARCHITECTURE // DECODED</div>
+                    <h2>Crazy,<br>Stupid, Love.</h2>
+                    <div class="meta">Ficarra & Requa // 2011</div>
+                </div>
+            </a>
+
+            <!-- Bridget Jones's Diary -->
+            <a href="bridget-jones.html" class="movie-card" data-genre="romantic">
+                <img src="https://a.ltrbxd.com/resized/sm/upload/0u/jf/ve/sc/ydsXlFK0fmOphAIjqsmf5U6j1LU-0-500-0-750-crop.jpg?v=d771ae3fb2" alt="Bridget Jones's Diary" class="movie-poster">
+                <div>
+                    <div class="vibe-tag">SELF-DOCUMENTATION // DECODED</div>
+                    <h2>Bridget Jones's<br>Diary</h2>
+                    <div class="meta">Sharon Maguire // 2001</div>
                 </div>
             </a>
         </section>
@@ -289,5 +372,26 @@
     <footer style="padding: 4rem 2rem; border-top: 1px solid var(--border-color); margin-top: 8rem; text-align: center; font-family: 'JetBrains Mono'; font-size: 0.7rem; opacity: 0.5;">
         CINEARCHIVE // A COMMUNITY MUSEUM OF CINEMA // 2026
     </footer>
+
+    <script>
+        const filters = document.querySelectorAll('.filter-item');
+        const cards = document.querySelectorAll('.movie-card');
+
+        filters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filters.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const selected = btn.dataset.filter;
+                cards.forEach(card => {
+                    if (selected === 'all' || card.dataset.genre === selected) {
+                        card.removeAttribute('hidden');
+                    } else {
+                        card.setAttribute('hidden', '');
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
