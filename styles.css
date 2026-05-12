@@ -71,10 +71,9 @@ nav {
 
 /* EDITORIAL LAYOUT UTILITIES */
 .editorial-container {
-    width: 90%;
-    max-width: 1800px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 10vh 0;
+    padding: 10vh 2rem;
     position: relative;
 }
 
@@ -151,8 +150,9 @@ nav {
 
 /* HOME PAGE - ARCHIVE LAYOUT */
 .archive-container {
-    padding: 8rem 5% 4rem;
-    width: 100%;
+    padding: 8rem 2rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
 .archive-header {
