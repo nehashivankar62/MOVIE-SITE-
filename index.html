@@ -35,21 +35,24 @@
         .movie-card[hidden] { display: none; }
         .search-wrap { position: relative; }
         #search-input {
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid rgba(255,255,255,0.3);
-            color: #e0e0e0;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #ffffff;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
-            letter-spacing: 0.15rem;
-            padding: 0.4rem 0.2rem;
-            width: 220px;
+            letter-spacing: 0.12rem;
+            padding: 0.5rem 1rem;
+            width: 240px;
             outline: none;
             text-transform: uppercase;
-            transition: border-color 0.3s;
+            transition: background 0.3s, border-color 0.3s;
+            border-radius: 2px;
         }
-        #search-input::placeholder { opacity: 0.4; }
-        #search-input:focus { border-bottom-color: rgba(255,255,255,0.8); }
+        #search-input::placeholder { color: rgba(255,255,255,0.5); }
+        #search-input:focus {
+            background: rgba(255,255,255,0.14);
+            border-color: rgba(255,255,255,0.9);
+        }
     </style>
 </head>
 <body>
