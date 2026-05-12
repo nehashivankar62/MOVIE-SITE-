@@ -56,7 +56,7 @@ app: movie-site
 region: asia-south1
 entrypoint: "index.js"
 build:
-    builder: "paketobuildpacks/builder:base"
+    builtin: nodejs
 serverlessConfig:
     PortMap:
         - Name: "http"
