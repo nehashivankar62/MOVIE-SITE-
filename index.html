@@ -70,23 +70,55 @@
         </header>
 
         <section class="archive-header" style="border: none; margin-bottom: 2rem;">
-            <div class="archive-filters">
-                <div class="filter-item active" data-filter="all">All</div>
-                <div class="filter-item" data-filter="romance">Romance</div>
-                <div class="filter-item" data-filter="comedy">Comedy</div>
-                <div class="filter-item" data-filter="drama">Drama</div>
-                <div class="filter-item" data-filter="horror">Horror</div>
-                <div class="filter-item" data-filter="sci-fi">Sci-Fi</div>
-                <div class="filter-item" data-filter="fantasy">Fantasy</div>
-                <div class="filter-item" data-filter="thriller">Thriller</div>
-                <div class="filter-item" data-filter="action">Action</div>
-            </div>
-            <div class="archive-sort" style="display: flex; gap: 0.75rem; align-items: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); flex-wrap: wrap;">
+            <style>
+                .browse-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; padding: 0.35rem 1rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: inherit; display: flex; align-items: center; gap: 0.5rem; transition: border-color 0.2s; white-space: nowrap; }
+                .browse-btn:hover { border-color: rgba(255,255,255,0.7); }
+                .browse-btn.active-filter { border-color: #e8a050; color: #e8a050; }
+                .browse-panel { display: none; position: absolute; top: calc(100% + 4px); left: 0; min-width: 140px; background: #0d0f1a; border: 1px solid rgba(255,255,255,0.15); z-index: 200; max-height: 260px; overflow-y: auto; }
+                .browse-option { padding: 0.5rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; cursor: pointer; transition: background 0.15s; }
+                .browse-option:hover { background: rgba(255,255,255,0.08); }
+                .browse-option.active { background: rgba(232,160,80,0.12); color: #e8a050; }
+                .drop-arrow { font-size: 0.5rem; transition: transform 0.2s; display: inline-block; }
+            </style>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.4; margin-right: 0.5rem;">BROWSE BY</span>
-                <div class="sort-item active" data-sort="default" style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; padding: 0.3rem 0.9rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.25); opacity: 1; transition: all 0.2s;">Default</div>
-                <div class="sort-item" data-sort="year" style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; padding: 0.3rem 0.9rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.25); opacity: 0.6; transition: all 0.2s;">Year</div>
-                <div class="sort-item" data-sort="rating" style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; padding: 0.3rem 0.9rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.25); opacity: 0.6; transition: all 0.2s;">Rating</div>
-                <div class="sort-item" data-sort="popular" style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; padding: 0.3rem 0.9rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.25); opacity: 0.6; transition: all 0.2s;">Popular</div>
+
+                <div class="browse-dropdown" data-type="genre" style="position: relative;">
+                    <button class="browse-btn" id="genre-btn">Genre <span class="drop-arrow">▼</span></button>
+                    <div class="browse-panel">
+                        <div class="browse-option active" data-value="all">All</div>
+                        <div class="browse-option" data-value="romance">Romance</div>
+                        <div class="browse-option" data-value="comedy">Comedy</div>
+                        <div class="browse-option" data-value="drama">Drama</div>
+                        <div class="browse-option" data-value="horror">Horror</div>
+                        <div class="browse-option" data-value="sci-fi">Sci-Fi</div>
+                        <div class="browse-option" data-value="fantasy">Fantasy</div>
+                        <div class="browse-option" data-value="thriller">Thriller</div>
+                        <div class="browse-option" data-value="action">Action</div>
+                    </div>
+                </div>
+
+                <div class="browse-dropdown" data-type="year" style="position: relative;">
+                    <button class="browse-btn" id="year-btn">Year <span class="drop-arrow">▼</span></button>
+                    <div class="browse-panel" id="year-panel"></div>
+                </div>
+
+                <div class="browse-dropdown" data-type="rating" style="position: relative;">
+                    <button class="browse-btn" id="rating-btn">Rating <span class="drop-arrow">▼</span></button>
+                    <div class="browse-panel">
+                        <div class="browse-option active" data-value="none">Default</div>
+                        <div class="browse-option" data-value="desc">Highest First</div>
+                        <div class="browse-option" data-value="asc">Lowest First</div>
+                    </div>
+                </div>
+
+                <div class="browse-dropdown" data-type="popular" style="position: relative;">
+                    <button class="browse-btn" id="popular-btn">Popular <span class="drop-arrow">▼</span></button>
+                    <div class="browse-panel">
+                        <div class="browse-option active" data-value="all">Show All</div>
+                        <div class="browse-option" data-value="top">Top 500 Only</div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -708,77 +740,110 @@
     </footer>
 
     <script>
-        const filters = document.querySelectorAll('.filter-item');
-        const sortItems = document.querySelectorAll('.sort-item');
         const movieGrid = document.getElementById('movie-grid');
         const searchInput = document.getElementById('search-input');
 
-        let activeFilter = 'all';
-        let activeSort = 'default';
+        let activeGenre = 'all', activeYear = 'all', activeRating = 'none', activePopular = 'all';
+
+        // Build year dropdown from card meta text
+        const yearPanel = document.getElementById('year-panel');
+        const years = new Set();
+        document.querySelectorAll('.movie-card').forEach(card => {
+            const meta = card.querySelector('.meta');
+            if (meta) {
+                const yr = parseInt((meta.textContent.split('//').pop() || '').trim());
+                if (!isNaN(yr)) years.add(yr);
+            }
+        });
+        const mkOpt = (val, label, active) => {
+            const el = document.createElement('div');
+            el.className = 'browse-option' + (active ? ' active' : '');
+            el.dataset.value = val;
+            el.textContent = label;
+            return el;
+        };
+        yearPanel.appendChild(mkOpt('all', 'All Years', true));
+        [...years].sort((a, b) => b - a).forEach(yr => yearPanel.appendChild(mkOpt(String(yr), yr, false)));
+
+        // Dropdown toggle
+        document.querySelectorAll('.browse-dropdown').forEach(dropdown => {
+            dropdown.querySelector('.browse-btn').addEventListener('click', e => {
+                e.stopPropagation();
+                const panel = dropdown.querySelector('.browse-panel');
+                const arrow = dropdown.querySelector('.drop-arrow');
+                const isOpen = panel.style.display === 'block';
+                closeAll();
+                if (!isOpen) { panel.style.display = 'block'; arrow.style.transform = 'rotate(180deg)'; }
+            });
+        });
+
+        function closeAll() {
+            document.querySelectorAll('.browse-panel').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.drop-arrow').forEach(a => a.style.transform = '');
+        }
+        document.addEventListener('click', closeAll);
+
+        // Option selection
+        document.addEventListener('click', e => {
+            const opt = e.target.closest('.browse-option');
+            if (!opt) return;
+            const dropdown = opt.closest('.browse-dropdown');
+            const type = dropdown.dataset.type;
+            const value = opt.dataset.value;
+            const btn = dropdown.querySelector('.browse-btn');
+
+            dropdown.querySelectorAll('.browse-option').forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+
+            const labels = { genre: 'Genre', year: 'Year', rating: 'Rating', popular: 'Popular' };
+            const isDefault = value === 'all' || value === 'none';
+            const displayVal = isDefault ? labels[type] : (value.length <= 4 ? value.toUpperCase() : value.charAt(0).toUpperCase() + value.slice(1));
+            btn.childNodes[0].textContent = displayVal + ' ';
+            btn.classList.toggle('active-filter', !isDefault);
+
+            if (type === 'genre') activeGenre = value;
+            else if (type === 'year') activeYear = value;
+            else if (type === 'rating') activeRating = value;
+            else if (type === 'popular') activePopular = value;
+
+            applyFilters();
+        });
 
         function getYear(card) {
             const meta = card.querySelector('.meta');
             if (!meta) return 0;
-            const parts = meta.textContent.split('//');
-            const year = parseInt((parts[parts.length - 1] || '').trim());
-            return isNaN(year) ? 0 : year;
+            const yr = parseInt((meta.textContent.split('//').pop() || '').trim());
+            return isNaN(yr) ? 0 : yr;
+        }
+
+        function getTitle(card) {
+            return card.querySelector('h2').textContent.replace(/\s+/g, ' ').trim().toLowerCase().replace(/^(the|a|an)\s+/, '');
         }
 
         function applyFilters() {
             const query = searchInput.value.trim().toLowerCase();
             let allCards = [...document.querySelectorAll('.movie-card')];
 
-            const getTitle = card => card.querySelector('h2').textContent.replace(/\s+/g, ' ').trim().toLowerCase().replace(/^the\s+|^a\s+|^an\s+/, '');
-
-            if (activeSort === 'default') {
-                allCards.sort((a, b) => getTitle(a).localeCompare(getTitle(b)));
-            } else if (activeSort === 'year') {
-                allCards.sort((a, b) => getYear(b) - getYear(a));
-            } else if (activeSort === 'rating') {
-                allCards.sort((a, b) => parseFloat(b.dataset.rating || 0) - parseFloat(a.dataset.rating || 0));
-            } else if (activeSort === 'popular') {
-                allCards.sort((a, b) => (b.dataset.popular === 'true' ? 1 : 0) - (a.dataset.popular === 'true' ? 1 : 0));
-            }
+            if (activeRating === 'desc') allCards.sort((a, b) => parseFloat(b.dataset.rating || 0) - parseFloat(a.dataset.rating || 0));
+            else if (activeRating === 'asc') allCards.sort((a, b) => parseFloat(a.dataset.rating || 0) - parseFloat(b.dataset.rating || 0));
+            else allCards.sort((a, b) => getTitle(a).localeCompare(getTitle(b)));
 
             allCards.forEach(card => movieGrid.appendChild(card));
 
             allCards.forEach(card => {
                 const genres = (card.dataset.genres || '').split(' ');
                 const title = card.querySelector('h2').textContent.toLowerCase();
-                const meta = (card.querySelector('.meta') || {}).textContent?.toLowerCase() || '';
-                const matchesGenre = activeFilter === 'all' || genres.includes(activeFilter);
-                const matchesSearch = !query || title.includes(query) || meta.includes(query);
-                if (matchesGenre && matchesSearch) {
-                    card.removeAttribute('hidden');
-                } else {
-                    card.setAttribute('hidden', '');
-                }
+                const meta = card.querySelector('.meta')?.textContent?.toLowerCase() || '';
+                const ok = (activeGenre === 'all' || genres.includes(activeGenre))
+                    && (activeYear === 'all' || String(getYear(card)) === activeYear)
+                    && (activePopular === 'all' || card.dataset.popular === 'true')
+                    && (!query || title.includes(query) || meta.includes(query));
+                ok ? card.removeAttribute('hidden') : card.setAttribute('hidden', '');
             });
         }
 
-        filters.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filters.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeFilter = btn.dataset.filter;
-                applyFilters();
-            });
-        });
-
-        sortItems.forEach(btn => {
-            btn.addEventListener('click', () => {
-                sortItems.forEach(b => {
-                    b.style.opacity = '0.6';
-                    b.style.borderColor = 'rgba(255,255,255,0.25)';
-                });
-                btn.style.opacity = '1';
-                btn.style.borderColor = 'rgba(255,255,255,0.9)';
-                activeSort = btn.dataset.sort;
-                applyFilters();
-            });
-        });
-
         searchInput.addEventListener('input', applyFilters);
+        applyFilters();
     </script>
 </body>
 </html>
