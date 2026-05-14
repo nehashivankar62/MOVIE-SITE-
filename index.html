@@ -728,7 +728,11 @@
             const query = searchInput.value.trim().toLowerCase();
             let allCards = [...document.querySelectorAll('.movie-card')];
 
-            if (activeSort === 'year') {
+            const getTitle = card => card.querySelector('h2').textContent.replace(/\s+/g, ' ').trim().toLowerCase().replace(/^the\s+|^a\s+|^an\s+/, '');
+
+            if (activeSort === 'default') {
+                allCards.sort((a, b) => getTitle(a).localeCompare(getTitle(b)));
+            } else if (activeSort === 'year') {
                 allCards.sort((a, b) => getYear(b) - getYear(a));
             } else if (activeSort === 'rating') {
                 allCards.sort((a, b) => parseFloat(b.dataset.rating || 0) - parseFloat(a.dataset.rating || 0));
