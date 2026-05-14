@@ -79,6 +79,7 @@
                 .browse-option:hover { background: rgba(255,255,255,0.08); }
                 .browse-option.active { background: rgba(232,160,80,0.12); color: #e8a050; }
                 .drop-arrow { font-size: 0.5rem; transition: transform 0.2s; display: inline-block; }
+                .meta-year { font-family: 'JetBrains Mono', monospace; font-size: 0.7em; opacity: 0.55; letter-spacing: 0.05rem; }
                 .star-rating { display: flex; align-items: center; gap: 2px; margin-top: 0.5rem; }
                 .star { font-size: 0.85rem; color: rgba(255,255,255,0.15); line-height: 1; }
                 .star.full { color: #e8a050; }
@@ -754,15 +755,24 @@
 
         let activeGenre = 'all', activeYear = 'all', activeRating = 'none', activePopular = 'all';
 
-         Build year dropdown from card meta text
+         Reformat meta: "Director  Year" -> Director on top, Year below
+        document.querySelectorAll('.movie-card .meta').forEach(el => {
+            const text = el.textContent.trim();
+            const match = text.match(/^(.+?)\s{2,}(\d{4})$/);
+            if (match) {
+                el.innerHTML = '<span class="meta-director">' + match[1] + '</span><span class="meta-year">' + match[2] + '</span>';
+                el.style.display = 'flex';
+                el.style.flexDirection = 'column';
+                el.style.gap = '0.15rem';
+            }
+        });
+
+         Build year dropdown from card data-year or meta
         const yearPanel = document.getElementById('year-panel');
         const years = new Set();
         document.querySelectorAll('.movie-card').forEach(card => {
-            const meta = card.querySelector('.meta');
-            if (meta) {
-                const yr = parseInt((meta.textContent.split('//').pop() || '').trim());
-                if (!isNaN(yr)) years.add(yr);
-            }
+            const yr = parseInt(card.dataset.year) || parseInt(card.querySelector('.meta .meta-year')?.textContent);
+            if (!isNaN(yr) && yr > 0) years.add(yr);
         });
         const mkOpt = (val, label, active) => {
             const el = document.createElement('div');
@@ -819,9 +829,7 @@
         });
 
         function getYear(card) {
-            const meta = card.querySelector('.meta');
-            if (!meta) return 0;
-            const yr = parseInt((meta.textContent.split('//').pop() || '').trim());
+            const yr = parseInt(card.dataset.year) || parseInt(card.querySelector('.meta .meta-year')?.textContent);
             return isNaN(yr) ? 0 : yr;
         }
 
