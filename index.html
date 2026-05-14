@@ -79,6 +79,15 @@
                 .browse-option:hover { background: rgba(255,255,255,0.08); }
                 .browse-option.active { background: rgba(232,160,80,0.12); color: #e8a050; }
                 .drop-arrow { font-size: 0.5rem; transition: transform 0.2s; display: inline-block; }
+                .star-rating { display: flex; align-items: center; gap: 2px; margin-top: 0.5rem; }
+                .star { font-size: 0.85rem; color: rgba(255,255,255,0.15); line-height: 1; }
+                .star.full { color: #e8a050; }
+                .star.half { color: #e8a050; opacity: 0.55; }
+                .rating-num { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; opacity: 0.5; margin-left: 5px; letter-spacing: 0.05rem; }
+                .movie-poster-wrap { position: relative; width: 100%; height: 300px; margin-bottom: 1.5rem; background: #111320; overflow: hidden; }
+                .movie-poster-wrap .movie-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+                .movie-poster-wrap .poster-fallback { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.3; }
+                .movie-poster-wrap .poster-fallback svg { width: 32px; height: 32px; opacity: 0.4; }
             </style>
             <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
                 <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.4; margin-right: 0.5rem;">BROWSE BY</span>
@@ -843,6 +852,70 @@
         }
 
         searchInput.addEventListener('input', applyFilters);
+
+        // Ratings lookup for all cards
+        const RATINGS = {
+            'matrix.html':4.1,'parasite.html':4.2,'dune.html':3.9,'moonlight.html':4.2,
+            'in-the-mood-for-love.html':4.3,'chungking-express.html':4.3,'happy-together.html':4.1,
+            'days-of-being-wild.html':4.0,'2046.html':4.0,'the-grandmaster.html':3.8,
+            'ashes-of-time.html':3.9,'as-tears-go-by.html':3.8,'fallen-angels.html':4.0,
+            'my-blueberry-nights.html':3.3,'masaan.html':4.1,'udaan.html':3.9,
+            'aankhon-dekhi.html':4.1,'a-death-in-the-gunj.html':4.0,'ship-of-theseus.html':4.0,
+            'aligarh.html':4.0,'love-911.html':3.7,'oldboy.html':4.1,
+            'when-harry-met-sally.html':3.9,'pretty-woman.html':3.7,'notting-hill.html':3.8,
+            'sleepless-in-seattle.html':3.7,'youve-got-mail.html':3.7,
+            '10-things-i-hate-about-you.html':3.9,'crazy-stupid-love.html':3.8,
+            'bridget-jones.html':3.8,'my-sassy-girl.html':4.0,'a-moment-to-remember.html':4.0,
+            'the-classic.html':3.8,'il-mare.html':3.8,'architecture-101.html':3.8,
+            'the-beauty-inside.html':3.8,'more-than-blue.html':3.7,'tune-in-for-love.html':3.7,
+            'be-with-you.html':3.8,'on-your-wedding-day.html':3.6,'a-werewolf-boy.html':3.8,
+            'miss-granny.html':3.7,'200-pounds-beauty.html':3.5,'windstruck.html':3.6,
+            'oasis.html':4.1,'spellbound.html':3.6,'always.html':3.7,'cyrano-agency.html':3.5,
+            'love-fiction.html':3.6,'raise-the-red-lantern.html':4.2,'all-about-my-wife.html':3.6,
+        };
+
+        function starsHTML(rating) {
+            let s = '<span class="star-rating">';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(rating)) s += '<span class="star full">★</span>';
+                else if (i - 0.5 <= rating) s += '<span class="star half">★</span>';
+                else s += '<span class="star empty">☆</span>';
+            }
+            s += `<span class="rating-num">${rating.toFixed(1)}</span></span>`;
+            return s;
+        }
+
+        // Inject stars and wrap poster images for all cards
+        document.querySelectorAll('.movie-card').forEach(card => {
+            const href = card.getAttribute('href') || '';
+            const key = href.split('/').pop();
+            const rating = parseFloat(card.dataset.rating) || RATINGS[key] || 0;
+
+            if (rating) {
+                card.dataset.rating = rating;
+                const meta = card.querySelector('.meta');
+                if (meta && !card.querySelector('.star-rating')) {
+                    const div = document.createElement('div');
+                    div.innerHTML = starsHTML(rating);
+                    meta.after(div.firstChild);
+                }
+            }
+
+            // Wrap poster in a container for fallback
+            const img = card.querySelector('.movie-poster');
+            if (img && !img.closest('.movie-poster-wrap')) {
+                const wrap = document.createElement('div');
+                wrap.className = 'movie-poster-wrap';
+                wrap.innerHTML = `<div class="poster-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M8 10h8M8 14h5"/></svg><span>${card.querySelector('h2')?.textContent?.trim() || ''}</span></div>`;
+                img.parentNode.insertBefore(wrap, img);
+                wrap.insertBefore(img, wrap.firstChild);
+                img.onerror = () => {
+                    img.style.display = 'none';
+                    wrap.querySelector('.poster-fallback').style.display = 'flex';
+                };
+            }
+        });
+
         applyFilters();
     </script>
 </body>
