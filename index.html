@@ -199,6 +199,15 @@
         }
         .signout-btn:hover { border-color: #e05050; color: #e05050; }
 
+        .panel-nav-link {
+            display: flex; justify-content: space-between; align-items: center;
+            color: inherit; text-decoration: none; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15rem;
+            padding: 0.25rem 0; opacity: 0.7; transition: opacity 0.2s;
+        }
+        .panel-nav-link:hover { opacity: 1; }
+        .panel-nav-arrow { color: #e8a050; }
+
         /* SAVE BUTTON ON CARDS */
         .save-card-btn {
             position: absolute; top: 0.6rem; right: 0.6rem; width: 28px; height: 28px;
@@ -262,41 +271,18 @@
             <button class="user-panel-close" id="close-panel">✕</button>
         </div>
 
-        <!-- Stats -->
+        <!-- Settings Link -->
         <div class="user-panel-section">
-            <div class="user-panel-section-title">Overview</div>
-            <div class="user-stat"><span class="user-stat-label">Member since</span><span class="user-stat-value" id="panel-joined"></span></div>
-            <div class="user-stat"><span class="user-stat-label">Films saved</span><span class="user-stat-value" id="panel-saves-count">0</span></div>
-            <div class="user-stat"><span class="user-stat-label">Collection size</span><span class="user-stat-value" id="panel-collection-count">0</span></div>
-        </div>
-
-        <!-- Settings -->
-        <div class="user-panel-section">
-            <div class="user-panel-section-title">Settings</div>
-            <div class="setting-row">
-                <span class="setting-label">Email notifications</span>
-                <div class="toggle-switch" id="toggle-notif"></div>
-            </div>
-            <div class="setting-row">
-                <span class="setting-label">Show ratings on cards</span>
-                <div class="toggle-switch on" id="toggle-ratings"></div>
-            </div>
-            <div class="setting-row">
-                <span class="setting-label">Dark mode</span>
-                <div class="toggle-switch on" id="toggle-dark"></div>
-            </div>
+            <a href="settings.html" class="panel-nav-link">
+                <span>Settings</span>
+                <span class="panel-nav-arrow">→</span>
+            </a>
         </div>
 
         <!-- Saved Films -->
         <div class="user-panel-section">
-            <div class="user-panel-section-title">Saved Films</div>
+            <div class="user-panel-section-title">Saved Films <span id="panel-saves-count" style="color:#e8a050"></span></div>
             <div id="saved-list"><div class="empty-state">No saved films yet</div></div>
-        </div>
-
-        <!-- Collection -->
-        <div class="user-panel-section">
-            <div class="user-panel-section-title">Collection</div>
-            <div id="collection-list"><div class="empty-state">Your collection is empty</div></div>
         </div>
 
         <button class="signout-btn" id="signout-btn">SIGN OUT</button>
@@ -1214,22 +1200,13 @@
             document.getElementById('panel-avatar').textContent = getInitials(currentUser.name);
             document.getElementById('panel-name').textContent = currentUser.name;
             document.getElementById('panel-email').textContent = currentUser.email;
-            document.getElementById('panel-joined').textContent = currentUser.joined;
-            document.getElementById('panel-saves-count').textContent = saves.length;
-            document.getElementById('panel-collection-count').textContent = saves.length;
-
-            // Settings toggles
-            ['notif','ratings','dark'].forEach(key => {
-                const el = document.getElementById('toggle-' + (key === 'notif' ? 'notif' : key === 'ratings' ? 'ratings' : 'dark'));
-                if (el) el.classList.toggle('on', !!settings[key]);
-            });
+            const countEl = document.getElementById('panel-saves-count');
+            if (countEl) countEl.textContent = saves.length ? '(' + saves.length + ')' : '';
 
             // Saved list
             const savedList = document.getElementById('saved-list');
-            const collectionList = document.getElementById('collection-list');
             if (saves.length === 0) {
                 savedList.innerHTML = '<div class="empty-state">No saved films yet</div>';
-                collectionList.innerHTML = '<div class="empty-state">Your collection is empty</div>';
             } else {
                 const makeItem = (s) => `
                     <div class="saved-movie-item" onclick="window.location='${s.href}'">
@@ -1241,7 +1218,6 @@
                         <button class="saved-movie-remove" onclick="event.stopPropagation();removeSave('${s.href}')" title="Remove">✕</button>
                     </div>`;
                 savedList.innerHTML = saves.map(makeItem).join('');
-                collectionList.innerHTML = saves.map(makeItem).join('');
             }
         }
 
@@ -1356,17 +1332,6 @@
         // Wait for poster wraps to be injected, then add save buttons
         requestAnimationFrame(() => requestAnimationFrame(injectSaveBtns));
 
-        // Settings toggles
-        ['toggle-notif','toggle-ratings','toggle-dark'].forEach(id => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const key = id === 'toggle-notif' ? 'notif' : id === 'toggle-ratings' ? 'ratings' : 'dark';
-            el.addEventListener('click', () => {
-                settings[key] = !settings[key];
-                el.classList.toggle('on', settings[key]);
-                localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
-            });
-        });
 
         // Event listeners
         signinBtn.addEventListener('click', () => openAuth(false));

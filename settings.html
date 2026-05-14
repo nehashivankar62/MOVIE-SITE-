@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings — CineArchive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07080d;
+            --bg2: #0d0f1a;
+            --bg3: #13162a;
+            --border: rgba(255,255,255,0.08);
+            --text: #e8eaf0;
+            --text-dim: rgba(232,234,240,0.45);
+            --accent: #e8a050;
+            --danger: #e05050;
+        }
+        [data-theme="light"] {
+            --bg: #f4f4f0;
+            --bg2: #ffffff;
+            --bg3: #eeede8;
+            --border: rgba(0,0,0,0.1);
+            --text: #111116;
+            --text-dim: rgba(17,17,22,0.45);
+            --accent: #c87830;
+            --danger: #c03030;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg); color: var(--text);
+            font-family: 'Inter', sans-serif; font-size: 1rem;
+            min-height: 100vh; display: flex; flex-direction: column;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        /* TOP NAV */
+        .top-nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            background: var(--bg2); border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 2rem; height: 56px;
+        }
+        .top-nav-left { display: flex; align-items: center; gap: 1.5rem; }
+        .back-link {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+            text-transform: uppercase; letter-spacing: 0.15rem;
+            color: var(--text-dim); text-decoration: none; transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--text); }
+        .top-nav-title {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+            text-transform: uppercase; letter-spacing: 0.3rem; opacity: 0.4;
+        }
+        .top-nav-user {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+            color: var(--text-dim); display: flex; align-items: center; gap: 0.6rem;
+        }
+        .top-nav-avatar {
+            width: 28px; height: 28px; border-radius: 50%;
+            background: rgba(232,160,80,0.2); border: 1px solid var(--accent);
+            color: var(--accent); font-size: 0.6rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* LAYOUT */
+        .settings-layout {
+            display: flex; margin-top: 56px; min-height: calc(100vh - 56px);
+        }
+
+        /* LEFT SIDEBAR */
+        .settings-sidebar {
+            width: 240px; flex-shrink: 0; border-right: 1px solid var(--border);
+            background: var(--bg2); padding: 2rem 0; position: sticky;
+            top: 56px; height: calc(100vh - 56px); overflow-y: auto;
+        }
+        .sidebar-section-label {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.5rem;
+            text-transform: uppercase; letter-spacing: 0.3rem; color: var(--text-dim);
+            padding: 0 1.5rem; margin-bottom: 0.5rem; margin-top: 1.5rem;
+        }
+        .sidebar-section-label:first-child { margin-top: 0; }
+        .sidebar-link {
+            display: flex; align-items: center; gap: 0.75rem;
+            padding: 0.65rem 1.5rem; cursor: pointer; transition: background 0.15s;
+            font-size: 0.875rem; color: var(--text-dim); text-decoration: none;
+            border-left: 2px solid transparent;
+        }
+        .sidebar-link:hover { background: var(--bg3); color: var(--text); }
+        .sidebar-link.active {
+            background: var(--bg3); color: var(--text);
+            border-left-color: var(--accent);
+        }
+        .sidebar-link .icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+
+        /* MAIN CONTENT */
+        .settings-main {
+            flex: 1; padding: 3rem; max-width: 720px;
+        }
+        .settings-section { display: none; }
+        .settings-section.active { display: block; }
+        .section-heading {
+            font-size: 1.4rem; font-weight: 700; margin-bottom: 0.4rem;
+        }
+        .section-subheading {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+            text-transform: uppercase; letter-spacing: 0.25rem; color: var(--text-dim);
+            margin-bottom: 2.5rem;
+        }
+
+        /* SETTING CARD */
+        .setting-card {
+            background: var(--bg2); border: 1px solid var(--border);
+            margin-bottom: 1rem; transition: border-color 0.2s;
+        }
+        .setting-card:hover { border-color: rgba(232,160,80,0.3); }
+        .setting-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.1rem 1.5rem; border-bottom: 1px solid var(--border);
+        }
+        .setting-item:last-child { border-bottom: none; }
+        .setting-info { flex: 1; padding-right: 2rem; }
+        .setting-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+        .setting-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
+
+        /* TOGGLE */
+        .toggle {
+            width: 42px; height: 24px; background: var(--border);
+            border-radius: 12px; position: relative; cursor: pointer;
+            transition: background 0.25s; flex-shrink: 0; border: 1px solid var(--border);
+        }
+        .toggle.on { background: var(--accent); border-color: var(--accent); }
+        .toggle::after {
+            content: ''; position: absolute; width: 16px; height: 16px;
+            background: #fff; border-radius: 50%; top: 3px; left: 3px;
+            transition: left 0.25s; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .toggle.on::after { left: 23px; }
+
+        /* THEME PICKER */
+        .theme-picker { display: flex; gap: 1rem; margin-top: 0.5rem; }
+        .theme-option {
+            flex: 1; border: 2px solid var(--border); cursor: pointer;
+            padding: 1.25rem; transition: border-color 0.2s; position: relative;
+        }
+        .theme-option.selected { border-color: var(--accent); }
+        .theme-option .check {
+            position: absolute; top: 0.6rem; right: 0.6rem;
+            color: var(--accent); font-size: 0.8rem;
+            opacity: 0; transition: opacity 0.2s;
+        }
+        .theme-option.selected .check { opacity: 1; }
+        .theme-preview {
+            height: 72px; margin-bottom: 0.75rem; display: flex; gap: 0.3rem; overflow: hidden;
+        }
+        .theme-preview-sidebar { width: 30%; background: #0d0f1a; border-right: 1px solid #1a1d30; }
+        .theme-preview-main { flex: 1; background: #07080d; }
+        .theme-option.light .theme-preview-sidebar { background: #fff; border-right-color: #e5e5e0; }
+        .theme-option.light .theme-preview-main { background: #f4f4f0; }
+        .theme-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2rem; }
+
+        /* RADIO OPTION */
+        .radio-group { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
+        .radio-option {
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem;
+            background: var(--bg3); cursor: pointer; transition: background 0.15s;
+        }
+        .radio-option:hover { background: var(--bg2); }
+        .radio-dot {
+            width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--text-dim);
+            flex-shrink: 0; transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+        }
+        .radio-option.selected .radio-dot { border-color: var(--accent); background: var(--accent); }
+        .radio-option.selected .radio-dot::after { content: ''; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+        .radio-label { font-size: 0.85rem; }
+
+        /* INPUT */
+        .settings-input {
+            width: 100%; background: var(--bg3); border: 1px solid var(--border);
+            color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.875rem;
+            padding: 0.65rem 0.9rem; outline: none; transition: border-color 0.2s; margin-top: 0.5rem;
+        }
+        .settings-input:focus { border-color: var(--accent); }
+
+        /* DANGER ZONE */
+        .danger-card {
+            border: 1px solid rgba(224,80,80,0.3); padding: 1.5rem;
+            background: rgba(224,80,80,0.04); margin-top: 2rem;
+        }
+        .danger-title {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+            text-transform: uppercase; letter-spacing: 0.25rem; color: var(--danger); margin-bottom: 1rem;
+        }
+        .danger-btn {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase;
+            letter-spacing: 0.15rem; padding: 0.5rem 1.2rem; border: 1px solid var(--danger);
+            background: transparent; color: var(--danger); cursor: pointer; transition: all 0.2s;
+        }
+        .danger-btn:hover { background: var(--danger); color: #fff; }
+
+        /* SAVE BAR */
+        .save-bar {
+            position: fixed; bottom: 0; left: 240px; right: 0; z-index: 50;
+            background: var(--bg2); border-top: 1px solid var(--border);
+            padding: 1rem 3rem; display: flex; justify-content: flex-end; gap: 1rem;
+            align-items: center; transform: translateY(100%); transition: transform 0.25s;
+        }
+        .save-bar.visible { transform: translateY(0); }
+        .save-bar-note { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-dim); }
+        .save-btn {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase;
+            letter-spacing: 0.15rem; padding: 0.5rem 1.5rem; background: var(--accent);
+            color: #0d0f1a; border: none; cursor: pointer; font-weight: 700; transition: opacity 0.2s;
+        }
+        .save-btn:hover { opacity: 0.85; }
+
+        @media (max-width: 640px) {
+            .settings-sidebar { width: 200px; }
+            .settings-main { padding: 2rem 1.5rem; }
+            .save-bar { left: 200px; padding: 1rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-left">
+            <a href="index.html" class="back-link">← Archive</a>
+            <span class="top-nav-title">Settings</span>
+        </div>
+        <div class="top-nav-user">
+            <div class="top-nav-avatar" id="nav-avatar"></div>
+            <span id="nav-username"></span>
+        </div>
+    </nav>
+
+    <div class="settings-layout">
+        <!-- SIDEBAR -->
+        <aside class="settings-sidebar">
+            <div class="sidebar-section-label">Preferences</div>
+            <a class="sidebar-link active" data-section="appearance">
+                <span class="icon">◐</span> Appearance
+            </a>
+            <a class="sidebar-link" data-section="display">
+                <span class="icon">▤</span> Display
+            </a>
+
+            <div class="sidebar-section-label">Account</div>
+            <a class="sidebar-link" data-section="profile">
+                <span class="icon">○</span> Profile
+            </a>
+            <a class="sidebar-link" data-section="notifications">
+                <span class="icon">◎</span> Notifications
+            </a>
+            <a class="sidebar-link" data-section="privacy">
+                <span class="icon">◈</span> Privacy
+            </a>
+
+            <div class="sidebar-section-label">Data</div>
+            <a class="sidebar-link" data-section="library">
+                <span class="icon">◻</span> Library
+            </a>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="settings-main">
+
+            <!-- APPEARANCE -->
+            <div class="settings-section active" id="section-appearance">
+                <div class="section-heading">Appearance</div>
+                <div class="section-subheading">Theme &amp; visual style</div>
+
+                <div class="setting-card">
+                    <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:1rem">
+                        <div class="setting-info">
+                            <div class="setting-name">Theme</div>
+                            <div class="setting-desc">Choose between dark and light mode. Dark is the default.</div>
+                        </div>
+                        <div class="theme-picker">
+                            <div class="theme-option dark selected" id="theme-dark" onclick="setTheme('dark')">
+                                <span class="check">✓</span>
+                                <div class="theme-preview">
+                                    <div class="theme-preview-sidebar"></div>
+                                    <div class="theme-preview-main"></div>
+                                </div>
+                                <div class="theme-label">Dark</div>
+                            </div>
+                            <div class="theme-option light" id="theme-light" onclick="setTheme('light')">
+                                <span class="check">✓</span>
+                                <div class="theme-preview">
+                                    <div class="theme-preview-sidebar"></div>
+                                    <div class="theme-preview-main"></div>
+                                </div>
+                                <div class="theme-label">Light</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Reduce motion</div>
+                            <div class="setting-desc">Minimise animations and transitions across the site.</div>
+                        </div>
+                        <div class="toggle" id="toggle-motion"></div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Compact card view</div>
+                            <div class="setting-desc">Show smaller movie cards to fit more on screen.</div>
+                        </div>
+                        <div class="toggle" id="toggle-compact"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DISPLAY -->
+            <div class="settings-section" id="section-display">
+                <div class="section-heading">Display</div>
+                <div class="section-subheading">What you see on the archive</div>
+
+                <div class="setting-card">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Show star ratings</div>
+                            <div class="setting-desc">Display community ratings on each movie card.</div>
+                        </div>
+                        <div class="toggle on" id="toggle-ratings"></div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Show vibe tags</div>
+                            <div class="setting-desc">Show the mood/aesthetic label above each title.</div>
+                        </div>
+                        <div class="toggle on" id="toggle-vibes"></div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Show director name</div>
+                            <div class="setting-desc">Display the director below the film title on cards.</div>
+                        </div>
+                        <div class="toggle on" id="toggle-director"></div>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:0.75rem">
+                        <div class="setting-info">
+                            <div class="setting-name">Default sort order</div>
+                            <div class="setting-desc">How movies are ordered when you first open the archive.</div>
+                        </div>
+                        <div class="radio-group" style="width:100%">
+                            <div class="radio-option selected" data-group="sort" data-value="alpha">
+                                <div class="radio-dot"></div>
+                                <span class="radio-label">Alphabetical</span>
+                            </div>
+                            <div class="radio-option" data-group="sort" data-value="rating">
+                                <div class="radio-dot"></div>
+                                <span class="radio-label">Highest rated first</span>
+                            </div>
+                            <div class="radio-option" data-group="sort" data-value="year">
+                                <div class="radio-dot"></div>
+                                <span class="radio-label">Newest first</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="settings-section" id="section-profile">
+                <div class="section-heading">Profile</div>
+                <div class="section-subheading">Your account details</div>
+
+                <div class="setting-card" id="profile-card">
+                    <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:1rem">
+                        <div style="display:flex;align-items:center;gap:1.2rem">
+                            <div id="profile-avatar-lg" style="width:60px;height:60px;border-radius:50%;background:rgba(232,160,80,0.2);border:1px solid #e8a050;color:#e8a050;font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+                            <div>
+                                <div id="profile-name-display" style="font-weight:700;font-size:1.1rem;"></div>
+                                <div id="profile-email-display" style="font-size:0.75rem;color:var(--text-dim);margin-top:0.2rem;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:0.4rem">
+                        <div class="setting-name">Display name</div>
+                        <input class="settings-input" id="input-name" type="text" placeholder="Your name">
+                    </div>
+                    <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:0.4rem">
+                        <div class="setting-name">Email address</div>
+                        <input class="settings-input" id="input-email" type="email" placeholder="your@email.com">
+                    </div>
+                    <div class="setting-item" style="flex-direction:column;align-items:flex-start;gap:0.4rem">
+                        <div class="setting-name">New password</div>
+                        <input class="settings-input" id="input-password" type="password" placeholder="Leave blank to keep current">
+                    </div>
+                </div>
+
+                <div class="danger-card">
+                    <div class="danger-title">Danger Zone</div>
+                    <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:1rem;">Permanently delete your account and all saved data. This cannot be undone.</p>
+                    <button class="danger-btn" onclick="deleteAccount()">Delete Account</button>
+                </div>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="settings-section" id="section-notifications">
+                <div class="section-heading">Notifications</div>
+                <div class="section-subheading">How we reach you</div>
+
+                <div class="setting-card">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">New additions to the archive</div>
+                            <div class="setting-desc">Get notified when new films are added.</div>
+                        </div>
+                        <div class="toggle" id="toggle-notif-new"></div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Weekly digest</div>
+                            <div class="setting-desc">A curated weekly roundup of what's worth watching.</div>
+                        </div>
+                        <div class="toggle" id="toggle-notif-digest"></div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Community activity</div>
+                            <div class="setting-desc">Replies and reactions to your saved films.</div>
+                        </div>
+                        <div class="toggle" id="toggle-notif-community"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRIVACY -->
+            <div class="settings-section" id="section-privacy">
+                <div class="section-heading">Privacy</div>
+                <div class="section-subheading">Control your data</div>
+
+                <div class="setting-card">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Public profile</div>
+                            <div class="setting-desc">Let other members see your saved films.</div>
+                        </div>
+                        <div class="toggle" id="toggle-public"></div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Analytics</div>
+                            <div class="setting-desc">Help improve the archive with anonymous usage data.</div>
+                        </div>
+                        <div class="toggle on" id="toggle-analytics"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIBRARY -->
+            <div class="settings-section" id="section-library">
+                <div class="section-heading">Library</div>
+                <div class="section-subheading">Your saved films &amp; data</div>
+
+                <div class="setting-card">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Saved films</div>
+                            <div class="setting-desc" id="library-count">Loading…</div>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Export library</div>
+                            <div class="setting-desc">Download your saved films as a JSON file.</div>
+                        </div>
+                        <button class="danger-btn" style="border-color:var(--text-dim);color:var(--text-dim)" onclick="exportLibrary()">Export</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-name">Clear saved films</div>
+                            <div class="setting-desc">Remove all films from your saved list.</div>
+                        </div>
+                        <button class="danger-btn" onclick="clearSaves()">Clear All</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- SAVE BAR -->
+    <div class="save-bar" id="save-bar">
+        <span class="save-bar-note">Unsaved changes</span>
+        <button class="save-btn" onclick="saveSettings()">Save Changes</button>
+    </div>
+
+    <script>
+        const LS_USER = 'ca_user';
+        const LS_SAVES = 'ca_saves';
+        const LS_SETTINGS = 'ca_settings';
+        const LS_THEME = 'ca_theme';
+
+        let user = JSON.parse(localStorage.getItem(LS_USER) || 'null');
+        let saves = JSON.parse(localStorage.getItem(LS_SAVES) || '[]');
+        let settings = JSON.parse(localStorage.getItem(LS_SETTINGS) || '{"motion":false,"compact":false,"ratings":true,"vibes":true,"director":true,"sort":"alpha","notifNew":false,"notifDigest":false,"notifCommunity":false,"public":false,"analytics":true}');
+        let currentTheme = localStorage.getItem(LS_THEME) || 'dark';
+        let dirty = false;
+
+        // Redirect if not logged in
+        if (!user) { window.location.href = 'index.html'; }
+
+        function getInitials(name) {
+            return (name || '').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        // Apply theme
+        function setTheme(t) {
+            currentTheme = t;
+            document.documentElement.setAttribute('data-theme', t);
+            document.getElementById('theme-dark').classList.toggle('selected', t === 'dark');
+            document.getElementById('theme-light').classList.toggle('selected', t === 'light');
+            localStorage.setItem(LS_THEME, t);
+        }
+        setTheme(currentTheme);
+
+        // Populate nav
+        if (user) {
+            document.getElementById('nav-avatar').textContent = getInitials(user.name);
+            document.getElementById('nav-username').textContent = user.name;
+        }
+
+        // Populate profile section
+        function renderProfile() {
+            if (!user) return;
+            document.getElementById('profile-avatar-lg').textContent = getInitials(user.name);
+            document.getElementById('profile-name-display').textContent = user.name;
+            document.getElementById('profile-email-display').textContent = user.email;
+            document.getElementById('input-name').value = user.name;
+            document.getElementById('input-email').value = user.email;
+        }
+        renderProfile();
+
+        // Library count
+        document.getElementById('library-count').textContent = saves.length + ' film' + (saves.length !== 1 ? 's' : '') + ' saved';
+
+        // Bind toggles
+        function bindToggle(id, key) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.toggle('on', !!settings[key]);
+            el.addEventListener('click', () => {
+                settings[key] = !settings[key];
+                el.classList.toggle('on', settings[key]);
+                markDirty();
+            });
+        }
+        bindToggle('toggle-motion', 'motion');
+        bindToggle('toggle-compact', 'compact');
+        bindToggle('toggle-ratings', 'ratings');
+        bindToggle('toggle-vibes', 'vibes');
+        bindToggle('toggle-director', 'director');
+        bindToggle('toggle-notif-new', 'notifNew');
+        bindToggle('toggle-notif-digest', 'notifDigest');
+        bindToggle('toggle-notif-community', 'notifCommunity');
+        bindToggle('toggle-public', 'public');
+        bindToggle('toggle-analytics', 'analytics');
+
+        // Bind radio groups
+        document.querySelectorAll('.radio-option').forEach(opt => {
+            const group = opt.dataset.group;
+            const value = opt.dataset.value;
+            if (settings[group] === value) opt.classList.add('selected');
+            opt.addEventListener('click', () => {
+                document.querySelectorAll(`.radio-option[data-group="${group}"]`).forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                settings[group] = value;
+                markDirty();
+            });
+        });
+
+        // Profile inputs mark dirty
+        ['input-name','input-email','input-password'].forEach(id => {
+            document.getElementById(id)?.addEventListener('input', markDirty);
+        });
+
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+                link.classList.add('active');
+                const section = link.dataset.section;
+                document.getElementById('section-' + section)?.classList.add('active');
+            });
+        });
+
+        function markDirty() {
+            dirty = true;
+            document.getElementById('save-bar').classList.add('visible');
+        }
+
+        function saveSettings() {
+            // Save profile changes
+            const newName = document.getElementById('input-name').value.trim();
+            const newEmail = document.getElementById('input-email').value.trim();
+            const newPass = document.getElementById('input-password').value;
+            if (newName) user.name = newName;
+            if (newEmail) user.email = newEmail;
+            if (newPass && newPass.length >= 6) {
+                const accounts = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
+                if (accounts[user.email]) accounts[user.email].password = newPass;
+                localStorage.setItem('ca_accounts', JSON.stringify(accounts));
+            }
+            localStorage.setItem(LS_USER, JSON.stringify(user));
+            localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
+            renderProfile();
+            document.getElementById('nav-avatar').textContent = getInitials(user.name);
+            document.getElementById('nav-username').textContent = user.name;
+            dirty = false;
+            document.getElementById('save-bar').classList.remove('visible');
+        }
+
+        function exportLibrary() {
+            const blob = new Blob([JSON.stringify(saves, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'cinearchive-library.json';
+            a.click();
+        }
+
+        function clearSaves() {
+            if (!confirm('Clear all saved films? This cannot be undone.')) return;
+            saves = [];
+            localStorage.setItem(LS_SAVES, JSON.stringify(saves));
+            document.getElementById('library-count').textContent = '0 films saved';
+        }
+
+        function deleteAccount() {
+            if (!confirm('Delete your account permanently? This cannot be undone.')) return;
+            const accounts = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
+            delete accounts[user.email];
+            localStorage.setItem('ca_accounts', JSON.stringify(accounts));
+            localStorage.removeItem(LS_USER);
+            localStorage.removeItem(LS_SAVES);
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
