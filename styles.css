@@ -352,6 +352,45 @@ nav {
     opacity: 0.8;
 }
 
+/* COMPACT VIEW */
+.movie-list.compact {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+}
+.movie-list.compact .movie-card {
+    padding: 0;
+    min-height: auto;
+}
+.movie-list.compact .movie-card:hover {
+    transform: translateY(-4px);
+}
+.movie-list.compact .movie-poster-wrap {
+    height: 220px;
+    margin-bottom: 0;
+}
+.movie-list.compact .movie-poster {
+    height: 220px;
+    margin-bottom: 0;
+}
+.movie-list.compact .movie-card > div:last-child {
+    padding: 0.75rem;
+}
+.movie-list.compact .movie-card .vibe-tag {
+    font-size: 0.55rem;
+    margin-bottom: 0.4rem;
+}
+.movie-list.compact .movie-card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
+}
+.movie-list.compact .movie-card .meta {
+    font-size: 0.65rem;
+    margin-bottom: 0.5rem;
+}
+.movie-list.compact .star-rating {
+    margin-top: 0.3rem;
+}
+
 /* RESPONSIVE */
 @media (max-width: 768px) {
     .archive-header h1 {

@@ -1150,6 +1150,12 @@
 
         applyFilters();
 
+        // Apply compact view from settings
+        (function() {
+            const s = JSON.parse(localStorage.getItem('ca_settings') || '{}');
+            if (s.compact) document.getElementById('movie-grid').classList.add('compact');
+        })();
+
         // ── AUTH & USER SYSTEM ────────────────────────────────────────
         const LS_USER = 'ca_user';
         const LS_SAVES = 'ca_saves';

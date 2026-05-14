@@ -300,15 +300,8 @@
                 <div class="setting-card">
                     <div class="setting-item">
                         <div class="setting-info">
-                            <div class="setting-name">Reduce motion</div>
-                            <div class="setting-desc">Minimise animations and transitions across the site.</div>
-                        </div>
-                        <div class="toggle" id="toggle-motion"></div>
-                    </div>
-                    <div class="setting-item">
-                        <div class="setting-info">
                             <div class="setting-name">Compact card view</div>
-                            <div class="setting-desc">Show smaller movie cards to fit more on screen.</div>
+                            <div class="setting-desc">Show smaller movie cards to fit more films on screen. Takes effect on the archive.</div>
                         </div>
                         <div class="toggle" id="toggle-compact"></div>
                     </div>
@@ -503,7 +496,7 @@
 
         let user = JSON.parse(localStorage.getItem(LS_USER) || 'null');
         let saves = JSON.parse(localStorage.getItem(LS_SAVES) || '[]');
-        let settings = JSON.parse(localStorage.getItem(LS_SETTINGS) || '{"motion":false,"compact":false,"ratings":true,"vibes":true,"director":true,"sort":"alpha","notifNew":false,"notifDigest":false,"notifCommunity":false,"public":false,"analytics":true}');
+        let settings = JSON.parse(localStorage.getItem(LS_SETTINGS) || '{"compact":false,"ratings":true,"vibes":true,"director":true,"sort":"alpha","notifNew":false,"notifDigest":false,"notifCommunity":false,"public":false,"analytics":true}');
         let currentTheme = localStorage.getItem(LS_THEME) || 'dark';
         let dirty = false;
 
@@ -545,6 +538,8 @@
         document.getElementById('library-count').textContent = saves.length + ' film' + (saves.length !== 1 ? 's' : '') + ' saved';
 
         // Bind toggles
+        const INSTANT_SAVE_KEYS = ['compact'];
+
         function bindToggle(id, key) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -552,10 +547,13 @@
             el.addEventListener('click', () => {
                 settings[key] = !settings[key];
                 el.classList.toggle('on', settings[key]);
-                markDirty();
+                if (INSTANT_SAVE_KEYS.includes(key)) {
+                    localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
+                } else {
+                    markDirty();
+                }
             });
         }
-        bindToggle('toggle-motion', 'motion');
         bindToggle('toggle-compact', 'compact');
         bindToggle('toggle-ratings', 'ratings');
         bindToggle('toggle-vibes', 'vibes');
