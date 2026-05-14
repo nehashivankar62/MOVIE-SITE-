@@ -53,15 +53,254 @@
             background: rgba(255,255,255,0.14);
             border-color: rgba(255,255,255,0.9);
         }
+        .meta-year { font-family: 'JetBrains Mono', monospace; font-size: 0.7em; opacity: 0.55; letter-spacing: 0.05rem; }
+
+        /* USER AUTH STYLES */
+        .nav-right { display: flex; align-items: center; gap: 1rem; }
+        .signin-btn {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase;
+            letter-spacing: 0.15rem; padding: 0.4rem 1rem; border: 1px solid rgba(255,255,255,0.4);
+            background: transparent; color: #fff; cursor: pointer; transition: all 0.2s;
+        }
+        .signin-btn:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+        .user-avatar-btn {
+            width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5);
+            background: rgba(232,160,80,0.2); color: #e8a050; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem; font-weight: 700; cursor: pointer; display: none;
+            align-items: center; justify-content: center; transition: all 0.2s; letter-spacing: 0;
+        }
+        .user-avatar-btn:hover { border-color: #e8a050; background: rgba(232,160,80,0.3); }
+
+        /* AUTH MODAL */
+        .auth-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+            z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);
+        }
+        .auth-overlay.open { display: flex; }
+        .auth-modal {
+            background: #0d0f1a; border: 1px solid rgba(255,255,255,0.15); width: 100%; max-width: 420px;
+            padding: 3rem; position: relative;
+        }
+        .auth-modal h2 {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.4rem; margin-bottom: 2rem; opacity: 0.6;
+        }
+        .auth-modal .close-modal {
+            position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none;
+            color: #fff; cursor: pointer; font-size: 1.2rem; opacity: 0.5; line-height: 1;
+        }
+        .auth-modal .close-modal:hover { opacity: 1; }
+        .auth-field { margin-bottom: 1.2rem; }
+        .auth-field label {
+            display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+            text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.5; margin-bottom: 0.4rem;
+        }
+        .auth-field input {
+            width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+            padding: 0.6rem 0.8rem; outline: none; box-sizing: border-box; transition: border-color 0.2s;
+        }
+        .auth-field input:focus { border-color: #e8a050; }
+        .auth-submit {
+            width: 100%; padding: 0.75rem; background: #e8a050; color: #0d0f1a; border: none;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.2rem; cursor: pointer; margin-top: 0.5rem; font-weight: 700;
+            transition: opacity 0.2s;
+        }
+        .auth-submit:hover { opacity: 0.85; }
+        .auth-toggle {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-align: center;
+            margin-top: 1.5rem; opacity: 0.5;
+        }
+        .auth-toggle span { color: #e8a050; cursor: pointer; text-decoration: underline; }
+        .auth-toggle span:hover { opacity: 0.8; }
+        .auth-error {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: #e05050;
+            margin-bottom: 1rem; display: none;
+        }
+
+        /* USER PANEL */
+        .user-panel {
+            display: none; position: fixed; top: 0; right: 0; width: 360px; height: 100vh;
+            background: #0d0f1a; border-left: 1px solid rgba(255,255,255,0.1);
+            z-index: 5000; flex-direction: column; overflow-y: auto;
+        }
+        .user-panel.open { display: flex; }
+        .user-panel-overlay {
+            display: none; position: fixed; inset: 0; z-index: 4999;
+        }
+        .user-panel-overlay.open { display: block; }
+        .user-panel-header {
+            padding: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .user-panel-avatar {
+            width: 52px; height: 52px; border-radius: 50%; background: rgba(232,160,80,0.2);
+            border: 1px solid #e8a050; color: #e8a050; font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .user-panel-name { font-weight: 700; font-size: 1rem; }
+        .user-panel-email { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; opacity: 0.4; margin-top: 0.2rem; }
+        .user-panel-close {
+            margin-left: auto; background: none; border: none; color: #fff; cursor: pointer;
+            font-size: 1.2rem; opacity: 0.4; align-self: flex-start; padding: 0;
+        }
+        .user-panel-close:hover { opacity: 1; }
+        .user-panel-section { padding: 1.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .user-panel-section-title {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; text-transform: uppercase;
+            letter-spacing: 0.3rem; opacity: 0.35; margin-bottom: 1rem;
+        }
+        .user-stat { display: flex; justify-content: space-between; margin-bottom: 0.6rem; align-items: center; }
+        .user-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; opacity: 0.6; }
+        .user-stat-value { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #e8a050; }
+        .setting-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .setting-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; opacity: 0.7; }
+        .toggle-switch {
+            width: 32px; height: 18px; background: rgba(255,255,255,0.15); border-radius: 9px;
+            position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
+        }
+        .toggle-switch.on { background: #e8a050; }
+        .toggle-switch::after {
+            content: ''; position: absolute; width: 12px; height: 12px; background: #fff;
+            border-radius: 50%; top: 3px; left: 3px; transition: left 0.2s;
+        }
+        .toggle-switch.on::after { left: 17px; }
+        .saved-movie-item {
+            display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04); cursor: pointer;
+        }
+        .saved-movie-item:hover { opacity: 0.7; }
+        .saved-movie-thumb {
+            width: 36px; height: 52px; object-fit: cover; flex-shrink: 0;
+            background: rgba(255,255,255,0.05);
+        }
+        .saved-movie-info { flex: 1; min-width: 0; }
+        .saved-movie-title { font-size: 0.85rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .saved-movie-year { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; opacity: 0.4; margin-top: 0.15rem; }
+        .saved-movie-remove {
+            background: none; border: none; color: rgba(255,255,255,0.3); cursor: pointer;
+            font-size: 0.9rem; padding: 0.2rem; flex-shrink: 0;
+        }
+        .saved-movie-remove:hover { color: #e05050; }
+        .empty-state {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; opacity: 0.3;
+            text-align: center; padding: 1.5rem 0; text-transform: uppercase; letter-spacing: 0.1rem;
+        }
+        .signout-btn {
+            margin: 1.5rem 2rem; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+            text-transform: uppercase; letter-spacing: 0.2rem; padding: 0.5rem 1rem;
+            border: 1px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.5);
+            cursor: pointer; transition: all 0.2s; width: calc(100% - 4rem);
+        }
+        .signout-btn:hover { border-color: #e05050; color: #e05050; }
+
+        /* SAVE BUTTON ON CARDS */
+        .save-card-btn {
+            position: absolute; top: 0.6rem; right: 0.6rem; width: 28px; height: 28px;
+            background: rgba(13,15,26,0.85); border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.5); cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 0.8rem; z-index: 10; transition: all 0.2s;
+            border-radius: 2px;
+        }
+        .save-card-btn:hover { border-color: #e8a050; color: #e8a050; }
+        .save-card-btn.saved { border-color: #e8a050; color: #e8a050; background: rgba(232,160,80,0.15); }
     </style>
 </head>
 <body>
     <nav>
         <div class="logo">CineArchive</div>
-        <div class="search-wrap">
-            <input type="text" id="search-input" placeholder="SEARCH ARCHIVE..." autocomplete="off">
+        <div class="nav-right">
+            <div class="search-wrap">
+                <input type="text" id="search-input" placeholder="SEARCH ARCHIVE..." autocomplete="off">
+            </div>
+            <button class="signin-btn" id="signin-btn">SIGN IN</button>
+            <button class="user-avatar-btn" id="user-avatar-btn" title="My Account"></button>
         </div>
     </nav>
+
+    <!-- AUTH MODAL -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-modal">
+            <button class="close-modal" id="close-auth">✕</button>
+            <h2 id="auth-title">SIGN IN</h2>
+            <div class="auth-error" id="auth-error"></div>
+            <div class="auth-field" id="field-name" style="display:none">
+                <label>Display Name</label>
+                <input type="text" id="auth-name" placeholder="Your name" autocomplete="off">
+            </div>
+            <div class="auth-field">
+                <label>Email</label>
+                <input type="email" id="auth-email" placeholder="your@email.com" autocomplete="off">
+            </div>
+            <div class="auth-field">
+                <label>Password</label>
+                <input type="password" id="auth-password" placeholder="••••••••">
+            </div>
+            <button class="auth-submit" id="auth-submit">SIGN IN</button>
+            <div class="auth-toggle" id="auth-toggle">
+                No account? <span id="auth-switch">Create one</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER PANEL OVERLAY -->
+    <div class="user-panel-overlay" id="user-panel-overlay"></div>
+
+    <!-- USER PANEL -->
+    <div class="user-panel" id="user-panel">
+        <div class="user-panel-header">
+            <div class="user-panel-avatar" id="panel-avatar"></div>
+            <div>
+                <div class="user-panel-name" id="panel-name"></div>
+                <div class="user-panel-email" id="panel-email"></div>
+            </div>
+            <button class="user-panel-close" id="close-panel">✕</button>
+        </div>
+
+        <!-- Stats -->
+        <div class="user-panel-section">
+            <div class="user-panel-section-title">Overview</div>
+            <div class="user-stat"><span class="user-stat-label">Member since</span><span class="user-stat-value" id="panel-joined"></span></div>
+            <div class="user-stat"><span class="user-stat-label">Films saved</span><span class="user-stat-value" id="panel-saves-count">0</span></div>
+            <div class="user-stat"><span class="user-stat-label">Collection size</span><span class="user-stat-value" id="panel-collection-count">0</span></div>
+        </div>
+
+        <!-- Settings -->
+        <div class="user-panel-section">
+            <div class="user-panel-section-title">Settings</div>
+            <div class="setting-row">
+                <span class="setting-label">Email notifications</span>
+                <div class="toggle-switch" id="toggle-notif"></div>
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Show ratings on cards</span>
+                <div class="toggle-switch on" id="toggle-ratings"></div>
+            </div>
+            <div class="setting-row">
+                <span class="setting-label">Dark mode</span>
+                <div class="toggle-switch on" id="toggle-dark"></div>
+            </div>
+        </div>
+
+        <!-- Saved Films -->
+        <div class="user-panel-section">
+            <div class="user-panel-section-title">Saved Films</div>
+            <div id="saved-list"><div class="empty-state">No saved films yet</div></div>
+        </div>
+
+        <!-- Collection -->
+        <div class="user-panel-section">
+            <div class="user-panel-section-title">Collection</div>
+            <div id="collection-list"><div class="empty-state">Your collection is empty</div></div>
+        </div>
+
+        <button class="signout-btn" id="signout-btn">SIGN OUT</button>
+    </div>
 
     <main class="archive-container">
         <header class="home-hero">
@@ -79,7 +318,6 @@
                 .browse-option:hover { background: rgba(255,255,255,0.08); }
                 .browse-option.active { background: rgba(232,160,80,0.12); color: #e8a050; }
                 .drop-arrow { font-size: 0.5rem; transition: transform 0.2s; display: inline-block; }
-                .meta-year { font-family: 'JetBrains Mono', monospace; font-size: 0.7em; opacity: 0.55; letter-spacing: 0.05rem; }
                 .star-rating { display: flex; align-items: center; gap: 2px; margin-top: 0.5rem; }
                 .star { font-size: 0.85rem; color: rgba(255,255,255,0.15); line-height: 1; }
                 .star.full { color: #e8a050; }
@@ -925,6 +1163,230 @@
         });
 
         applyFilters();
+
+        // ── AUTH & USER SYSTEM ────────────────────────────────────────
+        const LS_USER = 'ca_user';
+        const LS_SAVES = 'ca_saves';
+        const LS_SETTINGS = 'ca_settings';
+
+        let currentUser = JSON.parse(localStorage.getItem(LS_USER) || 'null');
+        let saves = JSON.parse(localStorage.getItem(LS_SAVES) || '[]');
+        let settings = JSON.parse(localStorage.getItem(LS_SETTINGS) || '{"notif":false,"ratings":true,"dark":true}');
+
+        const signinBtn = document.getElementById('signin-btn');
+        const userAvatarBtn = document.getElementById('user-avatar-btn');
+        const authOverlay = document.getElementById('auth-overlay');
+        const closeAuth = document.getElementById('close-auth');
+        const authTitle = document.getElementById('auth-title');
+        const authSubmit = document.getElementById('auth-submit');
+        const authSwitch = document.getElementById('auth-switch');
+        const authToggle = document.getElementById('auth-toggle');
+        const authError = document.getElementById('auth-error');
+        const fieldName = document.getElementById('field-name');
+        const authName = document.getElementById('auth-name');
+        const authEmail = document.getElementById('auth-email');
+        const authPassword = document.getElementById('auth-password');
+        const userPanel = document.getElementById('user-panel');
+        const panelOverlay = document.getElementById('user-panel-overlay');
+        const closePanel = document.getElementById('close-panel');
+        const signoutBtn = document.getElementById('signout-btn');
+
+        let isSignUp = false;
+
+        function getInitials(name) {
+            return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        function renderAuthState() {
+            if (currentUser) {
+                signinBtn.style.display = 'none';
+                userAvatarBtn.style.display = 'flex';
+                userAvatarBtn.textContent = getInitials(currentUser.name);
+            } else {
+                signinBtn.style.display = '';
+                userAvatarBtn.style.display = 'none';
+            }
+            renderSaveButtons();
+        }
+
+        function renderPanel() {
+            if (!currentUser) return;
+            document.getElementById('panel-avatar').textContent = getInitials(currentUser.name);
+            document.getElementById('panel-name').textContent = currentUser.name;
+            document.getElementById('panel-email').textContent = currentUser.email;
+            document.getElementById('panel-joined').textContent = currentUser.joined;
+            document.getElementById('panel-saves-count').textContent = saves.length;
+            document.getElementById('panel-collection-count').textContent = saves.length;
+
+            // Settings toggles
+            ['notif','ratings','dark'].forEach(key => {
+                const el = document.getElementById('toggle-' + (key === 'notif' ? 'notif' : key === 'ratings' ? 'ratings' : 'dark'));
+                if (el) el.classList.toggle('on', !!settings[key]);
+            });
+
+            // Saved list
+            const savedList = document.getElementById('saved-list');
+            const collectionList = document.getElementById('collection-list');
+            if (saves.length === 0) {
+                savedList.innerHTML = '<div class="empty-state">No saved films yet</div>';
+                collectionList.innerHTML = '<div class="empty-state">Your collection is empty</div>';
+            } else {
+                const makeItem = (s) => `
+                    <div class="saved-movie-item" onclick="window.location='${s.href}'">
+                        <img class="saved-movie-thumb" src="${s.poster}" onerror="this.style.opacity=0">
+                        <div class="saved-movie-info">
+                            <div class="saved-movie-title">${s.title}</div>
+                            <div class="saved-movie-year">${s.year}</div>
+                        </div>
+                        <button class="saved-movie-remove" onclick="event.stopPropagation();removeSave('${s.href}')" title="Remove">✕</button>
+                    </div>`;
+                savedList.innerHTML = saves.map(makeItem).join('');
+                collectionList.innerHTML = saves.map(makeItem).join('');
+            }
+        }
+
+        function openPanel() {
+            renderPanel();
+            userPanel.classList.add('open');
+            panelOverlay.classList.add('open');
+        }
+        function closeUserPanel() {
+            userPanel.classList.remove('open');
+            panelOverlay.classList.remove('open');
+        }
+
+        function openAuth(signUp = false) {
+            isSignUp = signUp;
+            authError.style.display = 'none';
+            authEmail.value = ''; authPassword.value = ''; authName.value = '';
+            fieldName.style.display = isSignUp ? '' : 'none';
+            authTitle.textContent = isSignUp ? 'CREATE ACCOUNT' : 'SIGN IN';
+            authSubmit.textContent = isSignUp ? 'CREATE ACCOUNT' : 'SIGN IN';
+            authToggle.innerHTML = isSignUp
+                ? 'Already have one? <span id="auth-switch">Sign in</span>'
+                : 'No account? <span id="auth-switch">Create one</span>';
+            document.getElementById('auth-switch').onclick = () => openAuth(!isSignUp);
+            authOverlay.classList.add('open');
+            setTimeout(() => (isSignUp ? authName : authEmail).focus(), 50);
+        }
+
+        function doAuth() {
+            const email = authEmail.value.trim();
+            const password = authPassword.value;
+            const name = authName.value.trim();
+            authError.style.display = 'none';
+
+            if (!email || !password) { showAuthError('Please fill in all fields.'); return; }
+            if (isSignUp && !name) { showAuthError('Please enter your display name.'); return; }
+            if (password.length < 6) { showAuthError('Password must be at least 6 characters.'); return; }
+
+            if (isSignUp) {
+                const existing = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
+                if (existing[email]) { showAuthError('An account with this email already exists.'); return; }
+                existing[email] = { name, password };
+                localStorage.setItem('ca_accounts', JSON.stringify(existing));
+                currentUser = { name, email, joined: new Date().getFullYear() + '' };
+            } else {
+                const accounts = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
+                const acc = accounts[email];
+                if (!acc || acc.password !== password) { showAuthError('Invalid email or password.'); return; }
+                currentUser = { name: acc.name, email, joined: new Date().getFullYear() + '' };
+            }
+
+            localStorage.setItem(LS_USER, JSON.stringify(currentUser));
+            authOverlay.classList.remove('open');
+            renderAuthState();
+        }
+
+        function showAuthError(msg) {
+            authError.textContent = msg;
+            authError.style.display = 'block';
+        }
+
+        function removeSave(href) {
+            saves = saves.filter(s => s.href !== href);
+            localStorage.setItem(LS_SAVES, JSON.stringify(saves));
+            renderPanel();
+            renderSaveButtons();
+        }
+
+        function toggleSave(card) {
+            if (!currentUser) { openAuth(false); return; }
+            const href = card.getAttribute('href');
+            const already = saves.find(s => s.href === href);
+            if (already) {
+                saves = saves.filter(s => s.href !== href);
+            } else {
+                const img = card.querySelector('.movie-poster');
+                const title = card.querySelector('h2')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+                const year = card.querySelector('.meta-year')?.textContent || '';
+                saves.push({ href, title, year, poster: img?.src || '' });
+            }
+            localStorage.setItem(LS_SAVES, JSON.stringify(saves));
+            renderSaveButtons();
+        }
+
+        function renderSaveButtons() {
+            document.querySelectorAll('.save-card-btn').forEach(btn => {
+                const card = btn.closest('.movie-card');
+                const href = card?.getAttribute('href');
+                const saved = saves.some(s => s.href === href);
+                btn.classList.toggle('saved', saved);
+                btn.title = saved ? 'Remove from saves' : 'Save film';
+                btn.innerHTML = saved ? '★' : '☆';
+            });
+        }
+
+        // Inject save buttons into all movie-poster-wrap elements
+        function injectSaveBtns() {
+            document.querySelectorAll('.movie-card').forEach(card => {
+                if (card.querySelector('.save-card-btn')) return;
+                const wrap = card.querySelector('.movie-poster-wrap');
+                if (!wrap) return;
+                const btn = document.createElement('button');
+                btn.className = 'save-card-btn';
+                btn.innerHTML = '☆';
+                btn.title = 'Save film';
+                btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleSave(card); });
+                wrap.appendChild(btn);
+            });
+            renderSaveButtons();
+        }
+
+        // Wait for poster wraps to be injected, then add save buttons
+        requestAnimationFrame(() => requestAnimationFrame(injectSaveBtns));
+
+        // Settings toggles
+        ['toggle-notif','toggle-ratings','toggle-dark'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const key = id === 'toggle-notif' ? 'notif' : id === 'toggle-ratings' ? 'ratings' : 'dark';
+            el.addEventListener('click', () => {
+                settings[key] = !settings[key];
+                el.classList.toggle('on', settings[key]);
+                localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
+            });
+        });
+
+        // Event listeners
+        signinBtn.addEventListener('click', () => openAuth(false));
+        userAvatarBtn.addEventListener('click', openPanel);
+        closeAuth.addEventListener('click', () => authOverlay.classList.remove('open'));
+        authOverlay.addEventListener('click', e => { if (e.target === authOverlay) authOverlay.classList.remove('open'); });
+        authSubmit.addEventListener('click', doAuth);
+        [authEmail, authPassword, authName].forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') doAuth(); }));
+        closePanel.addEventListener('click', closeUserPanel);
+        panelOverlay.addEventListener('click', closeUserPanel);
+        signoutBtn.addEventListener('click', () => {
+            currentUser = null;
+            saves = [];
+            localStorage.removeItem(LS_USER);
+            localStorage.removeItem(LS_SAVES);
+            closeUserPanel();
+            renderAuthState();
+        });
+
+        renderAuthState();
     </script>
 </body>
 </html>
