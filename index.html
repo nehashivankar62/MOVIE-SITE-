@@ -755,7 +755,7 @@
 
         let activeGenre = 'all', activeYear = 'all', activeRating = 'none', activePopular = 'all';
 
-         Reformat meta: "Director  Year" -> Director on top, Year below
+        // Reformat meta: "Director  Year" -> Director on top, Year below
         document.querySelectorAll('.movie-card .meta').forEach(el => {
             const text = el.textContent.trim();
             const match = text.match(/^(.+?)\s{2,}(\d{4})$/);
@@ -767,7 +767,7 @@
             }
         });
 
-         Build year dropdown from card data-year or meta
+        // Build year dropdown from card data-year or meta
         const yearPanel = document.getElementById('year-panel');
         const years = new Set();
         document.querySelectorAll('.movie-card').forEach(card => {
@@ -784,7 +784,7 @@
         yearPanel.appendChild(mkOpt('all', 'All Years', true));
         [...years].sort((a, b) => b - a).forEach(yr => yearPanel.appendChild(mkOpt(String(yr), yr, false)));
 
-         Dropdown toggle
+        // Dropdown toggle
         document.querySelectorAll('.browse-dropdown').forEach(dropdown => {
             dropdown.querySelector('.browse-btn').addEventListener('click', e => {
                 e.stopPropagation();
@@ -802,7 +802,7 @@
         }
         document.addEventListener('click', closeAll);
 
-         Option selection
+        // Option selection
         document.addEventListener('click', e => {
             const opt = e.target.closest('.browse-option');
             if (!opt) return;
@@ -861,7 +861,7 @@
 
         searchInput.addEventListener('input', applyFilters);
 
-         Ratings lookup for all cards
+        // Ratings lookup for all cards
         const RATINGS = {
             'matrix.html':4.1,'parasite.html':4.2,'dune.html':3.9,'moonlight.html':4.2,
             'in-the-mood-for-love.html':4.3,'chungking-express.html':4.3,'happy-together.html':4.1,
@@ -893,7 +893,7 @@
             return s;
         }
 
-         Inject stars and wrap poster images for all cards
+        // Inject stars and wrap poster images for all cards
         document.querySelectorAll('.movie-card').forEach(card => {
             const href = card.getAttribute('href') || '';
             const key = href.split('/').pop();
@@ -909,7 +909,7 @@
                 }
             }
 
-             Wrap poster in a container for fallback
+            // Wrap poster in a container for fallback
             const img = card.querySelector('.movie-poster');
             if (img && !img.closest('.movie-poster-wrap')) {
                 const wrap = document.createElement('div');
