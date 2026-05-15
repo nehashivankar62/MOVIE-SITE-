@@ -1,1 +1,4 @@
 node_modules/
+comments.db
+*.db-shm
+*.db-wal

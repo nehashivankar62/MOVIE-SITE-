@@ -489,41 +489,35 @@
     </div>
 
     <script>
-        const LS_USER = 'ca_user';
-        const LS_SAVES = 'ca_saves';
-        const LS_SETTINGS = 'ca_settings';
-        const LS_THEME = 'ca_theme';
-
-        let user = JSON.parse(localStorage.getItem(LS_USER) || 'null');
-        let saves = JSON.parse(localStorage.getItem(LS_SAVES) || '[]');
-        let settings = JSON.parse(localStorage.getItem(LS_SETTINGS) || '{"compact":false,"ratings":true,"vibes":true,"director":true,"sort":"alpha","notifNew":false,"notifDigest":false,"notifCommunity":false,"public":false,"analytics":true}');
-        let currentTheme = localStorage.getItem(LS_THEME) || 'dark';
+        const CA_TOKEN = 'ca_token';
+        let user = null;
+        let saves = [];
+        let settings = {};
         let dirty = false;
 
-        // Redirect if not logged in
-        if (!user) { window.location.href = 'index.html'; }
-
+        function getToken() { return localStorage.getItem(CA_TOKEN); }
+        function authHeaders(extra) {
+            const t = getToken();
+            return Object.assign({ 'Content-Type': 'application/json' }, t ? { 'Authorization': 'Bearer ' + t } : {}, extra);
+        }
         function getInitials(name) {
-            return (name || '').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+            return (name || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
         }
 
-        // Apply theme
+        // Theme (apply instantly from cache, then sync from API)
         function setTheme(t) {
-            currentTheme = t;
-            document.documentElement.setAttribute('data-theme', t);
-            document.getElementById('theme-dark').classList.toggle('selected', t === 'dark');
+            document.documentElement.setAttribute('data-theme', t || 'dark');
+            document.getElementById('theme-dark').classList.toggle('selected', (t || 'dark') === 'dark');
             document.getElementById('theme-light').classList.toggle('selected', t === 'light');
-            localStorage.setItem(LS_THEME, t);
         }
-        setTheme(currentTheme);
+        setTheme(localStorage.getItem('ca_theme') || 'dark');
 
-        // Populate nav
-        if (user) {
+        function renderNav() {
+            if (!user) return;
             document.getElementById('nav-avatar').textContent = getInitials(user.name);
             document.getElementById('nav-username').textContent = user.name;
         }
 
-        // Populate profile section
         function renderProfile() {
             if (!user) return;
             document.getElementById('profile-avatar-lg').textContent = getInitials(user.name);
@@ -531,56 +525,67 @@
             document.getElementById('profile-email-display').textContent = user.email;
             document.getElementById('input-name').value = user.name;
             document.getElementById('input-email').value = user.email;
+            document.getElementById('input-password').value = '';
         }
-        renderProfile();
 
-        // Library count
-        document.getElementById('library-count').textContent = saves.length + ' film' + (saves.length !== 1 ? 's' : '') + ' saved';
-
-        // Bind toggles
-        const INSTANT_SAVE_KEYS = ['compact'];
-
-        function bindToggle(id, key) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.classList.toggle('on', !!settings[key]);
-            el.addEventListener('click', () => {
-                settings[key] = !settings[key];
-                el.classList.toggle('on', settings[key]);
-                if (INSTANT_SAVE_KEYS.includes(key)) {
-                    localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
-                } else {
-                    markDirty();
-                }
+        function applySettings(s) {
+            settings = s;
+            // Theme
+            setTheme(s.theme || 'dark');
+            localStorage.setItem('ca_theme', s.theme || 'dark');
+            // Keep compact cached for instant load on index
+            localStorage.setItem('ca_settings', JSON.stringify({ compact: s.compact }));
+            // Toggles
+            const map = {
+                'toggle-compact': 'compact', 'toggle-ratings': 'ratings',
+                'toggle-vibes': 'vibes', 'toggle-director': 'director',
+                'toggle-notif-new': 'notifNew', 'toggle-notif-digest': 'notifDigest',
+                'toggle-notif-community': 'notifCommunity',
+                'toggle-public': 'public', 'toggle-analytics': 'analytics',
+            };
+            Object.entries(map).forEach(([id, key]) => {
+                document.getElementById(id)?.classList.toggle('on', !!s[key]);
+            });
+            // Radios
+            document.querySelectorAll('.radio-option').forEach(opt => {
+                opt.classList.toggle('selected', settings[opt.dataset.group] === opt.dataset.value);
             });
         }
-        bindToggle('toggle-compact', 'compact');
-        bindToggle('toggle-ratings', 'ratings');
-        bindToggle('toggle-vibes', 'vibes');
-        bindToggle('toggle-director', 'director');
-        bindToggle('toggle-notif-new', 'notifNew');
-        bindToggle('toggle-notif-digest', 'notifDigest');
-        bindToggle('toggle-notif-community', 'notifCommunity');
-        bindToggle('toggle-public', 'public');
-        bindToggle('toggle-analytics', 'analytics');
 
-        // Bind radio groups
-        document.querySelectorAll('.radio-option').forEach(opt => {
-            const group = opt.dataset.group;
-            const value = opt.dataset.value;
-            if (settings[group] === value) opt.classList.add('selected');
-            opt.addEventListener('click', () => {
-                document.querySelectorAll(`.radio-option[data-group="${group}"]`).forEach(o => o.classList.remove('selected'));
-                opt.classList.add('selected');
-                settings[group] = value;
+        function updateLibraryCount() {
+            const el = document.getElementById('library-count');
+            if (el) el.textContent = saves.length + ' film' + (saves.length !== 1 ? 's' : '') + ' saved';
+        }
+
+        // Toggles
+        ['toggle-compact','toggle-ratings','toggle-vibes','toggle-director',
+         'toggle-notif-new','toggle-notif-digest','toggle-notif-community',
+         'toggle-public','toggle-analytics'].forEach(id => {
+            document.getElementById(id)?.addEventListener('click', function() {
+                this.classList.toggle('on');
                 markDirty();
             });
         });
 
-        // Profile inputs mark dirty
+        // Radios
+        document.querySelectorAll('.radio-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                document.querySelectorAll(`.radio-option[data-group="${opt.dataset.group}"]`).forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                markDirty();
+            });
+        });
+
+        // Profile inputs
         ['input-name','input-email','input-password'].forEach(id => {
             document.getElementById(id)?.addEventListener('input', markDirty);
         });
+
+        // Theme picker
+        window.setTheme = function(t) {
+            setTheme(t);
+            markDirty();
+        };
 
         // Sidebar navigation
         document.querySelectorAll('.sidebar-link').forEach(link => {
@@ -588,8 +593,7 @@
                 document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
                 document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
                 link.classList.add('active');
-                const section = link.dataset.section;
-                document.getElementById('section-' + section)?.classList.add('active');
+                document.getElementById('section-' + link.dataset.section)?.classList.add('active');
             });
         });
 
@@ -598,51 +602,101 @@
             document.getElementById('save-bar').classList.add('visible');
         }
 
-        function saveSettings() {
-            // Save profile changes
-            const newName = document.getElementById('input-name').value.trim();
+        function collectSettings() {
+            const tog = (id) => document.getElementById(id)?.classList.contains('on') ?? false;
+            const radio = (group) => document.querySelector(`.radio-option.selected[data-group="${group}"]`)?.dataset.value ?? 'alpha';
+            const theme = document.getElementById('theme-light')?.classList.contains('selected') ? 'light' : 'dark';
+            return {
+                compact: tog('toggle-compact'), ratings: tog('toggle-ratings'),
+                vibes: tog('toggle-vibes'), director: tog('toggle-director'),
+                sort: radio('sort'), theme,
+                notifNew: tog('toggle-notif-new'), notifDigest: tog('toggle-notif-digest'),
+                notifCommunity: tog('toggle-notif-community'),
+                public: tog('toggle-public'), analytics: tog('toggle-analytics'),
+            };
+        }
+
+        async function saveSettings() {
+            const s = collectSettings();
+            const newName  = document.getElementById('input-name').value.trim();
             const newEmail = document.getElementById('input-email').value.trim();
-            const newPass = document.getElementById('input-password').value;
-            if (newName) user.name = newName;
-            if (newEmail) user.email = newEmail;
-            if (newPass && newPass.length >= 6) {
-                const accounts = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
-                if (accounts[user.email]) accounts[user.email].password = newPass;
-                localStorage.setItem('ca_accounts', JSON.stringify(accounts));
-            }
-            localStorage.setItem(LS_USER, JSON.stringify(user));
-            localStorage.setItem(LS_SETTINGS, JSON.stringify(settings));
-            renderProfile();
-            document.getElementById('nav-avatar').textContent = getInitials(user.name);
-            document.getElementById('nav-username').textContent = user.name;
-            dirty = false;
-            document.getElementById('save-bar').classList.remove('visible');
+            const newPass  = document.getElementById('input-password').value;
+
+            try {
+                // Save settings
+                await fetch('/api/settings', {
+                    method: 'PUT', headers: authHeaders(),
+                    body: JSON.stringify(s),
+                });
+                // Update theme cache
+                localStorage.setItem('ca_theme', s.theme);
+                localStorage.setItem('ca_settings', JSON.stringify({ compact: s.compact }));
+
+                // Update profile if changed
+                if (newName !== user.name || newEmail !== user.email || newPass) {
+                    const body = {};
+                    if (newName)  body.name  = newName;
+                    if (newEmail) body.email = newEmail;
+                    if (newPass && newPass.length >= 6) body.password = newPass;
+                    const data = await fetch('/api/auth/profile', {
+                        method: 'PUT', headers: authHeaders(),
+                        body: JSON.stringify(body),
+                    }).then(r => r.json());
+                    if (data.ok) {
+                        localStorage.setItem(CA_TOKEN, data.token);
+                        user = data.user;
+                        renderNav(); renderProfile();
+                    }
+                }
+
+                settings = s;
+                dirty = false;
+                document.getElementById('save-bar').classList.remove('visible');
+            } catch (_) { alert('Failed to save. Please try again.'); }
         }
 
-        function exportLibrary() {
-            const blob = new Blob([JSON.stringify(saves, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'cinearchive-library.json';
-            a.click();
+        async function exportLibrary() {
+            try {
+                const data = await fetch('/api/saves', { headers: authHeaders() }).then(r => r.json());
+                const blob = new Blob([JSON.stringify(data.saves || [], null, 2)], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'cinearchive-library.json';
+                a.click();
+            } catch (_) { alert('Export failed.'); }
         }
 
-        function clearSaves() {
+        async function clearSaves() {
             if (!confirm('Clear all saved films? This cannot be undone.')) return;
+            await fetch('/api/saves', { method: 'DELETE', headers: authHeaders() }).catch(() => {});
             saves = [];
-            localStorage.setItem(LS_SAVES, JSON.stringify(saves));
-            document.getElementById('library-count').textContent = '0 films saved';
+            updateLibraryCount();
         }
 
-        function deleteAccount() {
+        async function deleteAccount() {
             if (!confirm('Delete your account permanently? This cannot be undone.')) return;
-            const accounts = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
-            delete accounts[user.email];
-            localStorage.setItem('ca_accounts', JSON.stringify(accounts));
-            localStorage.removeItem(LS_USER);
-            localStorage.removeItem(LS_SAVES);
+            await fetch('/api/auth/account', { method: 'DELETE', headers: authHeaders() }).catch(() => {});
+            localStorage.removeItem(CA_TOKEN);
             window.location.href = 'index.html';
         }
+
+        // Init — restore session then load settings & saves
+        (async () => {
+            const token = getToken();
+            if (!token) { window.location.href = 'index.html'; return; }
+            try {
+                const [meData, settingsData, savesData] = await Promise.all([
+                    fetch('/api/auth/me',   { headers: authHeaders() }).then(r => r.json()),
+                    fetch('/api/settings',  { headers: authHeaders() }).then(r => r.json()),
+                    fetch('/api/saves',     { headers: authHeaders() }).then(r => r.json()),
+                ]);
+                if (!meData.ok) { window.location.href = 'index.html'; return; }
+                user = meData.user;
+                saves = savesData.saves || [];
+                renderNav(); renderProfile(); updateLibraryCount();
+                if (settingsData.ok) applySettings(settingsData.settings);
+            } catch (_) { window.location.href = 'index.html'; }
+        })();
     </script>
 </body>
 </html>

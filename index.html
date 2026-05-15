@@ -1347,43 +1347,44 @@
 
         applyFilters();
 
-        // Apply compact view from settings
-        (function() {
-            const s = JSON.parse(localStorage.getItem('ca_settings') || '{}');
-            if (s.compact) document.getElementById('movie-grid').classList.add('compact');
-        })();
+        // Apply compact view (cached from last session for instant load)
+        if (JSON.parse(localStorage.getItem('ca_settings') || '{}').compact)
+            document.getElementById('movie-grid').classList.add('compact');
 
         // ── AUTH & USER SYSTEM ────────────────────────────────────────
-        const LS_USER = 'ca_user';
-        const LS_SAVES = 'ca_saves';
-        const LS_SETTINGS = 'ca_settings';
+        const CA_TOKEN = 'ca_token';
 
-        let currentUser = JSON.parse(localStorage.getItem(LS_USER) || 'null');
-        let saves = JSON.parse(localStorage.getItem(LS_SAVES) || '[]');
-        let settings = JSON.parse(localStorage.getItem(LS_SETTINGS) || '{"notif":false,"ratings":true,"dark":true}');
+        let currentUser = null;
+        let saves = [];
 
-        const signinBtn = document.getElementById('signin-btn');
+        function getToken() { return localStorage.getItem(CA_TOKEN); }
+        function authHeaders() {
+            const t = getToken();
+            return t ? { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t }
+                     : { 'Content-Type': 'application/json' };
+        }
+
+        const signinBtn    = document.getElementById('signin-btn');
         const userAvatarBtn = document.getElementById('user-avatar-btn');
-        const authOverlay = document.getElementById('auth-overlay');
-        const closeAuth = document.getElementById('close-auth');
-        const authTitle = document.getElementById('auth-title');
-        const authSubmit = document.getElementById('auth-submit');
-        const authSwitch = document.getElementById('auth-switch');
-        const authToggle = document.getElementById('auth-toggle');
-        const authError = document.getElementById('auth-error');
-        const fieldName = document.getElementById('field-name');
-        const authName = document.getElementById('auth-name');
-        const authEmail = document.getElementById('auth-email');
+        const authOverlay  = document.getElementById('auth-overlay');
+        const closeAuth    = document.getElementById('close-auth');
+        const authTitle    = document.getElementById('auth-title');
+        const authSubmit   = document.getElementById('auth-submit');
+        const authToggle   = document.getElementById('auth-toggle');
+        const authError    = document.getElementById('auth-error');
+        const fieldName    = document.getElementById('field-name');
+        const authName     = document.getElementById('auth-name');
+        const authEmail    = document.getElementById('auth-email');
         const authPassword = document.getElementById('auth-password');
-        const userPanel = document.getElementById('user-panel');
+        const userPanel    = document.getElementById('user-panel');
         const panelOverlay = document.getElementById('user-panel-overlay');
-        const closePanel = document.getElementById('close-panel');
-        const signoutBtn = document.getElementById('signout-btn');
+        const closePanel   = document.getElementById('close-panel');
+        const signoutBtn   = document.getElementById('signout-btn');
 
         let isSignUp = false;
 
         function getInitials(name) {
-            return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+            return (name || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
         }
 
         function renderAuthState() {
@@ -1398,6 +1399,15 @@
             renderSaveButtons();
         }
 
+        async function loadSaves() {
+            if (!currentUser) return;
+            try {
+                const data = await fetch('/api/saves', { headers: authHeaders() }).then(r => r.json());
+                if (data.ok) saves = data.saves;
+                renderSaveButtons();
+            } catch (_) {}
+        }
+
         function renderPanel() {
             if (!currentUser) return;
             document.getElementById('panel-avatar').textContent = getInitials(currentUser.name);
@@ -1406,17 +1416,16 @@
             const countEl = document.getElementById('panel-saves-count');
             if (countEl) countEl.textContent = saves.length ? '(' + saves.length + ')' : '';
 
-            // Saved list
             const savedList = document.getElementById('saved-list');
-            if (saves.length === 0) {
+            if (!saves.length) {
                 savedList.innerHTML = '<div class="empty-state">No saved films yet</div>';
             } else {
                 const makeItem = (s) => `
                     <div class="saved-movie-item" onclick="window.location='${s.href}'">
-                        <img class="saved-movie-thumb" src="${s.poster}" onerror="this.style.opacity=0">
+                        <img class="saved-movie-thumb" src="${s.poster || ''}" onerror="this.style.opacity=0">
                         <div class="saved-movie-info">
-                            <div class="saved-movie-title">${s.title}</div>
-                            <div class="saved-movie-year">${s.year}</div>
+                            <div class="saved-movie-title">${s.title || ''}</div>
+                            <div class="saved-movie-year">${s.year || ''}</div>
                         </div>
                         <button class="saved-movie-remove" onclick="event.stopPropagation();removeSave('${s.href}')" title="Remove">✕</button>
                     </div>`;
@@ -1424,15 +1433,8 @@
             }
         }
 
-        function openPanel() {
-            renderPanel();
-            userPanel.classList.add('open');
-            panelOverlay.classList.add('open');
-        }
-        function closeUserPanel() {
-            userPanel.classList.remove('open');
-            panelOverlay.classList.remove('open');
-        }
+        function openPanel() { renderPanel(); userPanel.classList.add('open'); panelOverlay.classList.add('open'); }
+        function closeUserPanel() { userPanel.classList.remove('open'); panelOverlay.classList.remove('open'); }
 
         function openAuth(signUp = false) {
             isSignUp = signUp;
@@ -1449,66 +1451,73 @@
             setTimeout(() => (isSignUp ? authName : authEmail).focus(), 50);
         }
 
-        function doAuth() {
+        async function doAuth() {
             const email = authEmail.value.trim();
             const password = authPassword.value;
             const name = authName.value.trim();
             authError.style.display = 'none';
 
             if (!email || !password) { showAuthError('Please fill in all fields.'); return; }
-            if (isSignUp && !name) { showAuthError('Please enter your display name.'); return; }
+            if (isSignUp && !name)   { showAuthError('Please enter your display name.'); return; }
             if (password.length < 6) { showAuthError('Password must be at least 6 characters.'); return; }
 
-            if (isSignUp) {
-                const existing = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
-                if (existing[email]) { showAuthError('An account with this email already exists.'); return; }
-                existing[email] = { name, password };
-                localStorage.setItem('ca_accounts', JSON.stringify(existing));
-                currentUser = { name, email, joined: new Date().getFullYear() + '' };
-            } else {
-                const accounts = JSON.parse(localStorage.getItem('ca_accounts') || '{}');
-                const acc = accounts[email];
-                if (!acc || acc.password !== password) { showAuthError('Invalid email or password.'); return; }
-                currentUser = { name: acc.name, email, joined: new Date().getFullYear() + '' };
+            authSubmit.disabled = true;
+            authSubmit.textContent = '...';
+            try {
+                const endpoint = isSignUp ? '/api/auth/register' : '/api/auth/login';
+                const body = isSignUp ? { name, email, password } : { email, password };
+                const data = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body),
+                }).then(r => r.json());
+
+                if (!data.ok) { showAuthError(data.error || 'Something went wrong.'); return; }
+                localStorage.setItem(CA_TOKEN, data.token);
+                currentUser = data.user;
+                authOverlay.classList.remove('open');
+                await loadSaves();
+                renderAuthState();
+            } catch (_) {
+                showAuthError('Network error. Please try again.');
+            } finally {
+                authSubmit.disabled = false;
+                authSubmit.textContent = isSignUp ? 'CREATE ACCOUNT' : 'SIGN IN';
             }
-
-            localStorage.setItem(LS_USER, JSON.stringify(currentUser));
-            authOverlay.classList.remove('open');
-            renderAuthState();
         }
 
-        function showAuthError(msg) {
-            authError.textContent = msg;
-            authError.style.display = 'block';
-        }
+        function showAuthError(msg) { authError.textContent = msg; authError.style.display = 'block'; }
 
-        function removeSave(href) {
+        async function removeSave(href) {
             saves = saves.filter(s => s.href !== href);
-            localStorage.setItem(LS_SAVES, JSON.stringify(saves));
-            renderPanel();
-            renderSaveButtons();
+            renderPanel(); renderSaveButtons();
+            try { await fetch('/api/saves/' + encodeURIComponent(href), { method: 'DELETE', headers: authHeaders() }); } catch (_) {}
         }
 
-        function toggleSave(card) {
+        async function toggleSave(card) {
             if (!currentUser) { openAuth(false); return; }
             const href = card.getAttribute('href');
-            const already = saves.find(s => s.href === href);
+            const already = saves.some(s => s.href === href);
             if (already) {
                 saves = saves.filter(s => s.href !== href);
+                renderSaveButtons();
+                fetch('/api/saves/' + encodeURIComponent(href), { method: 'DELETE', headers: authHeaders() }).catch(() => {});
             } else {
-                const img = card.querySelector('.movie-poster');
+                const img   = card.querySelector('.movie-poster');
                 const title = card.querySelector('h2')?.textContent?.replace(/\s+/g, ' ').trim() || '';
-                const year = card.querySelector('.meta-year')?.textContent || '';
+                const year  = card.querySelector('.meta-year')?.textContent || '';
                 saves.push({ href, title, year, poster: img?.src || '' });
+                renderSaveButtons();
+                fetch('/api/saves', {
+                    method: 'POST', headers: authHeaders(),
+                    body: JSON.stringify({ href, title, year, poster: img?.src || '' }),
+                }).catch(() => {});
             }
-            localStorage.setItem(LS_SAVES, JSON.stringify(saves));
-            renderSaveButtons();
         }
 
         function renderSaveButtons() {
             document.querySelectorAll('.save-card-btn').forEach(btn => {
-                const card = btn.closest('.movie-card');
-                const href = card?.getAttribute('href');
+                const href = btn.closest('.movie-card')?.getAttribute('href');
                 const saved = saves.some(s => s.href === href);
                 btn.classList.toggle('saved', saved);
                 btn.title = saved ? 'Remove from saves' : 'Save film';
@@ -1516,7 +1525,6 @@
             });
         }
 
-        // Inject save buttons into all movie-poster-wrap elements
         function injectSaveBtns() {
             document.querySelectorAll('.movie-card').forEach(card => {
                 if (card.querySelector('.save-card-btn')) return;
@@ -1524,17 +1532,14 @@
                 if (!wrap) return;
                 const btn = document.createElement('button');
                 btn.className = 'save-card-btn';
-                btn.innerHTML = '☆';
-                btn.title = 'Save film';
+                btn.innerHTML = '☆'; btn.title = 'Save film';
                 btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleSave(card); });
                 wrap.appendChild(btn);
             });
             renderSaveButtons();
         }
 
-        // Wait for poster wraps to be injected, then add save buttons
         requestAnimationFrame(() => requestAnimationFrame(injectSaveBtns));
-
 
         // Event listeners
         signinBtn.addEventListener('click', () => openAuth(false));
@@ -1546,15 +1551,22 @@
         closePanel.addEventListener('click', closeUserPanel);
         panelOverlay.addEventListener('click', closeUserPanel);
         signoutBtn.addEventListener('click', () => {
-            currentUser = null;
-            saves = [];
-            localStorage.removeItem(LS_USER);
-            localStorage.removeItem(LS_SAVES);
-            closeUserPanel();
-            renderAuthState();
+            localStorage.removeItem(CA_TOKEN);
+            currentUser = null; saves = [];
+            closeUserPanel(); renderAuthState();
         });
 
-        renderAuthState();
+        // Restore session from stored token
+        (async () => {
+            const token = getToken();
+            if (!token) return renderAuthState();
+            try {
+                const data = await fetch('/api/auth/me', { headers: authHeaders() }).then(r => r.json());
+                if (data.ok) { currentUser = data.user; await loadSaves(); }
+                else localStorage.removeItem(CA_TOKEN);
+            } catch (_) {}
+            renderAuthState();
+        })();
     </script>
 </body>
 </html>
