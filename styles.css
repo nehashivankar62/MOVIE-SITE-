@@ -22,11 +22,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Poster hero — created dynamically by app.js on detail pages */
-#poster-hero {
-    transition: filter 0.05s linear, transform 0.05s linear;
-}
-
 a {
     color: inherit;
     text-decoration: none;

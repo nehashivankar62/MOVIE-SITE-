@@ -114,50 +114,17 @@
             .hero-title { font-size: 3rem; }
             h2.section-lead { font-size: 1.8rem; }
         }
-
-        /* ── Poster hero ── */
-        #poster-hero {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100vh;
-            background: url('https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe') center 20% / cover no-repeat;
-            z-index: 1;
-            will-change: filter, opacity;
-        }
-        #poster-hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(0,0,0,0.3)  0%,
-                rgba(0,0,0,0.1) 30%,
-                rgba(0,0,0,0.6) 70%,
-                var(--m-black)  100%
-            );
-        }
-        .editorial-container {
-            position: relative;
-            z-index: 2;
-            background: var(--m-black);
-            margin-top: 60vh !important;
-            padding-top: 4rem !important;
-        }
     </style>
 </head>
 <body>
-    <!-- Poster hero — blurs and fades as user scrolls -->
-    <div id="poster-hero">
-        <div id="poster-hero-overlay"></div>
-    </div>
-
     <nav style="padding: 2rem; position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.7rem; z-index: 100; color: var(--m-green); mix-blend-mode: difference;">
         <a href="index.html" style="color: inherit; text-decoration: none;">← ARCHIVE</a>
         <div>WACHOWSKI  THE_MATRIX  1999</div>
     </nav>
 
     <div class="editorial-container">
-        <header style="display: flex; gap: 3rem; align-items: flex-start;">
-            <img src="https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe" alt="The Matrix" style="width: 160px; flex-shrink: 0; border: 1px solid var(--m-dim); box-shadow: 0 8px 32px rgba(0,0,0,0.6);">
+        <header style="margin-top: 10vh; display: flex; gap: 3rem; align-items: flex-start;">
+            <img src="https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe" alt="The Matrix" style="width: 180px; flex-shrink: 0; border: 1px solid var(--c-dim);">
             <div>
             <h1 class="hero-title">THE<br><span>MATRIX</span></h1>
             <p style="font-size: 1.2rem; opacity: 0.8;">A cybernetic myth about the choice between a comfortable lie and a harsh reality, processed in green-tinted code.</p>
@@ -228,21 +195,6 @@
             [EOF]  CINEARCHIVE_DECODED  1999-2026
         </footer>
     </div>
-    <script>
-        (function() {
-            var hero = document.getElementById('poster-hero');
-            var vh = window.innerHeight;
-            window.addEventListener('scroll', function() {
-                var s = window.scrollY;
-                // Blur: ramps 0→16px over first 50vh of scroll
-                var blur = Math.min(s / (vh * 0.5), 1) * 16;
-                // Opacity: stays 1 until 20vh scrolled, then fades to 0 by 80vh
-                var opacity = 1 - Math.max(0, Math.min((s - vh * 0.2) / (vh * 0.6), 1));
-                hero.style.filter  = 'blur(' + blur + 'px)';
-                hero.style.opacity = opacity;
-            }, { passive: true });
-        })();
-    </script>
     <script src="app.js"></script>
 </body>
 </html>
