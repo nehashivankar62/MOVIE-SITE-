@@ -1,6 +1,7 @@
 import express from 'express';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { readFileSync } from 'fs';
 import Database from 'better-sqlite3';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
@@ -292,6 +293,37 @@ app.put('/api/settings', requireAuth, (req, res) => {
 
 app.get('/api/sync-log', (_req, res) => {
   res.json({ ok: true, log: db.prepare('SELECT * FROM sync_log ORDER BY synced_at DESC LIMIT 50').all() });
+});
+
+// ── Movies API ────────────────────────────────────────────────────────────────
+
+let _moviesCache = null;
+function getMovies() {
+  if (!_moviesCache) {
+    _moviesCache = JSON.parse(readFileSync(join(__dirname, 'movies.json'), 'utf8'));
+  }
+  return _moviesCache;
+}
+
+app.get('/api/movies', (_req, res) => {
+  res.json({ ok: true, movies: getMovies() });
+});
+
+app.get('/api/movies/:slug', (req, res) => {
+  const movie = getMovies().find(m => m.slug === req.params.slug);
+  if (!movie) return res.status(404).json({ ok: false, error: 'Not found' });
+  res.json({ ok: true, movie });
+});
+
+// ── Movie page route — serve template for any /:slug ─────────────────────────
+
+app.get('/:slug([a-z0-9][a-z0-9-]*)', (req, res, next) => {
+  const slug = req.params.slug;
+  // Skip API routes and known static files
+  if (slug.startsWith('api') || slug === 'settings') return next();
+  const movie = getMovies().find(m => m.slug === slug);
+  if (!movie) return next();
+  res.sendFile(join(__dirname, 'movie.html'));
 });
 
 // ── Start ─────────────────────────────────────────────────────────────────────
