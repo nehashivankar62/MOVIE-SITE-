@@ -33,7 +33,7 @@
         .fixed-image {
             position: fixed;
             top: 0; left: 0;
-            width: 100%; height: 100vh;
+            width: 100%; height: 50vh;
             background-size: cover;
             background-position: center;
             z-index: 1;
@@ -43,38 +43,12 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(7,8,13,0.3) 0%, rgba(7,8,13,0.7) 60%, rgba(7,8,13,1) 100%);
-        }
-        .scroll-hero-title {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 3;
-            text-align: center;
-            pointer-events: none;
-        }
-        .scroll-hero-title h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(4rem, 15vw, 11rem);
-            font-weight: 400;
-            font-style: italic;
-            line-height: 0.9;
-            color: var(--c-offwhite);
-        }
-        .scroll-hero-title p {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.4rem;
-            text-transform: uppercase;
-            color: var(--c-amber);
-            margin-top: 1.5rem;
-            opacity: 0.9;
+            background: linear-gradient(to bottom, rgba(7,8,13,0.2) 0%, rgba(7,8,13,0.6) 70%, rgba(7,8,13,1) 100%);
         }
         .page-content {
             position: relative;
             z-index: 2;
-            margin-top: 100vh;
+            margin-top: 50vh;
             background: var(--c-dark);
         }
     </style>
@@ -82,7 +56,6 @@
 <body>
     <div class="scroll-container">
         <div class="fixed-image" id="bg-image"></div>
-        <div class="scroll-hero-title" id="hero-title-overlay"></div>
         <div class="page-content">
             <div id="root"><div class="page-loading">Loading archive entry…</div></div>
         </div>
@@ -129,13 +102,9 @@
         const bgEl = document.getElementById('bg-image');
         bgEl.style.backgroundImage = `url('${escAttr(movie.poster)}')`;
 
-        document.getElementById('hero-title-overlay').innerHTML = `
-            <h1>${movie.pageTitleHtml || movie.titleHtml}</h1>
-            <p>${escHtml(movie.director)} &nbsp;·&nbsp; ${movie.year}</p>`;
-
         // Blur-on-scroll
         window.addEventListener('scroll', () => {
-            const blurValue = Math.min(window.scrollY / 40, 20);
+            const blurValue = Math.min(window.scrollY / 20, 20);
             bgEl.style.filter = `blur(${blurValue}px)`;
         });
 
