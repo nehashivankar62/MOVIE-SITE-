@@ -15,21 +15,25 @@
         .hero-section {
             position: relative;
             width: 100%;
-            height: 50vh;
-            overflow: hidden; /* keeps blur contained, no bleed */
+            height: 80vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
         }
         .hero-bg {
-            position: absolute;
-            inset: 0;
+            position: relative;
+            height: 100%;
+            aspect-ratio: 1019 / 1730;
             background-size: cover;
             background-position: center top;
             will-change: filter;
+            flex-shrink: 0;
         }
         .hero-bg::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(7,8,13,0.15) 0%, rgba(7,8,13,0.85) 100%);
+            background: linear-gradient(to bottom, rgba(7,8,13,0.1) 0%, rgba(7,8,13,0.9) 100%);
         }
 
         /* Content flows naturally below hero */
@@ -101,7 +105,7 @@
         // Blur as user scrolls through the hero — proportional to how far through 50vh they've scrolled
         const heroEl = document.querySelector('.hero-section');
         window.addEventListener('scroll', () => {
-            const progress = Math.min(window.scrollY / heroEl.offsetHeight, 1);
+            const progress = Math.min(window.scrollY / bgEl.offsetHeight, 1);
             bgEl.style.filter = `blur(${progress * 20}px)`;
 
             // Fade nav background in once hero is scrolled past
