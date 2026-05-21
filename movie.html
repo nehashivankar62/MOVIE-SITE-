@@ -8,8 +8,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;700;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
     <style>
         :root { --c-blue: #2c4a7c; --c-amber: #e8a050; --c-dark: #07080d; --c-offwhite: #eaecf0; --c-dim: rgba(44,74,124,0.3); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: var(--c-dark); color: var(--c-offwhite); font-family: 'Inter', sans-serif; line-height: 1.8; }
-        .editorial-container { max-width: 1200px; margin: 0 auto; padding: 10vh 2rem; }
+
+        /* Hero — normal block so it lives in document flow */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 50vh;
+            overflow: hidden; /* keeps blur contained, no bleed */
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center top;
+            will-change: filter;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(7,8,13,0.15) 0%, rgba(7,8,13,0.85) 100%);
+        }
+
+        /* Content flows naturally below hero */
+        .editorial-container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem 10rem; }
         .metadata-strip { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.2rem; border-top: 1px solid var(--c-dim); border-bottom: 1px solid var(--c-dim); padding: 1rem 0; margin: 4rem 0; opacity: 0.8; color: var(--c-amber); flex-wrap: wrap; gap: 1rem; }
         .chapter-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-style: italic; color: var(--c-amber); display: block; margin-bottom: 1rem; }
         .chapter-title { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5rem; background: var(--c-blue); color: white; padding: 0.2rem 0.5rem; display: inline-block; margin-bottom: 2rem; }
@@ -20,48 +44,34 @@
         .marginalia-box { border-left: 2px solid var(--c-amber); margin: 4rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--c-amber); background: rgba(232,160,80,0.04); padding: 2rem; }
         .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 12vw, 9rem); font-weight: 400; font-style: italic; line-height: 0.85; margin-bottom: 2rem; }
         .community-section { margin-top: 10rem; border-top: 1px solid var(--c-dim); padding-top: 4rem; }
-        .page-loading { display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.4; }
+        .page-loading { display: flex; align-items: center; justify-content: center; min-height: 50vh; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.4; }
         .page-404 { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 1.5rem; font-family: 'JetBrains Mono', monospace; text-align: center; }
         .page-404 h1 { font-size: 6rem; opacity: 0.15; font-weight: 900; margin: 0; }
         .page-404 p { font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.5; }
         .page-404 a { color: var(--c-amber); font-size: 0.7rem; letter-spacing: 0.2rem; text-transform: uppercase; }
         @media (max-width: 768px) { .hero-title { font-size: 3.5rem; } h2.section-lead { font-size: 1.8rem; } }
-
-        /* Scroll-blur hero */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        .scroll-container { position: relative; width: 100%; }
-        .fixed-image {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 50vh;
-            background-size: cover;
-            background-position: center;
-            z-index: 1;
-            will-change: filter;
-        }
-        .fixed-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(7,8,13,0.2) 0%, rgba(7,8,13,0.6) 70%, rgba(7,8,13,1) 100%);
-        }
-        .page-content {
-            position: relative;
-            z-index: 2;
-            margin-top: 50vh;
-            background: var(--c-dark);
-        }
     </style>
 </head>
 <body>
-    <div class="scroll-container">
-        <div class="fixed-image" id="bg-image"></div>
-        <div class="page-content">
-            <div id="root"><div class="page-loading">Loading archive entry…</div></div>
-        </div>
+    <!-- Hero image: block element, always at top, content flows below -->
+    <div class="hero-section">
+        <div class="hero-bg" id="bg-image"></div>
     </div>
 
+    <!-- Nav sits on top of everything -->
+    <nav id="site-nav" style="padding: 1.2rem 2rem; position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.7rem; z-index: 100; color: var(--c-amber); background: rgba(7,8,13,0); backdrop-filter: blur(0px); box-sizing: border-box; transition: background 0.3s, backdrop-filter 0.3s;">
+        <a href="/" style="color: inherit; text-decoration: none;">← ARCHIVE</a>
+        <div id="nav-text"></div>
+    </nav>
+
+    <!-- Content starts immediately after the hero -->
+    <div id="root"><div class="page-loading">Loading archive entry…</div></div>
+
     <script>
+    // Always start at the top on load/refresh
+    history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+
     (async () => {
         const slug = window.location.pathname.replace(/^\//, '').replace(/\.html$/, '') || '';
 
@@ -80,11 +90,32 @@
             return;
         }
 
-        // Update page title
+        // Page title + nav text
         document.getElementById('page-title').textContent = `${movie.title} (${movie.year})`;
+        document.getElementById('nav-text').textContent = movie.navText;
+
+        // Set hero background image
+        const bgEl = document.getElementById('bg-image');
+        bgEl.style.backgroundImage = `url('${escAttr(movie.poster)}')`;
+
+        // Blur as user scrolls through the hero — proportional to how far through 50vh they've scrolled
+        const heroEl = document.querySelector('.hero-section');
+        window.addEventListener('scroll', () => {
+            const progress = Math.min(window.scrollY / heroEl.offsetHeight, 1);
+            bgEl.style.filter = `blur(${progress * 20}px)`;
+
+            // Fade nav background in once hero is scrolled past
+            const nav = document.getElementById('site-nav');
+            if (window.scrollY > heroEl.offsetHeight * 0.5) {
+                nav.style.background = 'rgba(7,8,13,0.9)';
+                nav.style.backdropFilter = 'blur(8px)';
+            } else {
+                nav.style.background = 'rgba(7,8,13,0)';
+                nav.style.backdropFilter = 'blur(0px)';
+            }
+        }, { passive: true });
 
         // Build chapters HTML
-        // Note: sectionLead is trusted HTML from our own data (may contain <span> for italic highlights)
         const chaptersHtml = movie.chapters.map(ch => {
             const quoteHtml = ch.quote
                 ? `<div class="marginalia-box">${escHtml(ch.quote)}</div>`
@@ -98,27 +129,13 @@
                 ${parasHtml}`;
         }).join('\n');
 
-        // Set fixed background + hero overlay
-        const bgEl = document.getElementById('bg-image');
-        bgEl.style.backgroundImage = `url('${escAttr(movie.poster)}')`;
-
-        // Blur-on-scroll
-        window.addEventListener('scroll', () => {
-            const blurValue = Math.min(window.scrollY / 20, 20);
-            bgEl.style.filter = `blur(${blurValue}px)`;
-        });
-
         document.getElementById('root').innerHTML = `
-            <nav style="padding: 2rem; position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.7rem; z-index: 100; color: var(--c-amber); background: rgba(7,8,13,0.85); backdrop-filter: blur(8px); box-sizing: border-box;">
-                <a href="/" style="color: inherit; text-decoration: none;">← ARCHIVE</a>
-                <div>${escHtml(movie.navText)}</div>
-            </nav>
             <div class="editorial-container">
-                <header style="margin-top: 4vh; display: flex; gap: 3rem; align-items: flex-start">
+                <header style="display: flex; gap: 3rem; align-items: flex-start; padding-top: 3rem;">
                     <img src="${escAttr(movie.poster)}" alt="${escAttr(movie.title)}"
                          style="width: 180px; flex-shrink: 0; border: 1px solid var(--c-dim);"
                          onerror="this.style.display='none'">
-                    <div>
+                    <div style="padding-top: 1rem;">
                         <h1 class="hero-title">${movie.pageTitleHtml || movie.titleHtml}</h1>
                         <p style="font-size: 1.2rem; opacity: 0.8; font-weight: 300;">${escHtml(movie.tagline)}</p>
                     </div>
