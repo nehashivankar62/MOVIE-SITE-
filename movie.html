@@ -26,10 +26,67 @@
         .page-404 p { font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.5; }
         .page-404 a { color: var(--c-amber); font-size: 0.7rem; letter-spacing: 0.2rem; text-transform: uppercase; }
         @media (max-width: 768px) { .hero-title { font-size: 3.5rem; } h2.section-lead { font-size: 1.8rem; } }
+
+        /* Scroll-blur hero */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .scroll-container { position: relative; width: 100%; }
+        .fixed-image {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            will-change: filter;
+        }
+        .fixed-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(7,8,13,0.3) 0%, rgba(7,8,13,0.7) 60%, rgba(7,8,13,1) 100%);
+        }
+        .scroll-hero-title {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            text-align: center;
+            pointer-events: none;
+        }
+        .scroll-hero-title h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 15vw, 11rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 0.9;
+            color: var(--c-offwhite);
+        }
+        .scroll-hero-title p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.4rem;
+            text-transform: uppercase;
+            color: var(--c-amber);
+            margin-top: 1.5rem;
+            opacity: 0.9;
+        }
+        .page-content {
+            position: relative;
+            z-index: 2;
+            margin-top: 100vh;
+            background: var(--c-dark);
+        }
     </style>
 </head>
 <body>
-    <div id="root"><div class="page-loading">Loading archive entry…</div></div>
+    <div class="scroll-container">
+        <div class="fixed-image" id="bg-image"></div>
+        <div class="scroll-hero-title" id="hero-title-overlay"></div>
+        <div class="page-content">
+            <div id="root"><div class="page-loading">Loading archive entry…</div></div>
+        </div>
+    </div>
 
     <script>
     (async () => {
@@ -68,13 +125,27 @@
                 ${parasHtml}`;
         }).join('\n');
 
+        // Set fixed background + hero overlay
+        const bgEl = document.getElementById('bg-image');
+        bgEl.style.backgroundImage = `url('${escAttr(movie.poster)}')`;
+
+        document.getElementById('hero-title-overlay').innerHTML = `
+            <h1>${movie.pageTitleHtml || movie.titleHtml}</h1>
+            <p>${escHtml(movie.director)} &nbsp;·&nbsp; ${movie.year}</p>`;
+
+        // Blur-on-scroll
+        window.addEventListener('scroll', () => {
+            const blurValue = Math.min(window.scrollY / 40, 20);
+            bgEl.style.filter = `blur(${blurValue}px)`;
+        });
+
         document.getElementById('root').innerHTML = `
             <nav style="padding: 2rem; position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.7rem; z-index: 100; color: var(--c-amber); background: rgba(7,8,13,0.85); backdrop-filter: blur(8px); box-sizing: border-box;">
                 <a href="/" style="color: inherit; text-decoration: none;">← ARCHIVE</a>
                 <div>${escHtml(movie.navText)}</div>
             </nav>
             <div class="editorial-container">
-                <header style="margin-top: 10vh; display: flex; gap: 3rem; align-items: flex-start">
+                <header style="margin-top: 4vh; display: flex; gap: 3rem; align-items: flex-start">
                     <img src="${escAttr(movie.poster)}" alt="${escAttr(movie.title)}"
                          style="width: 180px; flex-shrink: 0; border: 1px solid var(--c-dim);"
                          onerror="this.style.display='none'">
