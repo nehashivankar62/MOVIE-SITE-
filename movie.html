@@ -11,7 +11,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: var(--c-dark); color: var(--c-offwhite); font-family: 'Inter', sans-serif; line-height: 1.8; }
 
-        /* Hero — sticky so poster stays in place while content scrolls over it */
+        /* Hero — fills viewport width, stops exactly where content begins */
         .hero-section {
             position: sticky;
             top: 0;
@@ -23,6 +23,8 @@
         .hero-bg {
             position: absolute;
             inset: 0;
+            width: 100%;
+            height: 100%;
             background-size: cover;
             background-position: center top;
             will-change: filter;
@@ -31,7 +33,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(7,8,13,0.1) 0%, rgba(7,8,13,0.92) 100%);
+            background: linear-gradient(to bottom, rgba(7,8,13,0.05) 0%, rgba(7,8,13,0.6) 65%, rgba(7,8,13,0.98) 100%);
         }
 
         /* Content slides up over the fixed hero poster */
