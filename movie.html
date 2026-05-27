@@ -289,8 +289,7 @@
         const mono = (text)      => lines.push({ text, cls: 'mono' });
         const gap  = ()          => lines.push({ type: 'gap' });
 
-        // Movie name + basics
-        hl(m.title);
+        // Basics
         mono(`${m.year} · ${m.director}`);
         gap();
 
