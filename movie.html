@@ -11,69 +11,93 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { background-color: var(--c-dark); color: var(--c-offwhite); font-family: 'Inter', sans-serif; line-height: 1.8; }
 
-        /* Hero — fills viewport width, stops exactly where content begins */
-        .hero-section {
+        /* ── SCROLL HERO ─────────────────────────────────── */
+        /* Tall wrapper — gives scrolling room */
+        .scroll-hero {
+            position: relative;
+            height: 320vh;
+        }
+
+        /* Sticky stage — stays in view while user scrolls through 320vh */
+        .scroll-stage {
             position: sticky;
             top: 0;
+            height: 100vh;
             width: 100%;
-            height: 80vh;
             overflow: hidden;
-            z-index: 0;
         }
+
+        /* Horizontal backdrop — fills full width, blurs on scroll */
         .hero-bg {
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
-            background-size: contain;
-            background-repeat: no-repeat;
+            background-size: cover;
             background-position: center center;
+            transform: scale(1.07);
             will-change: filter;
         }
         .hero-bg::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(to bottom, rgba(7,8,13,0.05) 0%, rgba(7,8,13,0.6) 65%, rgba(7,8,13,0.98) 100%);
+            background:
+                radial-gradient(ellipse 80% 80% at 50% 50%, rgba(7,8,13,0.3) 0%, rgba(7,8,13,0.8) 100%),
+                linear-gradient(to bottom, rgba(7,8,13,0.45) 0%, transparent 30%, transparent 65%, rgba(7,8,13,0.75) 100%);
         }
-        .hero-title-overlay {
+
+        /* Vertical poster — centered in front */
+        .hero-poster {
             position: absolute;
-            bottom: 8vh;
-            left: 0;
-            right: 0;
-            text-align: center;
-            z-index: 2;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 68vh;
+            width: auto;
+            max-width: 36vw;
+            object-fit: cover;
+            z-index: 3;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.07), 0 28px 90px rgba(0,0,0,0.95);
+            will-change: transform, opacity;
+        }
+
+        /* Scrolling words — right column */
+        .scroll-words-wrap {
+            position: absolute;
+            right: 5vw;
+            top: 0;
+            width: 26vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 5;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+        }
+        .scroll-words-track {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            will-change: transform;
+        }
+        .sw { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 1.6vw, 1.25rem); line-height: 1.5; opacity: 0.75; text-align: right; }
+        .sw.hl { color: var(--c-amber); font-style: italic; font-size: clamp(1rem, 1.9vw, 1.45rem); opacity: 1; }
+        .sw.mono { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.55rem, 0.85vw, 0.68rem); letter-spacing: 0.25rem; text-transform: uppercase; opacity: 0.32; }
+        .sw.gap { height: 1rem; }
+
+        /* Title — bottom left */
+        .hero-title-left {
+            position: absolute;
+            left: 5vw;
+            bottom: 10vh;
+            z-index: 5;
             pointer-events: none;
-            will-change: opacity, transform;
         }
-        .hero-title-overlay h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.8rem, 8vw, 6.5rem);
-            font-weight: 400;
-            font-style: italic;
-            line-height: 0.9;
-            color: #fff;
-            text-shadow: 0 4px 40px rgba(0,0,0,0.8);
-        }
-        .hero-title-overlay .hero-year {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.68rem;
-            letter-spacing: 0.4rem;
-            text-transform: uppercase;
-            color: var(--c-amber);
-            opacity: 0.75;
-            margin-top: 1rem;
-            display: block;
-        }
+        .hero-title-left .idx { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.45rem; text-transform: uppercase; color: var(--c-amber); opacity: 0.55; margin-bottom: 0.6rem; }
+        .hero-title-left h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 400; font-style: italic; line-height: 0.88; }
+        .hero-title-left .dir { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.22rem; text-transform: uppercase; opacity: 0.42; margin-top: 0.8rem; }
 
-        /* Content slides up over the fixed hero poster */
-        #root {
-            position: relative;
-            z-index: 1;
-            background: var(--c-dark);
-        }
+        /* ── EDITORIAL CONTENT ──────────────────────────── */
+        #root { position: relative; z-index: 1; background: var(--c-dark); }
 
-        /* Content flows naturally below hero */
         .editorial-container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem 10rem; }
         .metadata-strip { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.2rem; border-top: 1px solid var(--c-dim); border-bottom: 1px solid var(--c-dim); padding: 1rem 0; margin: 4rem 0; opacity: 0.8; color: var(--c-amber); flex-wrap: wrap; gap: 1rem; }
         .chapter-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-style: italic; color: var(--c-amber); display: block; margin-bottom: 1rem; }
@@ -83,37 +107,54 @@
         .editorial-content p { font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.9; font-weight: 300; }
         .editorial-content p:first-of-type::first-letter { font-size: 4rem; float: left; line-height: 1; padding-right: 1rem; font-family: 'Playfair Display', serif; color: var(--c-amber); }
         .marginalia-box { border-left: 2px solid var(--c-amber); margin: 4rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--c-amber); background: rgba(232,160,80,0.04); padding: 2rem; }
-        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 12vw, 9rem); font-weight: 400; font-style: italic; line-height: 0.85; margin-bottom: 2rem; }
+        .hero-title-main { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 12vw, 9rem); font-weight: 400; font-style: italic; line-height: 0.85; margin-bottom: 2rem; }
         .community-section { margin-top: 10rem; border-top: 1px solid var(--c-dim); padding-top: 4rem; }
         .page-loading { display: flex; align-items: center; justify-content: center; min-height: 50vh; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.4; }
         .page-404 { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 1.5rem; font-family: 'JetBrains Mono', monospace; text-align: center; }
         .page-404 h1 { font-size: 6rem; opacity: 0.15; font-weight: 900; margin: 0; }
         .page-404 p { font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.5; }
         .page-404 a { color: var(--c-amber); font-size: 0.7rem; letter-spacing: 0.2rem; text-transform: uppercase; }
-        @media (max-width: 768px) { .hero-title { font-size: 3.5rem; } h2.section-lead { font-size: 1.8rem; } }
+
+        @media (max-width: 768px) {
+            .scroll-words-wrap { width: 40vw; right: 3vw; }
+            .hero-poster { height: 50vh; max-width: 55vw; }
+            .hero-title-left { left: 3vw; }
+            .hero-title-left h1 { font-size: 2rem; }
+            h2.section-lead { font-size: 1.8rem; }
+        }
     </style>
 </head>
 <body>
-    <!-- Hero image: block element, always at top, content flows below -->
-    <div class="hero-section">
-        <div class="hero-bg" id="bg-image"></div>
-        <div class="hero-title-overlay" id="hero-title-overlay">
-            <h1 id="hero-movie-title"></h1>
-            <span class="hero-year" id="hero-movie-year"></span>
-        </div>
-    </div>
 
-    <!-- Nav sits on top of everything -->
+    <!-- Nav -->
     <nav id="site-nav" style="padding: 1.2rem 2rem; position: fixed; width: 100%; top: 0; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.7rem; z-index: 100; color: var(--c-amber); background: rgba(7,8,13,0); backdrop-filter: blur(0px); box-sizing: border-box; transition: background 0.3s, backdrop-filter 0.3s;">
         <a href="/" style="color: inherit; text-decoration: none;">← ARCHIVE</a>
         <div id="nav-text"></div>
     </nav>
 
-    <!-- Content starts immediately after the hero -->
+    <!-- Scroll hero: sticky stage with backdrop + poster + words -->
+    <div class="scroll-hero" id="scroll-hero">
+        <div class="scroll-stage">
+            <div class="hero-bg" id="bg-image"></div>
+
+            <img class="hero-poster" id="hero-poster" src="" alt="">
+
+            <div class="scroll-words-wrap">
+                <div class="scroll-words-track" id="scroll-track"></div>
+            </div>
+
+            <div class="hero-title-left">
+                <div class="idx" id="hero-vibe"></div>
+                <h1 id="hero-name"></h1>
+                <div class="dir" id="hero-dir"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editorial content slides up after scrolling through hero -->
     <div id="root"><div class="page-loading">Loading archive entry…</div></div>
 
     <script>
-    // Always start at the top on load/refresh
     history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
 
@@ -126,6 +167,7 @@
             if (!res.ok) throw new Error('not found');
             movie = (await res.json()).movie;
         } catch {
+            document.getElementById('scroll-hero').style.display = 'none';
             document.getElementById('root').innerHTML = `
                 <div class="page-404">
                     <h1>404</h1>
@@ -135,66 +177,91 @@
             return;
         }
 
-        // Page title + nav text
         document.getElementById('page-title').textContent = `${movie.title} (${movie.year})`;
-        // nav text removed
 
-        // Set hero background image — use horizontal backdrop if available, else fall back to poster
+        // ── Horizontal backdrop ──
         const bgEl = document.getElementById('bg-image');
         const heroImg = movie.backdrop || movie.poster;
         bgEl.style.backgroundImage = `url('${escAttr(heroImg)}')`;
-        bgEl.style.backgroundSize = movie.backdrop ? 'cover' : 'contain';
 
-        // Set hero title overlay
-        document.getElementById('hero-movie-title').textContent = movie.title;
-        document.getElementById('hero-movie-year').textContent = movie.year;
+        // ── Vertical poster ──
+        const posterEl = document.getElementById('hero-poster');
+        posterEl.src = movie.poster;
+        posterEl.alt = movie.title;
 
-        // Blur as user scrolls through the hero — proportional to how far through 50vh they've scrolled
-        const heroEl = document.querySelector('.hero-section');
-        window.addEventListener('scroll', () => {
-            const progress = Math.min(window.scrollY / bgEl.offsetHeight, 1);
-            bgEl.style.filter = `blur(${progress * 20}px)`;
+        // ── Left title ──
+        document.getElementById('hero-vibe').textContent = movie.vibeTag || '';
+        document.getElementById('hero-name').textContent = movie.title;
+        document.getElementById('hero-dir').textContent = `${movie.director} · ${movie.year}`;
 
-            // Fade + slide up the hero title as user scrolls
-            const overlay = document.getElementById('hero-title-overlay');
-            const fadeProgress = Math.min(window.scrollY / (bgEl.offsetHeight * 0.4), 1);
-            overlay.style.opacity = 1 - fadeProgress;
-            overlay.style.transform = `translateY(${-fadeProgress * 40}px)`;
+        // ── Build scrolling word lines from movie data ──
+        const track = document.getElementById('scroll-track');
+        const lines = buildLines(movie);
+        track.innerHTML = lines.map(l => {
+            if (l.type === 'gap') return `<div class="sw gap"></div>`;
+            return `<div class="sw ${l.cls || ''}">${escHtml(l.text)}</div>`;
+        }).join('');
 
-            // Fade nav background in once hero is scrolled past
-            const nav = document.getElementById('site-nav');
-            if (window.scrollY > heroEl.offsetHeight * 0.5) {
+        // ── Scroll handler ──
+        const heroWrap = document.getElementById('scroll-hero');
+        const nav = document.getElementById('site-nav');
+
+        function onScroll() {
+            const rect = heroWrap.getBoundingClientRect();
+            const heroH = heroWrap.offsetHeight;
+            const vh = window.innerHeight;
+            const raw = -rect.top / (heroH - vh);
+            const progress = Math.max(0, Math.min(1, raw));
+
+            // Blur kicks in after 30%, reaches 18px at 100%
+            const blur = progress < 0.3 ? 0 : ((progress - 0.3) / 0.7) * 18;
+            bgEl.style.filter = `blur(${blur.toFixed(1)}px) brightness(${(1 - progress * 0.3).toFixed(2)})`;
+
+            // Poster float + fade
+            const yFloat = (progress - 0.5) * 50;
+            const alpha = progress < 0.08 ? progress / 0.08 : progress > 0.92 ? (1 - progress) / 0.08 : 1;
+            posterEl.style.transform = `translate(-50%, calc(-50% + ${yFloat.toFixed(1)}px))`;
+            posterEl.style.opacity = alpha.toFixed(3);
+
+            // Words: start from midway, scroll upward
+            const trackH = track.scrollHeight;
+            const travel = trackH - vh * 0.5;
+            const offset = progress * travel - vh * 0.5;
+            track.style.transform = `translateY(${(-offset).toFixed(1)}px)`;
+
+            // Nav bg
+            if (progress > 0.05) {
                 nav.style.background = 'rgba(7,8,13,0.9)';
                 nav.style.backdropFilter = 'blur(8px)';
             } else {
                 nav.style.background = 'rgba(7,8,13,0)';
                 nav.style.backdropFilter = 'blur(0px)';
             }
-        }, { passive: true });
+        }
 
-        // Build chapters HTML
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // ── Build editorial content ──
         const chaptersHtml = movie.chapters.map(ch => {
-            const quoteHtml = ch.quote
-                ? `<div class="marginalia-box">${escHtml(ch.quote)}</div>`
-                : '';
+            const quoteHtml = ch.quote ? `<div class="marginalia-box">${escHtml(ch.quote)}</div>` : '';
             const parasHtml = ch.paragraphs.map(p => `<p>${escHtml(p)}</p>`).join('\n');
             return `
                 <span class="chapter-num">${escHtml(ch.num)}</span>
                 <span class="chapter-title">${escHtml(ch.title)}</span>
                 <h2 class="section-lead">${ch.sectionLead}</h2>
-                ${quoteHtml}
-                ${parasHtml}`;
+                ${quoteHtml}${parasHtml}`;
         }).join('\n');
 
         document.getElementById('root').innerHTML = `
             <div class="editorial-container">
-                <header style="display: flex; gap: 3rem; align-items: flex-start; padding-top: 3rem;">
+                <header style="display:flex;gap:3rem;align-items:flex-start;padding-top:3rem;">
                     <img src="${escAttr(movie.poster)}" alt="${escAttr(movie.title)}"
-                         style="width: 180px; flex-shrink: 0; border: 1px solid var(--c-dim);"
+                         style="width:180px;flex-shrink:0;border:1px solid var(--c-dim);"
                          onerror="this.style.display='none'">
-                    <div style="padding-top: 1rem;">
-                        <h1 class="hero-title">${movie.pageTitleHtml || movie.titleHtml}</h1>
-                        <p style="font-size: 1.2rem; opacity: 0.8; font-weight: 300;">${escHtml(movie.tagline)}</p>
+                    <div style="padding-top:1rem;">
+                        <h1 class="hero-title-main">${movie.pageTitleHtml || movie.titleHtml}</h1>
+                        <p style="font-size:1.2rem;opacity:0.8;font-weight:300;">${escHtml(movie.tagline)}</p>
                     </div>
                 </header>
                 <div class="metadata-strip">
@@ -203,37 +270,88 @@
                     <div>PROCEDURE<br>${escHtml(movie.metaStrip.procedure)}</div>
                     <div>VERDICT<br>${escHtml(movie.metaStrip.verdict)}</div>
                 </div>
-                <article class="editorial-content">
-                    ${chaptersHtml}
-                </article>
+                <article class="editorial-content">${chaptersHtml}</article>
                 <section class="community-section">
                     <span class="chapter-title">Community Decoding</span>
-                    <div class="comment-form" style="margin-top: 2rem;">
-                        <textarea placeholder="ADD_TO_THE_ARCHIVE..." style="width: 100%; background: transparent; border: 1px solid var(--c-dim); color: var(--c-offwhite); padding: 1rem; font-family: inherit; margin-bottom: 1rem; box-sizing: border-box;"></textarea>
-                        <button style="background: var(--c-blue); color: white; border: none; padding: 0.5rem 2rem; font-family: 'JetBrains Mono'; font-weight: 700; cursor: pointer;">POST</button>
+                    <div class="comment-form" style="margin-top:2rem;">
+                        <textarea placeholder="ADD_TO_THE_ARCHIVE..." style="width:100%;background:transparent;border:1px solid var(--c-dim);color:var(--c-offwhite);padding:1rem;font-family:inherit;margin-bottom:1rem;box-sizing:border-box;"></textarea>
+                        <button style="background:var(--c-blue);color:white;border:none;padding:0.5rem 2rem;font-family:'JetBrains Mono';font-weight:700;cursor:pointer;">POST</button>
                     </div>
-                    <div id="posts-list" style="margin-top: 2rem;"></div>
+                    <div id="posts-list" style="margin-top:2rem;"></div>
                 </section>
-                <footer style="margin-top: 10rem; text-align: center; font-family: 'JetBrains Mono'; font-size: 0.6rem; opacity: 0.3; letter-spacing: 0.5rem;">CINEARCHIVE  ${escHtml(movie.title.toUpperCase())}  ${movie.year}-2026</footer>
+                <footer style="margin-top:10rem;text-align:center;font-family:'JetBrains Mono';font-size:0.6rem;opacity:0.3;letter-spacing:0.5rem;">CINEARCHIVE  ${escHtml(movie.title.toUpperCase())}  ${movie.year}-2026</footer>
             </div>`;
 
-        // Load comments script
         const s = document.createElement('script');
         s.src = '/app.js';
         document.body.appendChild(s);
     })();
 
+    // Build word lines from movie data
+    function buildLines(m) {
+        const lines = [];
+        const add  = (text, cls) => lines.push({ text, cls });
+        const hl   = (text)      => lines.push({ text, cls: 'hl' });
+        const mono = (text)      => lines.push({ text, cls: 'mono' });
+        const gap  = ()          => lines.push({ type: 'gap' });
+
+        // Movie name + basics
+        hl(m.title);
+        mono(`${m.year} · ${m.director}`);
+        gap();
+
+        // Tagline
+        if (m.tagline) {
+            const words = m.tagline.split(' ');
+            const mid = Math.ceil(words.length / 2);
+            if (words.length > 6) {
+                add(words.slice(0, mid).join(' '));
+                hl(words.slice(mid).join(' '));
+            } else {
+                hl(m.tagline);
+            }
+            gap();
+        }
+
+        // First chapter quote if available
+        const firstQuote = m.chapters?.find(c => c.quote)?.quote;
+        if (firstQuote) {
+            // split quote into ~5 word chunks
+            const qWords = firstQuote.replace(/^"|"$/g, '').split(' ');
+            let chunk = [];
+            qWords.forEach((w, i) => {
+                chunk.push(w);
+                if (chunk.length === 5 || i === qWords.length - 1) {
+                    add(chunk.join(' '));
+                    chunk = [];
+                }
+            });
+            gap();
+        }
+
+        // Chapter titles as scrolling highlights
+        if (m.chapters?.length) {
+            m.chapters.forEach(ch => {
+                mono(ch.title);
+            });
+            gap();
+        }
+
+        // Meta strip values
+        mono(`Verdict: ${m.metaStrip?.verdict || ''}`);
+        mono(`${m.genres?.join(' · ') || ''}`);
+        if (m.rating) mono(`${'★'.repeat(Math.round(m.rating))}${'☆'.repeat(5 - Math.round(m.rating))}  ${m.rating}/5`);
+
+        return lines;
+    }
+
     function escHtml(str) {
         if (!str) return '';
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+        return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
     function escAttr(str) {
         if (!str) return '';
-        return String(str).replace(/"/g, '&quot;');
+        return String(str).replace(/"/g,'&quot;');
     }
     </script>
 </body>
