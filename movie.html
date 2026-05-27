@@ -323,14 +323,6 @@
             gap();
         }
 
-        // Chapter titles as scrolling highlights
-        if (m.chapters?.length) {
-            m.chapters.forEach(ch => {
-                mono(ch.title);
-            });
-            gap();
-        }
-
         // Meta strip values
         mono(`Verdict: ${m.metaStrip?.verdict || ''}`);
         mono(`${m.genres?.join(' · ') || ''}`);
