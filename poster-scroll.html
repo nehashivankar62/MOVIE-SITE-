@@ -10,7 +10,6 @@
             --c-amber: #e8a050;
             --c-dark: #07080d;
             --c-offwhite: #eaecf0;
-            --c-dim: rgba(255,255,255,0.12);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -21,7 +20,6 @@
             overflow-x: hidden;
         }
 
-        /* ── NAV ── */
         nav {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -35,9 +33,9 @@
             letter-spacing: 0.2rem;
             text-transform: uppercase;
             color: var(--c-amber);
-            mix-blend-mode: normal;
         }
         nav a { color: inherit; text-decoration: none; }
+        #nav-movie-name { opacity: 0; transition: opacity 0.4s; }
 
         /* ── INTRO ── */
         .intro {
@@ -49,6 +47,7 @@
             text-align: center;
             gap: 1.5rem;
             padding: 2rem;
+            position: relative;
         }
         .intro h1 {
             font-family: 'Playfair Display', serif;
@@ -63,7 +62,7 @@
             font-size: 0.68rem;
             letter-spacing: 0.4rem;
             text-transform: uppercase;
-            opacity: 0.45;
+            opacity: 0.4;
         }
         .scroll-hint {
             position: absolute;
@@ -75,12 +74,12 @@
             opacity: 0.3;
             animation: pulse 2s ease-in-out infinite;
         }
-        @keyframes pulse { 0%,100%{opacity:0.2} 50%{opacity:0.5} }
+        @keyframes pulse { 0%,100%{opacity:0.15} 50%{opacity:0.45} }
 
-        /* ── MOVIE SCENE ── */
+        /* ── MOVIE SCENE — tall so sticky stage has room ── */
         .movie-scene {
             position: relative;
-            height: 320vh; /* tall — scrollable space */
+            height: 350vh;
         }
 
         /* ── STICKY STAGE ── */
@@ -92,144 +91,155 @@
             overflow: hidden;
         }
 
-        /* ── HORIZONTAL BACKGROUND POSTER ── */
+        /* ── HORIZONTAL BACKGROUND (landscape) ── */
         .bg-poster {
             position: absolute;
             inset: 0;
             background-size: cover;
-            background-position: center 30%;
-            will-change: transform;
-            transition: filter 0.1s;
+            background-position: center center;
+            /* blur driven by JS */
+            will-change: filter;
+            transform: scale(1.08); /* prevent blur edge bleed */
         }
-        /* Dark overlay + vignette over the horizontal bg */
+        /* Dark vignette over the horizontal bg */
         .bg-poster::after {
             content: '';
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse at center, rgba(7,8,13,0.45) 0%, rgba(7,8,13,0.85) 100%),
-                linear-gradient(to bottom, rgba(7,8,13,0.6) 0%, rgba(7,8,13,0.15) 40%, rgba(7,8,13,0.15) 60%, rgba(7,8,13,0.8) 100%);
+                radial-gradient(ellipse 80% 80% at 50% 50%, rgba(7,8,13,0.35) 0%, rgba(7,8,13,0.82) 100%),
+                linear-gradient(to bottom, rgba(7,8,13,0.5) 0%, transparent 30%, transparent 65%, rgba(7,8,13,0.7) 100%);
         }
 
-        /* ── VERTICAL POSTER (FRONT) ── */
+        /* ── VERTICAL POSTER (front) ── */
         .fg-poster {
             position: absolute;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            height: 68vh;
+            height: 70vh;
             width: auto;
-            max-width: 42vw;
+            max-width: 38vw;
             object-fit: cover;
-            z-index: 2;
+            z-index: 3;
             box-shadow:
-                0 0 0 1px rgba(255,255,255,0.08),
-                0 30px 100px rgba(0,0,0,0.9),
-                0 0 80px rgba(0,0,0,0.6);
+                0 0 0 1px rgba(255,255,255,0.07),
+                0 25px 90px rgba(0,0,0,0.95),
+                0 0 60px rgba(0,0,0,0.5);
             will-change: transform, opacity;
         }
 
-        /* ── MOVIE NUMBER LABEL ── */
+        /* ── LARGE SCENE NUMBER ── */
         .movie-index {
             position: absolute;
-            top: 2.5rem;
+            top: 2rem;
             left: 2rem;
-            z-index: 10;
+            z-index: 4;
             font-family: 'Playfair Display', serif;
-            font-size: 6rem;
+            font-size: 7rem;
             font-style: italic;
             color: var(--c-amber);
-            opacity: 0.18;
+            opacity: 0.12;
             line-height: 1;
             pointer-events: none;
+            user-select: none;
         }
 
-        /* ── SCROLLING WORDS COLUMN ── */
+        /* ── SCROLLING WORDS — right column ── */
         .scroll-words-wrap {
             position: absolute;
-            right: 6vw;
+            right: 5vw;
             top: 0;
-            width: 26vw;
+            width: 24vw;
             height: 100vh;
             overflow: hidden;
             z-index: 5;
-            /* fade at top + bottom */
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 80%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 80%, transparent 100%);
+            /* soft fade top & bottom */
+            -webkit-mask-image: linear-gradient(to bottom,
+                transparent 0%,
+                black 22%,
+                black 78%,
+                transparent 100%);
+            mask-image: linear-gradient(to bottom,
+                transparent 0%,
+                black 22%,
+                black 78%,
+                transparent 100%);
         }
 
         .scroll-words-track {
             display: flex;
             flex-direction: column;
-            gap: 2.5rem;
-            padding: 60vh 0 60vh 0;
+            gap: 2rem;
             will-change: transform;
         }
 
         .word-line {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1rem, 2vw, 1.4rem);
+            font-size: clamp(0.9rem, 1.6vw, 1.25rem);
             font-weight: 400;
-            line-height: 1.5;
-            opacity: 0.75;
+            line-height: 1.55;
+            opacity: 0.72;
             text-align: right;
         }
-        .word-line.highlight {
+        .word-line.hl {
             color: var(--c-amber);
             font-style: italic;
-            font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+            font-size: clamp(1rem, 1.9vw, 1.45rem);
             opacity: 1;
         }
         .word-line.mono {
             font-family: 'JetBrains Mono', monospace;
-            font-size: clamp(0.6rem, 1vw, 0.75rem);
+            font-size: clamp(0.55rem, 0.85vw, 0.68rem);
             letter-spacing: 0.25rem;
             text-transform: uppercase;
-            opacity: 0.35;
+            opacity: 0.3;
         }
+        .word-line.gap { height: 1.2rem; }
 
-        /* ── TITLE OVERLAY (left side) ── */
+        /* ── LEFT TITLE OVERLAY ── */
         .title-overlay {
             position: absolute;
             left: 5vw;
-            bottom: 12vh;
+            bottom: 11vh;
             z-index: 5;
             pointer-events: none;
         }
-        .title-overlay .label {
+        .title-overlay .idx-label {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.58rem;
-            letter-spacing: 0.4rem;
+            font-size: 0.56rem;
+            letter-spacing: 0.45rem;
             text-transform: uppercase;
             color: var(--c-amber);
-            opacity: 0.6;
-            margin-bottom: 0.5rem;
+            opacity: 0.55;
+            margin-bottom: 0.6rem;
         }
         .title-overlay h2 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-size: clamp(2.2rem, 4.5vw, 3.8rem);
             font-weight: 400;
             font-style: italic;
-            line-height: 0.9;
+            line-height: 0.88;
         }
-        .title-overlay .dir {
+        .title-overlay .dir-line {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.2rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.22rem;
             text-transform: uppercase;
-            opacity: 0.5;
-            margin-top: 0.8rem;
+            opacity: 0.42;
+            margin-top: 0.9rem;
         }
 
         /* ── DIVIDER ── */
         .scene-divider {
             height: 1px;
-            background: linear-gradient(to right, transparent, var(--c-dim), transparent);
+            background: linear-gradient(to right,
+                transparent, rgba(255,255,255,0.1), transparent);
         }
 
         /* ── OUTRO ── */
         .outro {
-            height: 60vh;
+            height: 55vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -241,234 +251,246 @@
             font-size: 0.6rem;
             letter-spacing: 0.4rem;
             text-transform: uppercase;
-            opacity: 0.25;
+            opacity: 0.2;
         }
 
         @media (max-width: 768px) {
-            .scroll-words-wrap { width: 38vw; right: 3vw; }
-            .fg-poster { height: 55vh; max-width: 60vw; }
-            .title-overlay { left: 3vw; bottom: 10vh; }
+            .scroll-words-wrap { width: 40vw; right: 3vw; }
+            .fg-poster { height: 52vh; max-width: 58vw; }
+            .title-overlay { left: 3vw; }
             .title-overlay h2 { font-size: 2rem; }
+            .movie-index { font-size: 5rem; }
         }
     </style>
 </head>
 <body>
 
-    <nav>
-        <a href="/">← Archive</a>
-        <span>Poster Scroll</span>
-    </nav>
+<nav>
+    <a href="/">← Archive</a>
+    <span id="nav-movie-name"></span>
+</nav>
 
-    <!-- Intro -->
-    <div class="intro" style="position:relative;">
-        <h1>Three<br>Films</h1>
-        <p>A cinematic scroll through the archive</p>
-        <div class="scroll-hint">↓ &nbsp; Scroll</div>
-    </div>
+<!-- ── INTRO ── -->
+<div class="intro">
+    <h1>Three<br>Films</h1>
+    <p>A cinematic scroll through the archive</p>
+    <div class="scroll-hint">↓ &nbsp; Scroll to begin</div>
+</div>
 
-    <!-- ══════════════════════ MOVIE 1 — THE MATRIX ══════════════════════ -->
-    <div class="movie-scene" data-idx="0">
-        <div class="poster-stage">
-            <!-- Horizontal bg poster -->
-            <div class="bg-poster" style="background-image: url('https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe'); filter: blur(6px) saturate(1.4) brightness(0.55);"></div>
+<!-- ══════════════ MOVIE 1 — THE MATRIX ══════════════ -->
+<div class="movie-scene" data-idx="0" data-title="The Matrix">
+    <div class="poster-stage">
+        <!-- HORIZONTAL backdrop image -->
+        <div class="bg-poster" id="bg-0"
+             style="background-image: url('https://image.tmdb.org/t/p/w1280/fNG7i7RqMErkcqhohV2a6cV1Ehy.jpg');"></div>
 
-            <!-- Giant movie number -->
-            <div class="movie-index">01</div>
+        <div class="movie-index">01</div>
 
-            <!-- Vertical poster (front) -->
-            <img class="fg-poster" src="https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe" alt="The Matrix">
+        <!-- VERTICAL poster in front -->
+        <img class="fg-poster" id="fg-0"
+             src="https://a.ltrbxd.com/resized/film-poster/5/1/5/1/8/51518-the-matrix-0-500-0-750-crop.jpg?v=fc7c366afe"
+             alt="The Matrix">
 
-            <!-- Scrolling words -->
-            <div class="scroll-words-wrap">
-                <div class="scroll-words-track" id="track-0">
-                    <div class="word-line mono">1999 — Warner Bros.</div>
-                    <div class="word-line highlight">What is real?</div>
-                    <div class="word-line">How do you define real?</div>
-                    <div class="word-line">If you're talking about what you can feel,</div>
-                    <div class="word-line highlight">what you can smell, taste and see—</div>
-                    <div class="word-line">then real is simply electrical signals</div>
-                    <div class="word-line">interpreted by your brain.</div>
-                    <div class="word-line mono">— Morpheus</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line highlight">The Red Pill.</div>
-                    <div class="word-line">A splinter in your mind</div>
-                    <div class="word-line">driving you mad.</div>
-                    <div class="word-line">Bullet time. Green code.</div>
-                    <div class="word-line highlight">You are the One.</div>
-                    <div class="word-line mono">Dir. The Wachowskis</div>
-                    <div class="word-line mono">Sci-Fi · Action · 136 min</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line">The simulation cracks</div>
-                    <div class="word-line highlight">at every seam.</div>
-                    <div class="word-line">Follow the white rabbit.</div>
-                    <div class="word-line mono">★★★★☆ &nbsp; 4.1 / 5</div>
-                </div>
-            </div>
-
-            <!-- Title left -->
-            <div class="title-overlay">
-                <div class="label">01 of 03</div>
-                <h2>The<br>Matrix</h2>
-                <div class="dir">Wachowskis · 1999</div>
+        <!-- SCROLLING WORDS -->
+        <div class="scroll-words-wrap">
+            <div class="scroll-words-track" id="track-0">
+                <div class="word-line mono">1999 · Warner Bros.</div>
+                <div class="word-line gap"></div>
+                <div class="word-line hl">What is real?</div>
+                <div class="word-line">How do you define real?</div>
+                <div class="word-line">If you're talking about what</div>
+                <div class="word-line">you can feel, smell, taste and see—</div>
+                <div class="word-line hl">then real is simply</div>
+                <div class="word-line hl">electrical signals</div>
+                <div class="word-line">interpreted by your brain.</div>
+                <div class="word-line mono">— Morpheus</div>
+                <div class="word-line gap"></div>
+                <div class="word-line">A splinter in your mind.</div>
+                <div class="word-line hl">The red pill reveals</div>
+                <div class="word-line hl">everything.</div>
+                <div class="word-line">Bullet time. Green code.</div>
+                <div class="word-line">The simulation cracks</div>
+                <div class="word-line hl">at every seam.</div>
+                <div class="word-line gap"></div>
+                <div class="word-line">Follow the white rabbit.</div>
+                <div class="word-line mono">Dir. The Wachowskis</div>
+                <div class="word-line mono">Sci-Fi · Action · 136 min</div>
+                <div class="word-line mono">★★★★☆ &nbsp; 4.1 / 5</div>
             </div>
         </div>
-    </div>
 
-    <div class="scene-divider"></div>
-
-    <!-- ══════════════════════ MOVIE 2 — INCEPTION ══════════════════════ -->
-    <div class="movie-scene" data-idx="1">
-        <div class="poster-stage">
-            <div class="bg-poster" style="background-image: url('https://a.ltrbxd.com/resized/film-poster/6/9/4/8/1/69481-inception-0-500-0-750-crop.jpg?v=660f5abe27'); filter: blur(6px) saturate(1.2) brightness(0.5);"></div>
-
-            <div class="movie-index">02</div>
-
-            <img class="fg-poster" src="https://a.ltrbxd.com/resized/film-poster/6/9/4/8/1/69481-inception-0-500-0-750-crop.jpg?v=660f5abe27" alt="Inception">
-
-            <div class="scroll-words-wrap">
-                <div class="scroll-words-track" id="track-1">
-                    <div class="word-line mono">2010 — Warner Bros.</div>
-                    <div class="word-line highlight">You mustn't be afraid</div>
-                    <div class="word-line">to dream a little bigger,</div>
-                    <div class="word-line highlight">darling.</div>
-                    <div class="word-line mono">— Eames</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line">A dream within a dream.</div>
-                    <div class="word-line">A city folds upon itself.</div>
-                    <div class="word-line highlight">The totem spins.</div>
-                    <div class="word-line">It never stops.</div>
-                    <div class="word-line">Or does it?</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line">Dom Cobb is a thief.</div>
-                    <div class="word-line highlight">The best at what he does.</div>
-                    <div class="word-line">He steals ideas.</div>
-                    <div class="word-line">From the architecture of the mind.</div>
-                    <div class="word-line mono">Dir. Christopher Nolan</div>
-                    <div class="word-line mono">Sci-Fi · Thriller · 148 min</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line highlight">One last job.</div>
-                    <div class="word-line">Plant an idea. Inception.</div>
-                    <div class="word-line mono">★★★★☆ &nbsp; 4.3 / 5</div>
-                </div>
-            </div>
-
-            <div class="title-overlay">
-                <div class="label">02 of 03</div>
-                <h2>Incep-<br>tion</h2>
-                <div class="dir">Nolan · 2010</div>
-            </div>
+        <div class="title-overlay">
+            <div class="idx-label">01 of 03</div>
+            <h2>The<br>Matrix</h2>
+            <div class="dir-line">Wachowskis · 1999</div>
         </div>
     </div>
+</div>
 
-    <div class="scene-divider"></div>
+<div class="scene-divider"></div>
 
-    <!-- ══════════════════════ MOVIE 3 — INTERSTELLAR ══════════════════════ -->
-    <div class="movie-scene" data-idx="2">
-        <div class="poster-stage">
-            <div class="bg-poster" style="background-image: url('https://a.ltrbxd.com/resized/film-poster/1/3/9/8/4/13984-interstellar-0-500-0-750-crop.jpg?v=d88c3c4ccb'); filter: blur(6px) saturate(0.9) brightness(0.45);"></div>
+<!-- ══════════════ MOVIE 2 — INCEPTION ══════════════ -->
+<div class="movie-scene" data-idx="1" data-title="Inception">
+    <div class="poster-stage">
+        <div class="bg-poster" id="bg-1"
+             style="background-image: url('https://image.tmdb.org/t/p/w1280/s3TBrRGB1iav7gFOCNx3H31MoES.jpg');"></div>
 
-            <div class="movie-index">03</div>
+        <div class="movie-index">02</div>
 
-            <img class="fg-poster" src="https://a.ltrbxd.com/resized/film-poster/1/3/9/8/4/13984-interstellar-0-500-0-750-crop.jpg?v=d88c3c4ccb" alt="Interstellar">
+        <img class="fg-poster" id="fg-1"
+             src="https://a.ltrbxd.com/resized/film-poster/6/9/4/8/1/69481-inception-0-500-0-750-crop.jpg?v=660f5abe27"
+             alt="Inception">
 
-            <div class="scroll-words-wrap">
-                <div class="scroll-words-track" id="track-2">
-                    <div class="word-line mono">2014 — Paramount</div>
-                    <div class="word-line highlight">Do not go gentle</div>
-                    <div class="word-line">into that good night.</div>
-                    <div class="word-line highlight">Old age should burn and rave</div>
-                    <div class="word-line">at close of day.</div>
-                    <div class="word-line mono">— Dylan Thomas</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line">Humanity stands at the edge.</div>
-                    <div class="word-line">The dust settles over everything.</div>
-                    <div class="word-line highlight">But love is a force.</div>
-                    <div class="word-line">It transcends dimensions.</div>
-                    <div class="word-line">It bends time.</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line">A wormhole near Saturn.</div>
-                    <div class="word-line highlight">A black hole called Gargantua.</div>
-                    <div class="word-line">A father's promise.</div>
-                    <div class="word-line">Kept across time itself.</div>
-                    <div class="word-line mono">Dir. Christopher Nolan</div>
-                    <div class="word-line mono">Sci-Fi · Drama · 169 min</div>
-                    <div class="word-line"> </div>
-                    <div class="word-line highlight">Gravity was the answer.</div>
-                    <div class="word-line mono">★★★★½ &nbsp; 4.5 / 5</div>
-                </div>
-            </div>
-
-            <div class="title-overlay">
-                <div class="label">03 of 03</div>
-                <h2>Inter-<br>stellar</h2>
-                <div class="dir">Nolan · 2014</div>
+        <div class="scroll-words-wrap">
+            <div class="scroll-words-track" id="track-1">
+                <div class="word-line mono">2010 · Warner Bros.</div>
+                <div class="word-line gap"></div>
+                <div class="word-line hl">You mustn't be afraid</div>
+                <div class="word-line hl">to dream a little bigger,</div>
+                <div class="word-line hl">darling.</div>
+                <div class="word-line mono">— Eames</div>
+                <div class="word-line gap"></div>
+                <div class="word-line">A dream within a dream.</div>
+                <div class="word-line">A city folds upon itself.</div>
+                <div class="word-line hl">The totem spins.</div>
+                <div class="word-line">It never stops.</div>
+                <div class="word-line hl">Or does it?</div>
+                <div class="word-line gap"></div>
+                <div class="word-line">Dom Cobb steals ideas</div>
+                <div class="word-line">from the architecture</div>
+                <div class="word-line hl">of the mind.</div>
+                <div class="word-line gap"></div>
+                <div class="word-line">One last job.</div>
+                <div class="word-line hl">Plant an idea. Inception.</div>
+                <div class="word-line mono">Dir. Christopher Nolan</div>
+                <div class="word-line mono">Sci-Fi · Thriller · 148 min</div>
+                <div class="word-line mono">★★★★☆ &nbsp; 4.3 / 5</div>
             </div>
         </div>
+
+        <div class="title-overlay">
+            <div class="idx-label">02 of 03</div>
+            <h2>Incep-<br>tion</h2>
+            <div class="dir-line">Nolan · 2010</div>
+        </div>
     </div>
+</div>
 
-    <!-- Outro -->
-    <div class="outro">
-        <p>End of Reel</p>
-        <p style="opacity:0.15">CineArchive · 2026</p>
+<div class="scene-divider"></div>
+
+<!-- ══════════════ MOVIE 3 — INTERSTELLAR ══════════════ -->
+<div class="movie-scene" data-idx="2" data-title="Interstellar">
+    <div class="poster-stage">
+        <div class="bg-poster" id="bg-2"
+             style="background-image: url('https://image.tmdb.org/t/p/w1280/2ssWTSVklAEc98frZUQhgtGHx7s.jpg');"></div>
+
+        <div class="movie-index">03</div>
+
+        <img class="fg-poster" id="fg-2"
+             src="https://a.ltrbxd.com/resized/film-poster/1/3/9/8/4/13984-interstellar-0-500-0-750-crop.jpg?v=d88c3c4ccb"
+             alt="Interstellar">
+
+        <div class="scroll-words-wrap">
+            <div class="scroll-words-track" id="track-2">
+                <div class="word-line mono">2014 · Paramount</div>
+                <div class="word-line gap"></div>
+                <div class="word-line hl">Do not go gentle</div>
+                <div class="word-line hl">into that good night.</div>
+                <div class="word-line">Old age should burn</div>
+                <div class="word-line hl">and rave at close of day.</div>
+                <div class="word-line mono">— Dylan Thomas</div>
+                <div class="word-line gap"></div>
+                <div class="word-line">Humanity stands at the edge.</div>
+                <div class="word-line">The dust settles</div>
+                <div class="word-line">over everything.</div>
+                <div class="word-line hl">But love is a force.</div>
+                <div class="word-line">It transcends dimensions.</div>
+                <div class="word-line hl">It bends time itself.</div>
+                <div class="word-line gap"></div>
+                <div class="word-line">A wormhole near Saturn.</div>
+                <div class="word-line hl">Gargantua.</div>
+                <div class="word-line">A father's promise kept</div>
+                <div class="word-line hl">across time.</div>
+                <div class="word-line mono">Dir. Christopher Nolan</div>
+                <div class="word-line mono">Sci-Fi · Drama · 169 min</div>
+                <div class="word-line mono">★★★★½ &nbsp; 4.5 / 5</div>
+            </div>
+        </div>
+
+        <div class="title-overlay">
+            <div class="idx-label">03 of 03</div>
+            <h2>Inter-<br>stellar</h2>
+            <div class="dir-line">Nolan · 2014</div>
+        </div>
     </div>
+</div>
 
-    <script>
-    // Scroll-drive the word tracks per movie scene
-    const scenes = document.querySelectorAll('.movie-scene');
+<!-- ── OUTRO ── -->
+<div class="outro">
+    <p>End of Reel</p>
+    <p style="opacity:0.1;">CineArchive · 2026</p>
+</div>
 
-    function updateScrollWords() {
-        scenes.forEach((scene, idx) => {
-            const track = document.getElementById('track-' + idx);
-            if (!track) return;
+<script>
+const scenes = document.querySelectorAll('.movie-scene');
+const navName = document.getElementById('nav-movie-name');
 
-            const rect = scene.getBoundingClientRect();
-            const sceneH = scene.offsetHeight;
-            const vh = window.innerHeight;
+function getProgress(scene) {
+    const rect = scene.getBoundingClientRect();
+    const sceneH = scene.offsetHeight;
+    const vh = window.innerHeight;
+    // 0 = scene top at viewport top, 1 = scene bottom at viewport bottom
+    const raw = -rect.top / (sceneH - vh);
+    return Math.max(0, Math.min(1, raw));
+}
 
-            // progress: 0 when scene top hits viewport top → 1 when scene bottom exits
-            const raw = -rect.top / (sceneH - vh);
-            const progress = Math.max(0, Math.min(1, raw));
+function onScroll() {
+    scenes.forEach((scene) => {
+        const idx = scene.dataset.idx;
+        const progress = getProgress(scene);
 
-            // How far to scroll the track: from +30% to -70% of track height (upward)
-            const trackH = track.scrollHeight;
-            const travel = trackH * 0.55; // total upward travel
-            const offset = progress * travel;
+        // ── 1. Horizontal bg blur: starts at 0, ramps up as you scroll ──
+        // blur kicks in after 30% progress, reaches 18px at 100%
+        const bg = document.getElementById('bg-' + idx);
+        const blurAmount = progress < 0.3 ? 0 : ((progress - 0.3) / 0.7) * 18;
+        const brightness = 1 - progress * 0.35; // also dims slightly
+        bg.style.filter = `blur(${blurAmount.toFixed(1)}px) brightness(${brightness.toFixed(2)})`;
 
-            track.style.transform = `translateY(${-offset}px)`;
-        });
-    }
+        // ── 2. Vertical poster — subtle float + fade in/out at edges ──
+        const fg = document.getElementById('fg-' + idx);
+        const yFloat = (progress - 0.5) * 50; // -25px → +25px
+        const alpha = progress < 0.1 ? progress / 0.1
+                    : progress > 0.9 ? (1 - progress) / 0.1
+                    : 1;
+        fg.style.transform = `translate(-50%, calc(-50% + ${yFloat.toFixed(1)}px))`;
+        fg.style.opacity = alpha.toFixed(3);
 
-    // Also: slight parallax on vertical poster as you scroll through its scene
-    function updatePosterParallax() {
-        scenes.forEach(scene => {
-            const rect = scene.getBoundingClientRect();
-            const sceneH = scene.offsetHeight;
-            const vh = window.innerHeight;
-            const raw = -rect.top / (sceneH - vh);
-            const progress = Math.max(0, Math.min(1, raw));
+        // ── 3. Words — START from midway (progress=0 → mid viewport) ──
+        const track = document.getElementById('track-' + idx);
+        const trackH = track.scrollHeight;
+        const vh = window.innerHeight;
 
-            const fg = scene.querySelector('.fg-poster');
-            if (!fg) return;
+        // At progress=0: first line sits at vh/2 (midscreen)
+        // At progress=1: last line sits at vh/2
+        const totalTravel = trackH - vh * 0.5;
+        const offset = progress * totalTravel;
+        // Start offset so first word appears at center at progress=0
+        const startOffset = -(vh * 0.5);
+        track.style.transform = `translateY(${(startOffset + offset).toFixed(1)}px)`;
 
-            // subtle vertical float: -30px at start → +30px at end
-            const yOffset = (progress - 0.5) * 60;
-            // fade in from 0 → 1 in first 15%, fade out 85% → 1
-            const alpha = progress < 0.12 ? progress / 0.12
-                        : progress > 0.88 ? (1 - progress) / 0.12
-                        : 1;
-            fg.style.transform = `translate(-50%, calc(-50% + ${yOffset}px))`;
-            fg.style.opacity = alpha;
-        });
-    }
+        // ── 4. Nav title — show when scene is active ──
+        if (progress > 0.05 && progress < 0.95) {
+            navName.textContent = scene.dataset.title;
+            navName.style.opacity = '1';
+        } else if (progress <= 0.05) {
+            navName.style.opacity = '0';
+        }
+    });
+}
 
-    window.addEventListener('scroll', () => {
-        updateScrollWords();
-        updatePosterParallax();
-    }, { passive: true });
-
-    // Init
-    updateScrollWords();
-    updatePosterParallax();
-    </script>
+window.addEventListener('scroll', onScroll, { passive: true });
+// Run once on load to set initial positions
+onScroll();
+</script>
 </body>
 </html>
