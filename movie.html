@@ -78,32 +78,29 @@
             gap: 1.5rem;
             will-change: transform;
         }
-        .sw { font-family: 'Inter', sans-serif; font-size: clamp(0.95rem, 1.5vw, 1.15rem); font-weight: 400; line-height: 1.65; opacity: 0.88; text-align: left; letter-spacing: 0.01em; }
-        .sw.hl { font-family: 'Playfair Display', serif; color: var(--c-amber); font-style: italic; font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 400; opacity: 1; letter-spacing: 0; line-height: 1.3; }
-        .sw.tag { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.6rem, 0.9vw, 0.72rem); letter-spacing: 0.22rem; text-transform: uppercase; opacity: 0.55; background: rgba(232,160,80,0.12); color: var(--c-amber); display: inline-block; padding: 0.2rem 0.5rem; }
-        .sw.mono { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.6rem, 0.9vw, 0.72rem); letter-spacing: 0.2rem; text-transform: uppercase; opacity: 0.45; }
-        .sw.gap { height: 0.8rem; }
-        /* Famous quote styling — large serif with left quote mark */
+        /* Two clean styles only */
+        .sw {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.58rem, 0.85vw, 0.68rem);
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            opacity: 0.4;
+            line-height: 1.8;
+        }
         .sw.quote {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+            font-size: clamp(1.2rem, 2vw, 1.55rem);
             font-style: italic;
             font-weight: 400;
-            line-height: 1.55;
-            opacity: 0.92;
+            line-height: 1.5;
+            opacity: 1;
             color: #fff;
+            text-transform: none;
+            letter-spacing: 0;
             border-left: 2px solid var(--c-amber);
-            padding-left: 0.9rem;
-            margin-left: 0.2rem;
+            padding-left: 1rem;
         }
-        .sw.quote-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: clamp(0.52rem, 0.75vw, 0.6rem);
-            letter-spacing: 0.35rem;
-            text-transform: uppercase;
-            color: var(--c-amber);
-            opacity: 0.5;
-        }
+        .sw.gap { height: 1.2rem; }
 
         /* Title — bottom left */
         .hero-title-left {
@@ -219,23 +216,11 @@
         // ── Build scrolling word lines from movie data ──
         const track = document.getElementById('scroll-track');
         const lines = buildLines(movie);
-        // Group consecutive tag lines into one row
-        const rendered = [];
-        let tagBatch = [];
-        lines.forEach(l => {
-            if (l.cls === 'tag') {
-                tagBatch.push(escHtml(l.text));
-            } else {
-                if (tagBatch.length) {
-                    rendered.push(`<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">${tagBatch.map(t=>`<span class="sw tag">${t}</span>`).join('')}</div>`);
-                    tagBatch = [];
-                }
-                if (l.type === 'gap') rendered.push(`<div class="sw gap"></div>`);
-                else rendered.push(`<div class="sw ${l.cls || ''}">${escHtml(l.text)}</div>`);
-            }
-        });
-        if (tagBatch.length) rendered.push(`<div style="display:flex;flex-wrap:wrap;gap:0.4rem;">${tagBatch.map(t=>`<span class="sw tag">${t}</span>`).join('')}</div>`);
-        track.innerHTML = rendered.join('');
+        track.innerHTML = lines.map(l =>
+            l.type === 'gap'
+                ? `<div class="sw gap"></div>`
+                : `<div class="sw ${l.cls || ''}">${escHtml(l.text)}</div>`
+        ).join('');
 
         // ── Scroll handler ──
         const heroWrap = document.getElementById('scroll-hero');
@@ -310,23 +295,19 @@
     // Build word lines from movie data
     function buildLines(m) {
         const lines = [];
-        const add  = (text)      => lines.push({ text, cls: '' });
-        const hl   = (text)      => lines.push({ text, cls: 'hl' });
-        const mono = (text)      => lines.push({ text, cls: 'mono' });
-        const tag  = (text)      => lines.push({ text, cls: 'tag' });
-        const gap  = ()          => lines.push({ type: 'gap' });
+        const meta = (text) => lines.push({ text, cls: '' });
+        const gap  = ()     => lines.push({ type: 'gap' });
 
-        // ── Best line / quote ──
-        const quote = m.chapters?.find(c => c.quote)?.quote;
-        if (quote) {
-            const clean = quote.replace(/^[""\"]|[""\"]$/g, '').trim();
-            lines.push({ text: 'Famous Quote', cls: 'quote-label' });
-            // Split into lines of ~7 words, all styled as quote
+        // ── Famous quote — the star of the show ──
+        const raw = m.chapters?.find(c => c.quote)?.quote;
+        if (raw) {
+            const clean = raw.replace(/^[""\u201c]|[""\u201d]$/g, '').trim();
+            // Split into natural ~6-word lines
             const words = clean.split(' ');
             let chunk = [];
             words.forEach((w, i) => {
                 chunk.push(w);
-                if (chunk.length === 7 || i === words.length - 1) {
+                if (chunk.length === 6 || i === words.length - 1) {
                     lines.push({ text: chunk.join(' '), cls: 'quote' });
                     chunk = [];
                 }
@@ -334,35 +315,20 @@
             gap();
         }
 
-        // ── One-liner about the movie ──
-        if (m.tagline) {
-            add(m.tagline);
-            gap();
-        }
+        // ── Verdict ──
+        const verdict = m.metaStrip?.verdict;
+        if (verdict) { meta(verdict); gap(); }
 
-        // ── Meta strip ──
-        const ms = m.metaStrip || {};
-        if (ms.readingTime) { mono('Reading Time'); add(ms.readingTime); gap(); }
-        if (ms.subject)     { mono('Subject');      hl(ms.subject);     gap(); }
-        if (ms.procedure)   { mono('Procedure');    add(ms.procedure);  gap(); }
-        if (ms.verdict)     { mono('Verdict');      hl(ms.verdict);     gap(); }
+        // ── Year · Director ──
+        if (m.director && m.year) meta(`${m.year}  ·  ${m.director}`);
 
-        // ── Director + year ──
-        if (m.director || m.year) {
-            mono('Director');
-            add(`${m.director}${m.year ? ',  ' + m.year : ''}`);
-            gap();
-        }
-
-        // ── Filters / tags ──
-        if (m.genres?.length) m.genres.forEach(g => tag(g));
-        if (m.language) tag(m.language);
-        gap();
+        // ── Genres ──
+        if (m.genres?.length) { gap(); meta(m.genres.join('  ·  ')); }
 
         // ── Rating ──
         if (m.rating) {
-            const stars = '★'.repeat(Math.round(m.rating)) + '☆'.repeat(5 - Math.round(m.rating));
-            mono(`${stars}  ${m.rating} / 5`);
+            gap();
+            meta('★'.repeat(Math.round(m.rating)) + '☆'.repeat(5 - Math.round(m.rating)) + `  ${m.rating}`);
         }
 
         return lines;
