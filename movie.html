@@ -83,6 +83,27 @@
         .sw.tag { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.6rem, 0.9vw, 0.72rem); letter-spacing: 0.22rem; text-transform: uppercase; opacity: 0.55; background: rgba(232,160,80,0.12); color: var(--c-amber); display: inline-block; padding: 0.2rem 0.5rem; }
         .sw.mono { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.6rem, 0.9vw, 0.72rem); letter-spacing: 0.2rem; text-transform: uppercase; opacity: 0.45; }
         .sw.gap { height: 0.8rem; }
+        /* Famous quote styling — large serif with left quote mark */
+        .sw.quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+            font-style: italic;
+            font-weight: 400;
+            line-height: 1.55;
+            opacity: 0.92;
+            color: #fff;
+            border-left: 2px solid var(--c-amber);
+            padding-left: 0.9rem;
+            margin-left: 0.2rem;
+        }
+        .sw.quote-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.52rem, 0.75vw, 0.6rem);
+            letter-spacing: 0.35rem;
+            text-transform: uppercase;
+            color: var(--c-amber);
+            opacity: 0.5;
+        }
 
         /* Title — bottom left */
         .hero-title-left {
@@ -303,12 +324,6 @@
                 <header style="padding-top:3rem;">
                     <p style="font-size:1.2rem;opacity:0.7;font-weight:300;font-style:italic;">${escHtml(movie.tagline)}</p>
                 </header>
-                <div class="metadata-strip">
-                    <div>READING TIME<br>${escHtml(movie.metaStrip.readingTime)}</div>
-                    <div>SUBJECT<br>${escHtml(movie.metaStrip.subject)}</div>
-                    <div>PROCEDURE<br>${escHtml(movie.metaStrip.procedure)}</div>
-                    <div>VERDICT<br>${escHtml(movie.metaStrip.verdict)}</div>
-                </div>
                 <article class="editorial-content">${chaptersHtml}</article>
                 <section class="community-section">
                     <span class="chapter-title">Community Decoding</span>
@@ -338,14 +353,15 @@
         // ── Best line / quote ──
         const quote = m.chapters?.find(c => c.quote)?.quote;
         if (quote) {
-            const clean = quote.replace(/^[""]|[""]$/g, '').trim();
-            // Split into lines of ~7 words
+            const clean = quote.replace(/^[""\"]|[""\"]$/g, '').trim();
+            lines.push({ text: 'Famous Quote', cls: 'quote-label' });
+            // Split into lines of ~7 words, all styled as quote
             const words = clean.split(' ');
             let chunk = [];
             words.forEach((w, i) => {
                 chunk.push(w);
                 if (chunk.length === 7 || i === words.length - 1) {
-                    i === words.length - 1 ? hl(chunk.join(' ')) : add(chunk.join(' '));
+                    lines.push({ text: chunk.join(' '), cls: 'quote' });
                     chunk = [];
                 }
             });
