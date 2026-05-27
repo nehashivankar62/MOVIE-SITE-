@@ -255,14 +255,8 @@
 
         document.getElementById('root').innerHTML = `
             <div class="editorial-container">
-                <header style="display:flex;gap:3rem;align-items:flex-start;padding-top:3rem;">
-                    <img src="${escAttr(movie.poster)}" alt="${escAttr(movie.title)}"
-                         style="width:180px;flex-shrink:0;border:1px solid var(--c-dim);"
-                         onerror="this.style.display='none'">
-                    <div style="padding-top:1rem;">
-                        <h1 class="hero-title-main">${movie.pageTitleHtml || movie.titleHtml}</h1>
-                        <p style="font-size:1.2rem;opacity:0.8;font-weight:300;">${escHtml(movie.tagline)}</p>
-                    </div>
+                <header style="padding-top:3rem;">
+                    <p style="font-size:1.2rem;opacity:0.7;font-weight:300;font-style:italic;">${escHtml(movie.tagline)}</p>
                 </header>
                 <div class="metadata-strip">
                     <div>READING TIME<br>${escHtml(movie.metaStrip.readingTime)}</div>
