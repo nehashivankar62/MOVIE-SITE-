@@ -327,17 +327,22 @@
             gap();
         }
 
-        // ── Verdict ──
-        if (m.metaStrip?.verdict) {
-            mono('Verdict');
-            hl(m.metaStrip.verdict);
+        // ── Meta strip ──
+        const ms = m.metaStrip || {};
+        if (ms.readingTime) { mono('Reading Time'); add(ms.readingTime); gap(); }
+        if (ms.subject)     { mono('Subject');      hl(ms.subject);     gap(); }
+        if (ms.procedure)   { mono('Procedure');    add(ms.procedure);  gap(); }
+        if (ms.verdict)     { mono('Verdict');      hl(ms.verdict);     gap(); }
+
+        // ── Director + year ──
+        if (m.director || m.year) {
+            mono('Director');
+            add(`${m.director}${m.year ? ',  ' + m.year : ''}`);
             gap();
         }
 
         // ── Filters / tags ──
-        if (m.genres?.length) {
-            m.genres.forEach(g => tag(g));
-        }
+        if (m.genres?.length) m.genres.forEach(g => tag(g));
         if (m.language) tag(m.language);
         gap();
 
