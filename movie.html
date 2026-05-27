@@ -51,9 +51,9 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            height: 68vh;
+            height: 52vh;
             width: auto;
-            max-width: 36vw;
+            max-width: 28vw;
             object-fit: cover;
             z-index: 3;
             box-shadow: 0 0 0 1px rgba(255,255,255,0.07), 0 28px 90px rgba(0,0,0,0.95);
@@ -63,25 +63,25 @@
         /* Scrolling words — right column */
         .scroll-words-wrap {
             position: absolute;
-            right: 5vw;
+            right: 4vw;
             top: 0;
-            width: 26vw;
+            width: 28vw;
             height: 100vh;
             overflow: hidden;
             z-index: 5;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
         }
         .scroll-words-track {
             display: flex;
             flex-direction: column;
-            gap: 1.8rem;
+            gap: 1.5rem;
             will-change: transform;
         }
-        .sw { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 1.6vw, 1.25rem); line-height: 1.5; opacity: 0.75; text-align: right; }
-        .sw.hl { color: var(--c-amber); font-style: italic; font-size: clamp(1rem, 1.9vw, 1.45rem); opacity: 1; }
-        .sw.mono { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.55rem, 0.85vw, 0.68rem); letter-spacing: 0.25rem; text-transform: uppercase; opacity: 0.32; }
-        .sw.gap { height: 1rem; }
+        .sw { font-family: 'Inter', sans-serif; font-size: clamp(0.85rem, 1.4vw, 1.1rem); font-weight: 300; line-height: 1.6; opacity: 0.65; text-align: left; letter-spacing: 0.02em; }
+        .sw.hl { font-family: 'Playfair Display', serif; color: var(--c-amber); font-style: italic; font-size: clamp(1.1rem, 2vw, 1.55rem); font-weight: 400; opacity: 1; letter-spacing: 0; }
+        .sw.mono { font-family: 'JetBrains Mono', monospace; font-size: clamp(0.52rem, 0.78vw, 0.64rem); letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.28; }
+        .sw.gap { height: 0.8rem; }
 
         /* Title — bottom left */
         .hero-title-left {
