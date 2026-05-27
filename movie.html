@@ -36,6 +36,35 @@
             inset: 0;
             background: linear-gradient(to bottom, rgba(7,8,13,0.05) 0%, rgba(7,8,13,0.6) 65%, rgba(7,8,13,0.98) 100%);
         }
+        .hero-title-overlay {
+            position: absolute;
+            bottom: 8vh;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 2;
+            pointer-events: none;
+            will-change: opacity, transform;
+        }
+        .hero-title-overlay h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 8vw, 6.5rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 0.9;
+            color: #fff;
+            text-shadow: 0 4px 40px rgba(0,0,0,0.8);
+        }
+        .hero-title-overlay .hero-year {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.4rem;
+            text-transform: uppercase;
+            color: var(--c-amber);
+            opacity: 0.75;
+            margin-top: 1rem;
+            display: block;
+        }
 
         /* Content slides up over the fixed hero poster */
         #root {
@@ -68,6 +97,10 @@
     <!-- Hero image: block element, always at top, content flows below -->
     <div class="hero-section">
         <div class="hero-bg" id="bg-image"></div>
+        <div class="hero-title-overlay" id="hero-title-overlay">
+            <h1 id="hero-movie-title"></h1>
+            <span class="hero-year" id="hero-movie-year"></span>
+        </div>
     </div>
 
     <!-- Nav sits on top of everything -->
@@ -112,11 +145,21 @@
         bgEl.style.backgroundImage = `url('${escAttr(heroImg)}')`;
         bgEl.style.backgroundSize = movie.backdrop ? 'cover' : 'contain';
 
+        // Set hero title overlay
+        document.getElementById('hero-movie-title').textContent = movie.title;
+        document.getElementById('hero-movie-year').textContent = movie.year;
+
         // Blur as user scrolls through the hero — proportional to how far through 50vh they've scrolled
         const heroEl = document.querySelector('.hero-section');
         window.addEventListener('scroll', () => {
             const progress = Math.min(window.scrollY / bgEl.offsetHeight, 1);
             bgEl.style.filter = `blur(${progress * 20}px)`;
+
+            // Fade + slide up the hero title as user scrolls
+            const overlay = document.getElementById('hero-title-overlay');
+            const fadeProgress = Math.min(window.scrollY / (bgEl.offsetHeight * 0.4), 1);
+            overlay.style.opacity = 1 - fadeProgress;
+            overlay.style.transform = `translateY(${-fadeProgress * 40}px)`;
 
             // Fade nav background in once hero is scrolled past
             const nav = document.getElementById('site-nav');
