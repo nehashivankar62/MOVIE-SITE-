@@ -1,0 +1,777 @@
+{
+  "2046": {
+    "title": "2046",
+    "year": 2004,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/h3JAMIeywbzobkhu2rt3mQAwRR1.jpg"
+  },
+  "matrix": {
+    "title": "The Matrix",
+    "year": 1999,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg"
+  },
+  "parasite": {
+    "title": "Parasite",
+    "year": 2019,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg"
+  },
+  "dune": {
+    "title": "Dune",
+    "year": 2021,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg"
+  },
+  "moonlight": {
+    "title": "Moonlight",
+    "year": 2016,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/jm1oD3eB08LImSwL1LrzF9AJQ5b.jpg"
+  },
+  "in-the-mood-for-love": {
+    "title": "In the Mood for Love",
+    "year": 2000,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ffQFnAUm2Uu4RU0nijpjPRf9TBT.jpg"
+  },
+  "chungking-express": {
+    "title": "Chungking Express",
+    "year": 1994,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vuglA60RqvpHK9rIcG8sXaiWw1L.jpg"
+  },
+  "happy-together": {
+    "title": "Happy Together",
+    "year": 1997,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/2Xkd3WeAx11cHxb4Lr3wnSNDWcd.jpg"
+  },
+  "days-of-being-wild": {
+    "title": "Days of Being Wild",
+    "year": 1990,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/4TvipgMIlm0Pvk3mCICAodsKP6m.jpg"
+  },
+  "the-grandmaster": {
+    "title": "The Grandmaster",
+    "year": 2013,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/H4mLTEtxBpjuMRNyL0MVqw1EdN.jpg"
+  },
+  "ashes-of-time": {
+    "title": "Ashes of Time",
+    "year": 1994,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/smtzZRpE8hQkQNnhQg2TIRfcWcj.jpg"
+  },
+  "as-tears-go-by": {
+    "title": "As Tears Go By",
+    "year": 1988,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tEqeyPPBJfyDJl0lO08YiqefYqd.jpg"
+  },
+  "fallen-angels": {
+    "title": "Fallen Angels",
+    "year": 1995,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/v4FepSc09TsRy2fQtUg6vvzrTq0.jpg"
+  },
+  "my-blueberry-nights": {
+    "title": "My Blueberry Nights",
+    "year": 2007,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tj8T9OIM0E51Jf61RJbRbG6vnIJ.jpg"
+  },
+  "masaan": {
+    "title": "Masaan",
+    "year": 2015,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6vTv4OEy7Qq4FGeDpWxBsAXyTH.jpg"
+  },
+  "udaan": {
+    "title": "Udaan",
+    "year": 2010,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ddkcwMd6H7kGfgqntkt2Af52mgl.jpg"
+  },
+  "aankhon-dekhi": {
+    "title": "Aankhon Dekhi",
+    "year": 2014,
+    "backdrop": null
+  },
+  "a-death-in-the-gunj": {
+    "title": "A Death in the Gunj",
+    "year": 2016,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wRe8Et2LzalpcSgEsUuTQeU7UIS.jpg"
+  },
+  "ship-of-theseus": {
+    "title": "Ship of Theseus",
+    "year": 2012,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/442KB0zDUd69ecKTqaQulnZsKst.jpg"
+  },
+  "aligarh": {
+    "title": "Aligarh",
+    "year": 2015,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3UjXgAqwYvc72yN2lRxervMaM00.jpg"
+  },
+  "love-911": {
+    "title": "Love 911",
+    "year": 2012,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/eqwx1JR3zAMTi7NV79uwiCc54wk.jpg"
+  },
+  "oldboy": {
+    "title": "Oldboy",
+    "year": 2003,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sdwjQEM869JFwMytTmvr6ggvaUl.jpg"
+  },
+  "when-harry-met-sally": {
+    "title": "When Harry Met Sally",
+    "year": 1989,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/i8aIbji5vcPoHwcLBZYQSniGkAI.jpg"
+  },
+  "pretty-woman": {
+    "title": "Pretty Woman",
+    "year": 1990,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sGEqHTylawwS6hwKultk1mKUjdB.jpg"
+  },
+  "notting-hill": {
+    "title": "Notting Hill",
+    "year": 1999,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/h2oRH3xY2DJx06EwdXq76tInFTH.jpg"
+  },
+  "sleepless-in-seattle": {
+    "title": "Sleepless in Seattle",
+    "year": 1993,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7ME0fJZxjEoSGPP4E4bbYT5zoqt.jpg"
+  },
+  "youve-got-mail": {
+    "title": "You've Got Mail",
+    "year": 1998,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wZM9vnatKefMHUNolmGMTr8sZrd.jpg"
+  },
+  "10-things-i-hate-about-you": {
+    "title": "10 Things I Hate About You",
+    "year": 1999,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/yvPbncYhMu9FfTjDhq0N5lgnVkO.jpg"
+  },
+  "crazy-stupid-love": {
+    "title": "Crazy, Stupid, Love.",
+    "year": 2011,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vyrCniZsrXZAW08eECKIp1BMLPh.jpg"
+  },
+  "bridget-jones": {
+    "title": "Bridget Jones's Diary",
+    "year": 2001,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9rSpxsMhG1FnFtUDdvSAXdtLtb3.jpg"
+  },
+  "my-sassy-girl": {
+    "title": "My Sassy Girl",
+    "year": 2001,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/13uKAt4M87HQi1lMZAwBmsNZRGg.jpg"
+  },
+  "a-moment-to-remember": {
+    "title": "A Moment to Remember",
+    "year": 2004,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uRkIlvBtvwOWBBY3GtpCJGJsGug.jpg"
+  },
+  "the-classic": {
+    "title": "The Classic",
+    "year": 2003,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/aUskYggZkaoU2BhvIaRF1QehNdj.jpg"
+  },
+  "il-mare": {
+    "title": "Il Mare",
+    "year": 2000,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vd3jQVFeFo8pFlhKlZdHWyqmB4K.jpg"
+  },
+  "architecture-101": {
+    "title": "Architecture 101",
+    "year": 2012,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/mhYkTN7wcb53nzEerIt0RSojLCw.jpg"
+  },
+  "the-beauty-inside": {
+    "title": "The Beauty Inside",
+    "year": 2015,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/iNNMyaPB1NI7L96YPxPu7UCcFXG.jpg"
+  },
+  "more-than-blue": {
+    "title": "More Than Blue",
+    "year": 2009,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/g0a62Nui7spwCRGVP8SSJQpD2jQ.jpg"
+  },
+  "tune-in-for-love": {
+    "title": "Tune in for Love",
+    "year": 2019,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/5sSCPzLhX9Ho7Llpj5N3ECjqYai.jpg"
+  },
+  "be-with-you": {
+    "title": "Be With You",
+    "year": 2018,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/dw9KDRImNzj3jWYSkTte7wvzamO.jpg"
+  },
+  "on-your-wedding-day": {
+    "title": "On Your Wedding Day",
+    "year": 2018,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/Zn02vzXRrHv0nyC8pChFFxX5F4.jpg"
+  },
+  "a-werewolf-boy": {
+    "title": "A Werewolf Boy",
+    "year": 2012,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8wKDBmmSoLRMtf42dhu7uUDKS1c.jpg"
+  },
+  "miss-granny": {
+    "title": "Miss Granny",
+    "year": 2014,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wpRDpG37F1EKCqsCO0iwyfIxfQ.jpg"
+  },
+  "200-pounds-beauty": {
+    "title": "200 Pounds Beauty",
+    "year": 2006,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/j9SW48pEJpbBJoeLN45QdmN2ZNV.jpg"
+  },
+  "windstruck": {
+    "title": "Windstruck",
+    "year": 2004,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/fE3DxK3zjWZwhdNpyPY0guCTTgm.jpg"
+  },
+  "oasis": {
+    "title": "Oasis",
+    "year": 2002,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zUnF9O3Wy8XVtz9GXgouA4k8Gu2.jpg"
+  },
+  "spellbound": {
+    "title": "Spellbound",
+    "year": 2011,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/25sOU3sPkxPI04oDk8tsW17OEtU.jpg"
+  },
+  "always": {
+    "title": "Always",
+    "year": 2011,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3GkiDyH2Mm8F8T4jIRcohSNIJNW.jpg"
+  },
+  "cyrano-agency": {
+    "title": "Cyrano Agency",
+    "year": 2010,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zL81haaTPijExkTH8S4nWrZCiBM.jpg"
+  },
+  "love-fiction": {
+    "title": "Love Fiction",
+    "year": 2012,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/a8kIRyP2gqh0NtCTgesqDAwT1VZ.jpg"
+  },
+  "raise-the-red-lantern": {
+    "title": "Raise the Red Lantern",
+    "year": 1991,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9UCHfC9tYojD4mMVBm0boyzYEQq.jpg"
+  },
+  "all-about-my-wife": {
+    "title": "All About My Wife",
+    "year": 2012,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tmebfnlpH8GTjdE8N0NitFGcOIM.jpg"
+  },
+  "shawshank-redemption": {
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zfbjgQE1uSd9wiPTX4VzsLi0rGG.jpg"
+  },
+  "the-godfather": {
+    "title": "The Godfather",
+    "year": 1972,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tSPT36ZKlP2WVHJLM4cQPLSzv3b.jpg"
+  },
+  "seven-samurai": {
+    "title": "Seven Samurai",
+    "year": 1954,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qvZ91FwMq6O47VViAr8vZNQz3WI.jpg"
+  },
+  "come-and-see": {
+    "title": "Come and See",
+    "year": 1985,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3Na31ta8vDuKOgQuPLdSZLs8bCB.jpg"
+  },
+  "city-of-god": {
+    "title": "City of God",
+    "year": 2002,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uvitbjFU4JqvMwIkMWHp69bmUzG.jpg"
+  },
+  "lord-of-the-rings-return-of-the-king": {
+    "title": "The Return of the King",
+    "year": 2003,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/2u7zbn8EudG6kLlBzUYqP8RyFU4.jpg"
+  },
+  "schindlers-list": {
+    "title": "Schindler's List",
+    "year": 1993,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zb6fM1CX41D9rF9hdgclu0peUmy.jpg"
+  },
+  "the-dark-knight": {
+    "title": "The Dark Knight",
+    "year": 2008,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg"
+  },
+  "cinema-paradiso": {
+    "title": "Cinema Paradiso",
+    "year": 1988,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zoVeIgKzGJzpdG6Gwnr7iOYfIMU.jpg"
+  },
+  "grave-of-the-fireflies": {
+    "title": "Grave of the Fireflies",
+    "year": 1988,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/aHaqZpOL7UyVu0nKqp3SMz0o2E1.jpg"
+  },
+  "pather-panchali": {
+    "title": "Pather Panchali",
+    "year": 1955,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wadoNHCMPElgYuOqLxqDQqXpTMx.jpg"
+  },
+  "aparajito": {
+    "title": "Aparajito",
+    "year": 1956,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qDEZmaaAGhEso6kvB5kk1CROPwG.jpg"
+  },
+  "the-world-of-apu": {
+    "title": "The World of Apu",
+    "year": 1959,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/d3RW7jRsBCHfC9QZaUF9FpzJrh8.jpg"
+  },
+  "devi": {
+    "title": "Devi",
+    "year": 1960,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/hepIIa9TkcX0ccqoID8zeF04oLC.jpg"
+  },
+  "kanchenjungha": {
+    "title": "Kanchenj- ungha",
+    "year": 1962,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/lIwLd1VnEFHjvV2bxg3oSqqIENt.jpg"
+  },
+  "charulata": {
+    "title": "Charulata",
+    "year": 1964,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/hXYf2k0igWcfReM98949EVTfSgP.jpg"
+  },
+  "nayak-the-hero": {
+    "title": "Nayak: The Hero",
+    "year": 1966,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/55hrsQbqKh6yYTKthEQRBSBbW15.jpg"
+  },
+  "goopy-gyne-bagha-byne": {
+    "title": "Goopy Gyne Bagha Byne",
+    "year": 1969,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6HLHtth6BBD2PLtITHoHhCHWGQS.jpg"
+  },
+  "seemabaddha": {
+    "title": "Seema- baddha",
+    "year": 1971,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/5MHks7Xz5Wo4oVNdULy1Mx79AyU.jpg"
+  },
+  "spirited-away": {
+    "title": "Spirited Away",
+    "year": 2001,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/dyJvKsNs2KP8qQnAXbRwDjblViy.jpg"
+  },
+  "my-neighbor-totoro": {
+    "title": "My Neighbor Totoro",
+    "year": 1988,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zkThiZAaAie8Lw7RAc5yPTOewBV.jpg"
+  },
+  "the-wind-rises": {
+    "title": "The Wind Rises",
+    "year": 2013,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/938lqhAQaO3hmLg44VbUR7OqlMs.jpg"
+  },
+  "weathering-with-you": {
+    "title": "Weathering with You",
+    "year": 2019,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ize3ZieqSy0TCWljmVoEiy8fSFS.jpg"
+  },
+  "the-garden-of-words": {
+    "title": "The Garden of Words",
+    "year": 2013,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qMNmdJG0WFNXcI6hfZMQH0geHc5.jpg"
+  },
+  "five-centimeters-per-second": {
+    "title": "5 Centimeters per Second",
+    "year": 2007,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8sM6d8a4GrpYG77lBznvh2cwKIB.jpg"
+  },
+  "look-back": {
+    "title": "Look Back",
+    "year": 2024,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/2okfik8YwzSfdETpT5cUClSiGFO.jpg"
+  },
+  "chainsaw-man-reze-arc": {
+    "title": "Chainsaw Man: Reze Arc",
+    "year": 2024,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/rI4waA7VlRAynrYUUpiPScsdPm8.jpg"
+  },
+  "12-angry-men": {
+    "title": "12 Angry Men",
+    "year": 1957,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/w4bTBXcqXc2TUyS5Fc4h67uWbPn.jpg"
+  },
+  "a-silent-voice": {
+    "title": "A Silent Voice",
+    "year": 2016,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/5lAMQMWpXMsirvtLLvW7cJgEPkU.jpg"
+  },
+  "about-time": {
+    "title": "About Time",
+    "year": 2013,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/einbto9qLXFx9QXxEHylaxDbKPx.jpg"
+  },
+  "amelie": {
+    "title": "Amélie",
+    "year": 2001,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6n53UI4mX9QMfe2S0Pgt8mGebY1.jpg"
+  },
+  "american-psycho": {
+    "title": "American Psycho",
+    "year": 2000,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/5oaMV2q0qzxkIW2ukU3lldLu5q2.jpg"
+  },
+  "avengers-endgame": {
+    "title": "Avengers: Endgame",
+    "year": 2019,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg"
+  },
+  "beautiful-boy": {
+    "title": "Beautiful Boy",
+    "year": 2018,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sOhtC4cmaYPOlcjXCWxxrx2NKKn.jpg"
+  },
+  "but-im-a-cheerleader": {
+    "title": "But I'm a Cheerleader",
+    "year": 1999,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/f4ZgIaMpOWd6rewhCfoIIMqWquh.jpg"
+  },
+  "call-me-by-your-name": {
+    "title": "Call Me by Your Name",
+    "year": 2017,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/fwf4L3r2ZU9ptOB9nOo5nuVLo1i.jpg"
+  },
+  "catch-me-if-you-can": {
+    "title": "Catch Me If You Can",
+    "year": 2002,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ggC3Brchf4RqPitEh7cROFoeAWn.jpg"
+  },
+  "dead-poets-society": {
+    "title": "Dead Poets Society",
+    "year": 1989,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/yYvBNN96Ym3wtPxGCFl7F888WwB.jpg"
+  },
+  "drive": {
+    "title": "Drive",
+    "year": 2011,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/iymDDg4upZWgpbSeiE1JCjsSPBs.jpg"
+  },
+  "edward-scissorhands": {
+    "title": "Edward Scissorhands",
+    "year": 1990,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uNLIMPxknsV4n3IAEDpS1iqF5dm.jpg"
+  },
+  "eternal-sunshine-of-the-spotless-mind": {
+    "title": "Eternal Sunshine",
+    "year": 2004,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/W1ffLQGHoxfAOq0ZYdPtJlvAdb.jpg"
+  },
+  "everything-everywhere-all-at-once": {
+    "title": "Everything Everywhere",
+    "year": 2022,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ss0Os3uWJfQAENILHZUdX8Tt1OC.jpg"
+  },
+  "fight-club": {
+    "title": "Fight Club",
+    "year": 1999,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xRyINp9KfMLVjRiO5nCsoRDdvvF.jpg"
+  },
+  "get-out": {
+    "title": "Get Out",
+    "year": 2017,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/o8dPH0ZSIyyViP6rjRX1djwCUwI.jpg"
+  },
+  "gone-girl": {
+    "title": "Gone Girl",
+    "year": 2014,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/iWak7wT0j6ycCc8lKr4NBz9c7n5.jpg"
+  },
+  "good-will-hunting": {
+    "title": "Good Will Hunting",
+    "year": 1997,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xj1Sv1xm4Y0ydBueGuf10Y9qM0O.jpg"
+  },
+  "hacksaw-ridge": {
+    "title": "Hacksaw Ridge",
+    "year": 2016,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vDKRMZGFTKP9nQolzeSB1rB1w6p.jpg"
+  },
+  "harry-potter-and-the-prisoner-of-azkaban": {
+    "title": "Prisoner of Azkaban",
+    "year": 2004,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vbk5CfaAHOjQPSAcYm6AoRRz2Af.jpg"
+  },
+  "heat": {
+    "title": "Heat",
+    "year": 1995,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xKsnZDERG1dk95wuZ5q9iks3OL3.jpg"
+  },
+  "how-to-lose-a-guy-in-10-days": {
+    "title": "How to Lose a Guy in 10 Days",
+    "year": 2003,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/cdYj6HFpKp5NTmLiHHbNEGSmDT4.jpg"
+  },
+  "interstellar": {
+    "title": "Interstellar",
+    "year": 2014,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/2ssWTSVklAEc98frZUQhgtGHx7s.jpg"
+  },
+  "jaws": {
+    "title": "Jaws",
+    "year": 1975,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/i1yf91svRHX45l9BXL8rVFzLoPH.jpg"
+  },
+  "jennifers-body": {
+    "title": "Jennifer's Body",
+    "year": 2009,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/rNvn89IcEJPqRKxIgwTAPXl9qjJ.jpg"
+  },
+  "juno": {
+    "title": "Juno",
+    "year": 2007,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sRXMmeNHTSWRYdDz3zaHNyyPJ0u.jpg"
+  },
+  "kikis-delivery-service": {
+    "title": "Kiki's Delivery Service",
+    "year": 1989,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/h5pAEVma835u8xoE60kmLVopLct.jpg"
+  },
+  "la-haine": {
+    "title": "La Haine",
+    "year": 1995,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/k61xLJgPo7ScxHLLiBzTM9IDaB7.jpg"
+  },
+  "la-la-land": {
+    "title": "La La Land",
+    "year": 2016,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg"
+  },
+  "legally-blonde": {
+    "title": "Legally Blonde",
+    "year": 2001,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/viU23X3BIycUFf6TOlm9c7TxLgM.jpg"
+  },
+  "little-women": {
+    "title": "Little Women",
+    "year": 2019,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/lqxxwTRk0l7CubY6JkJdhnwJEkn.jpg"
+  },
+  "mad-max-fury-road": {
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uT895WNwm0aIJRtGizcQhrejWUo.jpg"
+  },
+  "neon-genesis-evangelion-the-end-of-evangelion": {
+    "title": "End of Evangelion",
+    "year": 1997,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xLMJCCSatxENpHO9rLW9yD8A12C.jpg"
+  },
+  "portrait-of-a-lady-on-fire": {
+    "title": "Portrait of a Lady on Fire",
+    "year": 2019,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/foFq1RZWQIgFuCQ0nyYccywjFyX.jpg"
+  },
+  "pride-and-prejudice": {
+    "title": "Pride & Prejudice",
+    "year": 2005,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/1Onam6oWyFAUCcoxtdWkACtEiNr.jpg"
+  },
+  "scott-pilgrim-vs-the-world": {
+    "title": "Scott Pilgrim",
+    "year": 2010,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6R9nT6m8wmzayV5XOQq3TRA6yZw.jpg"
+  },
+  "shutter-island": {
+    "title": "Shutter Island",
+    "year": 2010,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/rbZvGN1A1QyZuoKzhCw8QPmf2q0.jpg"
+  },
+  "sinners": {
+    "title": "Sinners",
+    "year": 2025,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/nAxGnGHOsfzufThz20zgmRwKur3.jpg"
+  },
+  "soul": {
+    "title": "Soul",
+    "year": 2020,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/rQaHA74pevnGsxcKGaoZVGWe9TC.jpg"
+  },
+  "spider-man-across-the-spider-verse": {
+    "title": "Across the Spider-Verse",
+    "year": 2023,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9xfDWXAUbFXQK585JvByT5pEAhe.jpg"
+  },
+  "stand-by-me": {
+    "title": "Stand by Me",
+    "year": 1986,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/yjGllQUm28R4X9xD9T5xMszirgw.jpg"
+  },
+  "star-wars": {
+    "title": "Star Wars",
+    "year": 1977,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/yUiXA68FfQeA8cRBhd0Ao0jIRZt.jpg"
+  },
+  "superman": {
+    "title": "Superman",
+    "year": 1978,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/5PfHGXosySGs0l1JfeREspy3v6G.jpg"
+  },
+  "the-batman": {
+    "title": "The Batman",
+    "year": 2022,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/rvtdN5XkWAfGX6xDuPL6yYS2seK.jpg"
+  },
+  "the-breakfast-club": {
+    "title": "The Breakfast Club",
+    "year": 1985,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/s5HDOmFZaPVQFjk9BxxDrLu1T0g.jpg"
+  },
+  "the-departed": {
+    "title": "The Departed",
+    "year": 2006,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6WRrGYalXXveItfpnipYdayFkQB.jpg"
+  },
+  "the-godfather-part-ii": {
+    "title": "The Godfather Part II",
+    "year": 1974,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/kGzFbGhp99zva6oZODW5atUtnqi.jpg"
+  },
+  "the-grand-budapest-hotel": {
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9udCLTxTFl28RxnK8Q05E154ZGa.jpg"
+  },
+  "the-green-mile": {
+    "title": "The Green Mile",
+    "year": 1999,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/b6HWTOxn1xevvyHU2K9ICvaRU6g.jpg"
+  },
+  "the-lego-batman-movie": {
+    "title": "The Lego Batman Movie",
+    "year": 2017,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/rWYtghaUJSDvQm4jmXiCPXBHUdQ.jpg"
+  },
+  "the-lord-of-the-rings-the-fellowship-of-the-ring": {
+    "title": "The Fellowship of the Ring",
+    "year": 2001,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/a0lfia8tk8ifkrve0Tn8wkISUvs.jpg"
+  },
+  "the-maze-runner": {
+    "title": "The Maze Runner",
+    "year": 2014,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/eTlcNXGv32zkVI7ZDHhfeaKHXKQ.jpg"
+  },
+  "the-parent-trap": {
+    "title": "The Parent Trap",
+    "year": 1998,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/y3zUOMWRoI2vC4ck2GBJyFWhzyA.jpg"
+  },
+  "the-perks-of-being-a-wallflower": {
+    "title": "Perks of Being a Wallflower",
+    "year": 2012,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/aM6E4DBP6588q3tEr9hz41ls80q.jpg"
+  },
+  "the-pianist": {
+    "title": "The Pianist",
+    "year": 2002,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/c0fB9xk7D1aVb3Bg2rk2SVJcGn.jpg"
+  },
+  "the-silence-of-the-lambs": {
+    "title": "The Silence of the Lambs",
+    "year": 1991,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/aYcnDyLMnpKce1FOYUpZrXtgUye.jpg"
+  },
+  "the-wolf-of-wall-street": {
+    "title": "The Wolf of Wall Street",
+    "year": 2013,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7Nwnmyzrtd0FkcRyPqmdzTPppQa.jpg"
+  },
+  "there-will-be-blood": {
+    "title": "There Will Be Blood",
+    "year": 2007,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9UAKA6ceZi6TgQwTAAMt7DWwYPI.jpg"
+  },
+  "to-all-the-boys-ive-loved-before": {
+    "title": "To All the Boys I've Loved Before",
+    "year": 2018,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/xXhta1NIKn09IXy0mfp68cabdWS.jpg"
+  },
+  "trainspotting": {
+    "title": "Train- spotting",
+    "year": 1996,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/dkfBKDUIWP1peEszdqK10MkMZCP.jpg"
+  },
+  "twilight": {
+    "title": "Twilight",
+    "year": 2008,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/weAYfu6FfrNxEDJ3xH1XpgQcqUv.jpg"
+  },
+  "uptown-girls": {
+    "title": "Uptown Girls",
+    "year": 2003,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7TvehiVjzE9hMvnq94mOYjP8kGT.jpg"
+  },
+  "whiplash": {
+    "title": "Whiplash",
+    "year": 2014,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wbQa0EnWUyRzQ5d1pHLNRlmsCUP.jpg"
+  },
+  "wicked": {
+    "title": "Wicked",
+    "year": 2024,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uVlUu174iiKhsUGqnOSy46eIIMU.jpg"
+  },
+  "y-tu-mama-tambien": {
+    "title": "Y Tu Mamá También",
+    "year": 2001,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7aW9IZjpsoTXYEARlnOvTtl6EBr.jpg"
+  },
+  "your-name": {
+    "title": "Your Name.",
+    "year": 2016,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8x9iKH8kWA0zdkgNdpAew7OstYe.jpg"
+  },
+  "no-country-for-old-men": {
+    "title": "No Country for Old Men",
+    "year": 2007,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/gddUsvfyySrM5k8B8wwJy2VRlBx.jpg"
+  },
+  "the-truman-show": {
+    "title": "The Truman Show",
+    "year": 1998,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/aCHn2TXYJfzPXQKA6r9mKPbMlUB.jpg"
+  },
+  "pans-labyrinth": {
+    "title": "Pan's Labyrinth",
+    "year": 2006,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6G6nqSW9S7EHA9HrYl0Z8uo2H7f.jpg"
+  },
+  "before-sunrise": {
+    "title": "Before Sunrise",
+    "year": 1995,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qA2TyqPldTtoTVY3LKrNIG5g6bH.jpg"
+  },
+  "the-social-network": {
+    "title": "The Social Network",
+    "year": 2010,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/1GlZNA9L5trst3ItgRiyQTUH1uf.jpg"
+  },
+  "blade-runner-2049": {
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/mVr0UiqyltcfqxbAUcLl9zWL8ah.jpg"
+  },
+  "princess-mononoke": {
+    "title": "Princess Mononoke",
+    "year": 1997,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg"
+  },
+  "inception": {
+    "title": "Inception",
+    "year": 2010,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg"
+  },
+  "lost-in-translation": {
+    "title": "Lost in Translation",
+    "year": 2003,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6ITVHoipvxAS8luzKtHTbPaHLtT.jpg"
+  },
+  "requiem-for-a-dream": {
+    "title": "Requiem for a Dream",
+    "year": 2000,
+    "backdrop": "https://image.tmdb.org/t/p/w1280/fAGYRJCujRBMw7TCuTp893eSG8e.jpg"
+  }
+}
