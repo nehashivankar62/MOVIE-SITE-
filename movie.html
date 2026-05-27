@@ -96,6 +96,26 @@
         .hero-title-left h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 400; font-style: italic; line-height: 0.88; }
         .hero-title-left .dir { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.22rem; text-transform: uppercase; opacity: 0.42; margin-top: 0.8rem; }
 
+        /* ── FIXED POSTER — stays visible while reading ── */
+        .fixed-poster {
+            position: fixed;
+            right: 3vw;
+            top: 50%;
+            transform: translateY(-50%) scale(0.92);
+            height: 42vh;
+            width: auto;
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.07), 0 20px 60px rgba(0,0,0,0.9);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fixed-poster.visible {
+            opacity: 1;
+            transform: translateY(-50%) scale(1);
+            pointer-events: auto;
+        }
+
         /* ── EDITORIAL CONTENT ──────────────────────────── */
         #root { position: relative; z-index: 1; background: var(--c-dark); }
 
@@ -152,6 +172,9 @@
         </div>
     </div>
 
+    <!-- Fixed poster — visible while reading editorial content -->
+    <img class="fixed-poster" id="fixed-poster" src="" alt="">
+
     <!-- Editorial content slides up after scrolling through hero -->
     <div id="root"><div class="page-loading">Loading archive entry…</div></div>
 
@@ -185,10 +208,13 @@
         const heroImg = movie.backdrop || movie.poster;
         bgEl.style.backgroundImage = `url('${escAttr(heroImg)}')`;
 
-        // ── Vertical poster ──
+        // ── Vertical poster (hero) + fixed poster (reading) ──
         const posterEl = document.getElementById('hero-poster');
         posterEl.src = movie.poster;
         posterEl.alt = movie.title;
+        const fixedPoster = document.getElementById('fixed-poster');
+        fixedPoster.src = movie.poster;
+        fixedPoster.alt = movie.title;
 
         // ── Left title ──
         document.getElementById('hero-vibe').textContent = movie.vibeTag || '';
@@ -242,6 +268,11 @@
             const travel = trackH - vh * 0.5;
             const offset = progress * travel - vh * 0.5;
             track.style.transform = `translateY(${(-offset).toFixed(1)}px)`;
+
+            // Fixed poster: show once hero scroll is done, hide when back in hero
+            const heroBottom = heroWrap.offsetHeight;
+            const pastHero = window.scrollY > heroBottom - window.innerHeight;
+            fixedPoster.classList.toggle('visible', pastHero);
 
             // Nav bg
             if (progress > 0.05) {
