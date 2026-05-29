@@ -89,7 +89,7 @@
         }
         .sw.quote {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+            font-size: clamp(1.05rem, 1.7vw, 1.4rem);
             font-style: italic;
             font-weight: 400;
             line-height: 1.45;
@@ -97,6 +97,31 @@
             color: #fff;
             text-transform: none;
             letter-spacing: -0.01em;
+        }
+        .sw.fun-fact {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.6rem, 0.9vw, 0.72rem);
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+            opacity: 0.7;
+            color: var(--c-amber);
+            line-height: 1.7;
+            border-left: 2px solid var(--c-amber);
+            padding-left: 0.9rem;
+        }
+        .sw.fun-fact-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.45rem, 0.6vw, 0.54rem);
+            letter-spacing: 0.35rem;
+            text-transform: uppercase;
+            opacity: 0.4;
+            color: var(--c-amber);
+        }
+        .sw.meta {
+            opacity: 0.75;
+            color: var(--c-offwhite);
+            font-size: clamp(0.62rem, 0.9vw, 0.72rem);
+            letter-spacing: 0.18rem;
         }
         .sw.gap { height: 1.2rem; }
 
@@ -163,7 +188,6 @@
             <div class="hero-title-left">
                 <div class="idx" id="hero-vibe"></div>
                 <h1 id="hero-name"></h1>
-                <div class="dir" id="hero-dir"></div>
             </div>
         </div>
     </div>
@@ -209,7 +233,7 @@
         // ── Left title ──
         document.getElementById('hero-vibe').textContent = movie.vibeTag || '';
         document.getElementById('hero-name').textContent = movie.title;
-        document.getElementById('hero-dir').textContent = `${movie.director} · ${movie.year}`;
+
 
         // ── Build scrolling word lines from movie data ──
         const track = document.getElementById('scroll-track');
@@ -282,7 +306,7 @@
                     </div>
                     <div id="posts-list" style="margin-top:2rem;"></div>
                 </section>
-                <footer style="margin-top:10rem;text-align:center;font-family:'JetBrains Mono';font-size:0.6rem;opacity:0.3;letter-spacing:0.5rem;">CINEARCHIVE  ${escHtml(movie.title.toUpperCase())}  ${movie.year}-2026</footer>
+                <footer style="margin-top:10rem;text-align:center;font-family:'JetBrains Mono';font-size:0.6rem;opacity:0.3;letter-spacing:0.5rem;">CINEARCHIVE  ${escHtml(movie.title.toUpperCase())}  2026</footer>
             </div>`;
 
         const s = document.createElement('script');
@@ -293,7 +317,7 @@
     // Build word lines from movie data
     function buildLines(m) {
         const lines = [];
-        const meta = (text) => lines.push({ text, cls: '' });
+        const meta = (text) => lines.push({ text, cls: 'meta' });
         const gap  = ()     => lines.push({ type: 'gap' });
 
         // ── Famous quote — the star of the show ──
@@ -310,6 +334,21 @@
                     const text    = (isFirst ? '\u201c' : '') + chunk.join(' ') + (isLast ? '\u201d' : '');
                     lines.push({ text, cls: 'quote' });
                     chunk = [];
+                }
+            });
+            gap();
+        }
+
+        // ── Fun fact ──
+        if (m.funFact) {
+            lines.push({ text: 'FUN FACT', cls: 'fun-fact-label' });
+            const factWords = m.funFact.split(' ');
+            let factChunk = [];
+            factWords.forEach((w, i) => {
+                factChunk.push(w);
+                if (factChunk.length === 7 || i === factWords.length - 1) {
+                    lines.push({ text: factChunk.join(' '), cls: 'fun-fact' });
+                    factChunk = [];
                 }
             });
             gap();
