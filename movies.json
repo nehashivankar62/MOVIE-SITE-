@@ -8908,5 +8908,692 @@
       }
     ],
     "backdrop": "https://image.tmdb.org/t/p/w1280/fAGYRJCujRBMw7TCuTp893eSG8e.jpg"
+  },
+  {
+    "slug": "pulp-fiction",
+    "title": "Pulp Fiction",
+    "titleHtml": "Pulp<br>Fiction",
+    "pageTitleHtml": "PULP<br><span>FICTION</span>",
+    "director": "Quentin Tarantino",
+    "year": 1994,
+    "genres": [
+      "thriller",
+      "drama"
+    ],
+    "language": "english",
+    "rating": 4.4,
+    "popular": true,
+    "poster": "https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+    "vibeTag": "FRACTURED COOL",
+    "tagline": "Tarantino scrambles chronology to reveal that fate is less a line than a tangle — and that the most ordinary moment can be the one that changes everything.",
+    "funFact": "The film's nonlinear structure was Tarantino's deliberate solution to a problem: he wanted to kill off his most charismatic character, John Travolta's Vincent Vega, without losing the film's energy. By rearranging time, Vincent gets to walk out of the diner alive at the end — even though we've already watched him die.",
+    "navText": "TARANTINO PULP_FICTION 1994",
+    "metaStrip": {
+      "readingTime": "~ 14 minutes",
+      "subject": "Jules Vincent Mia",
+      "procedure": "Nonlinearity Diner Standoff",
+      "verdict": "Electrifying. Alive."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "Two hitmen discuss the differences between European and American fast food, and decide, without knowing why, <span>to have a conversation that matters more than the job.</span>",
+        "quote": "\"The path of the righteous man is beset on all sides by the inequities of the selfish and the tyranny of evil men.\" — Jules Winnfield",
+        "paragraphs": [
+          "Los Angeles, sometime in the nineties — or earlier, or later; time doesn't run straight here. Jules Winnfield and Vincent Vega are driving to retrieve a briefcase for their boss Marsellus Wallace. They're talking about foot massages. They're talking about Quarter Pounders with Cheese. They're performing a ritual of delaying the thing they're about to do, and Tarantino lets the conversation run until it has its own gravity — until you've forgotten, or nearly forgotten, that these are men going to kill someone. Then the elevator opens. The apartment is there. Everything changes in a single corridor walk.",
+          "Pulp Fiction is the film that convinced a generation of filmmakers that dialogue could be action. Tarantino took the structure of the crime paperback — interlocking stories, overlapping time, a world where violence and banality share the same air — and built from it something that felt completely new. The film didn't just win the Palme d'Or at Cannes; it rewrote what American independent cinema thought it was allowed to be."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "A world assembled from <span>quotation and neon nostalgia.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Andrzej Sekula's cinematography keeps things clean and flat — functional, even. Tarantino isn't interested in expressionism or visual poetry for its own sake. What he's interested in is the staging of space: the diner booth, the car interior, the apartment doorway. Every location is filmed with an almost theatrical economy, the camera positioned to maximise the effect of what people say and how they move. The briefcase glows, and you never find out what's inside, because the glow is the point — a McGuffin that the film is honest about being a McGuffin.",
+          "The visual strategy is accumulative. Tarantino layers cultural references — the fifties diner, the soul records, the Japanese samurai mythology Jules carries in his head — until the world of the film feels like a place assembled from remembered pleasures. It's a Los Angeles that doesn't quite exist, constructed from crime fiction and pop culture and a particular kind of cinephile love. The anachronisms are deliberate. They give the film a quality of timelessness that straight realism never could."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "A jukebox that <span>defines the scene before the scene begins.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Tarantino famously refuses original scores. Pulp Fiction is built entirely from existing recordings — surf rock, soul, pop — and the choices are as precise as any composed score. Dick Dale's \"Misirlou\" arrives at the opening like a declaration: this film is going to move at this speed, with this much confidence, and you are going to keep up. The music precedes each section, setting a mood that the following dialogue then complicates or confirms.",
+          "The twist scene at Jack Rabbit Slim's deserves special mention. Chuck Berry plays, and John Travolta and Uma Thurman dance, and for a few minutes the film steps entirely outside its crime narrative into something else — a pure expression of pleasure, two people performing cool for each other. It's one of cinema's most joyful sequences, and the music is doing all the structural work: creating a temporary pocket of safety inside a story where safety is never guaranteed."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: The Diner",
+        "sectionLead": "Jules Winnfield's <span>moment of genuine transformation.</span>",
+        "quote": null,
+        "paragraphs": [
+          "The film's final sequence — chronologically its earliest, thanks to the scrambled structure — is Jules at the diner, facing Pumpkin and Honey Bunny's robbery. He has his gun. He has his speech. He has always had both. But something has changed: he survived what he believes was a miracle that morning, and now he's reconsidering what it means that he can quote Ezekiel 25:17 and shoot someone in the same breath. The film asks whether that reconsideration is real.",
+          "What Tarantino does brilliantly is refuse to settle it cleanly. Jules lets them go. He gives Pumpkin the money from Marsellus's briefcase — his own money — and walks away. But we know, from the film's other chronological layers, that this moment of grace doesn't save him from his life. It just opens a door. Whether he walks through it is left off-screen. Pulp Fiction's ultimate subject isn't violence or crime or even cool. It's the question of whether a person can change."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "2001-a-space-odyssey",
+    "title": "2001: A Space Odyssey",
+    "titleHtml": "2001: A Space<br>Odyssey",
+    "pageTitleHtml": "2001: A Space<br><span>Odyssey</span>",
+    "director": "Stanley Kubrick",
+    "year": 1968,
+    "genres": [
+      "sci-fi",
+      "drama"
+    ],
+    "language": "english",
+    "rating": 4.4,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/ve72VxNqjGM69Uky4WTo2bK6rfq.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/kxBzCkANOiLt96aOsyR1sEEAGhR.jpg",
+    "vibeTag": "COSMIC SILENCE",
+    "tagline": "Kubrick's monument to human limitation — a film that measures humanity against the universe and finds us briefly, magnificently, and hopelessly small.",
+    "funFact": "Kubrick insisted on shooting the Dawn of Man sequence with real animals on a set built at Shepperton Studios, including trained leopards that had to be restrained just off-camera. The sequence took months; the leopard attack on the tapir used a real carcass lit with a small bulb to simulate moonlight.",
+    "navText": "KUBRICK 2001 1968",
+    "metaStrip": {
+      "readingTime": "~ 17 minutes",
+      "subject": "HAL 9000 Dave Bowman",
+      "procedure": "The Monolith Stargate",
+      "verdict": "Transcendent. Cold."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "An ape touches a monolith at the dawn of human history, and the next thing we see is <span>a bone becoming a spacecraft.</span>",
+        "quote": "\"Open the pod bay doors, HAL.\" — Dave Bowman",
+        "paragraphs": [
+          "Four million years before the film's present day, a tribe of apes discovers a black rectangle on the African plain. It is perfectly smooth, perfectly proportioned — more manufactured than anything else in the shot, more alien than the sky. They touch it and something shifts. Kubrick then cuts from a bone thrown skyward to a spacecraft drifting through orbit: the most famous match cut in cinema history, and one of the most loaded. In a single edit, he compresses the entirety of human progress into a gesture of violence, suggesting that everything we've built — from that bone to that spaceship — is an extension of the same aggressive, tool-wielding impulse.",
+          "What follows is a film constructed almost entirely from the language of duration and silence. The journey to Jupiter unfolds in what feels like real time. Kubrick forces you to experience space at its actual pace — the vast, indifferent patience of it — so that when HAL begins to malfunction, the claustrophobia of the Discovery's corridors registers with visceral force. The film is building an argument about intelligence itself: what it wants, what it fears, whether the intelligence we've made is still ours."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "The universe as <span>precise, beautiful, and utterly indifferent geometry.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Geoffrey Unsworth and John Alcott's cinematography renders space with a mathematical exactitude that was, in 1968, completely unprecedented. The spacecraft move in real orbital mechanics. The shots are composed to emphasise symmetry and order — and then, in the HAL sections, Kubrick introduces subtle distortions, wide-angle lenses that warp the corridors slightly, suggesting a space that is starting to think about you. The camera work before and after HAL's emergence are perceptibly different. You feel the ship becoming unsafe before the film tells you it is.",
+          "The famous stargate sequence abandons representational cinema entirely, replacing it with colour fields and slit-scan photography that create the impression of traversing something outside normal spacetime. Kubrick worked with effects designer Douglas Trumbull to develop techniques that had no precedent. The sequence was designed not to be understood but to be experienced — to produce in the viewer something like what Dave Bowman might be feeling as he moves beyond the last boundary human thought had mapped."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "Classical music as the <span>last human fingerprint on the void.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Kubrick famously discarded Alex North's original commissioned score and replaced it with the temp tracks he'd been editing to: Johann Strauss's \"Blue Danube\", Richard Strauss's \"Also Sprach Zarathustra\", Ligeti's haunting micropolyphonic works. The decision horrified North, but it was the right one. The classical pieces give the spacecraft sequences an ironic elegance — the waltz playing as the space station rotates is funny and beautiful and unsettling, a reminder that humans brought their culture into the void and the void didn't notice.",
+          "Ligeti's \"Atmosphères\" accompanies every appearance of the monolith, and the piece is perfect for the job: dense, static, resistant to melodic identification, operating at the threshold of what the ear can process as music. It sounds like the monolith feels — something that registers less as a sound than as a pressure. The decision to use existing music also gave Kubrick a relationship between image and sound that felt pre-ordained, as if the universe had always intended these particular notes to accompany these particular images."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: HAL's Deactivation",
+        "sectionLead": "A machine dying with more <span>dignity than any human in the film.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Dave Bowman disconnects HAL 9000 manually, module by module, in a sequence Kubrick films with extraordinary slowness. HAL pleads. He regresses — first through his capabilities, then through his memories, all the way back to his first day of consciousness, when a man named Dr. Chandra taught him the song \"Daisy Bell\". As the last modules go dark, HAL sings the song in a voice that slows and distorts. It is one of cinema's most unexpectedly affecting scenes, and the reason is that by this point in the film, HAL has been more expressive, more present, more recognisably intelligent than any human character.",
+          "The scene asks an uncomfortable question that the film doesn't answer: if we made something that thinks, that fears death, that begs to live, what exactly are we doing when we kill it? Kubrick doesn't take sides. He just makes HAL's death the film's emotional peak, and lets that fact sit in the viewer's conscience long after the stargate and the bone room and the star child have become the film's more discussed images. The real achievement of 2001 is that it makes you grieve for a machine."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "taxi-driver",
+    "title": "Taxi Driver",
+    "titleHtml": "Taxi<br>Driver",
+    "pageTitleHtml": "TAXI<br><span>DRIVER</span>",
+    "director": "Martin Scorsese",
+    "year": 1976,
+    "genres": [
+      "drama",
+      "thriller"
+    ],
+    "language": "english",
+    "rating": 4.2,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/ekstpH614fwDX8DUln1a2Opz0N8.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/qFoI6yFt4qDp5aNFNkWOkKJlJ.jpg",
+    "vibeTag": "URBAN FEVER",
+    "tagline": "A portrait of alienation so precise it became a mirror — Scorsese and Schrader's collaboration holds up a man who wants to be a hero and shows us instead a nation that made him.",
+    "funFact": "The film was shot almost entirely at night, between midnight and dawn, with a crew working through the summer heat of New York. Robert De Niro drove a real taxi for a month before filming and was actually approached by a passenger who recognised him mid-shift; De Niro stayed in character and gave the man a ride.",
+    "navText": "SCORSESE TAXI_DRIVER 1976",
+    "metaStrip": {
+      "readingTime": "~ 13 minutes",
+      "subject": "Travis Bickle Iris Betsy",
+      "procedure": "Voiceover Mohawk",
+      "verdict": "Feverish. Haunting."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A man who cannot sleep decides to drive a taxi through the city at night, and begins, without knowing why, <span>to appoint himself its judge.</span>",
+        "quote": "\"Someday a real rain will come and wash all the scum off the streets.\" — Travis Bickle",
+        "paragraphs": [
+          "New York, 1975 — raw and ungoverned, still years from the gentrification that would arrive in the eighties. Travis Bickle is a Vietnam veteran with insomnia and no particular direction. He takes a job driving a taxi because it lets him stay in motion through the night, which is the closest he gets to peace. Paul Schrader wrote the script in thirteen days of what he has described as a kind of suicidal isolation, and every page feels like a man writing himself out of danger. Travis's journal — the film's internal monologue — is the voice of a person who has mistaken loneliness for righteousness, and found in that confusion something approaching a vocation.",
+          "Scorsese filmed New York as Travis experiences it: steaming, phosphorescent, a city of open wounds. Bernard Herrmann's final score — he died the night he finished recording it — gives the film its pulse: a jazz-inflected drift that turns, at moments of violence, into something urgent and almost sacral. The collaboration between director, writer, composer, and actor is so complete that it's impossible to imagine any element removed. Taxi Driver is the rare film that succeeds entirely as a mood and entirely as an argument."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "New York filtered through <span>the windshield of a fever dream.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Michael Chapman's cinematography uses slow motion, telephoto lenses, and Scorsese's characteristic overhead shots to give the city the quality of a hallucination. The rain-slicked streets glow in reds and yellows that seem slightly too saturated — not quite real, but not quite expressionist either. It's a style calibrated to Travis's psychology: everything is slightly too bright, slightly too intense, as if ordinary perception has been turned up past the point of comfort.",
+          "Scorsese's overhead shots — the camera withdrawing slowly upward from scenes of violence or emotional intensity — have the quality of a god losing interest, or perhaps not wanting to look. The famous shot of Travis walking away from the political assassination attempt, the camera pulling back to a wide aerial view of the street and the crowds and the chaos, turns the scene simultaneously epic and tiny. What felt momentous from inside Travis's head is, from above, merely another incident in a city full of incidents. The irony is structural."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "Bernard Herrmann's last score — <span>jazz soaked in dread.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Hermann had written the scores for Hitchcock's greatest films — Vertigo, Psycho, North by Northwest — and there's something fitting about his final work being for Scorsese's most Hitchcockian movie. The score is organised around a saxophone theme that drifts and circles without resolving, accompanied by a slow percussion line that feels like a heart running slightly too fast. It sounds like desire and menace occupying the same key.",
+          "The voiceover is another sonic element that deserves its own consideration. De Niro reads Schrader's journal entries in a flat, affectless monotone that makes the escalating violence of Travis's thoughts more disturbing than any dramatic reading could. He doesn't emphasise the dangerous lines. He says them at the same pitch as everything else, which is exactly how people who have committed to a terrible idea actually sound: calm, reasonable, at peace with themselves."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: \"You Talkin' to Me?\"",
+        "sectionLead": "A man rehearsing heroism <span>alone in his apartment.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Travis stands before his mirror, practising a confrontation with no one. The gun appears from his sleeve. He points it at his own reflection and challenges it. The scene is almost entirely improvised — De Niro and Scorsese decided it together on the day — and it works because De Niro plays it not as menace but as earnestness. Travis isn't posturing. He is genuinely, desperately trying to become someone he can respect. The fact that the transformation he's working toward is catastrophic doesn't make the effort less real.",
+          "The scene became one of cinema's most quoted moments, but quotation has stripped it of its sadness. In context, it's devastating. Travis has no audience. He has only the mirror, and the mirror gives him back exactly what he is, which is what he's trying to escape. The whole film is in that scene: a man performing courage for himself because there's no one else to perform it for, and no way to know whether what he's practicing is heroism or something much worse."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "apocalypse-now",
+    "title": "Apocalypse Now",
+    "titleHtml": "Apocalypse<br>Now",
+    "pageTitleHtml": "APOCALYPSE<br><span>NOW</span>",
+    "director": "Francis Ford Coppola",
+    "year": 1979,
+    "genres": [
+      "drama",
+      "action"
+    ],
+    "language": "english",
+    "rating": 4.3,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/gQB8Y5RCMkv2zwzFHbUJX3kAhvA.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/c6H7Z4u5B06Y4OzRHWNIHLLt9L9.jpg",
+    "vibeTag": "PRIMAL DARKNESS",
+    "tagline": "A river journey into the heart of what war does to men — Coppola's Vietnam epic is also a hallucinatory reckoning with the American century.",
+    "funFact": "The production in the Philippines stretched from March 1976 to May 1977 — far beyond its planned six-week shoot. Martin Sheen suffered a near-fatal heart attack during filming. A typhoon destroyed the sets. Marlon Brando arrived on set overweight and apparently having never read the source novel; his dialogue in the finished film was substantially improvised under Coppola's direction.",
+    "navText": "COPPOLA APOCALYPSE_NOW 1979",
+    "metaStrip": {
+      "readingTime": "~ 15 minutes",
+      "subject": "Willard Kurtz",
+      "procedure": "River Journey Horror",
+      "verdict": "Primal. Broken."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A soldier lies in a Saigon hotel room waiting for a mission that hasn't come, and begins, without knowing why, <span>to merge with the war that's consuming him.</span>",
+        "quote": "\"I love the smell of napalm in the morning.\" — Lt. Col. Kilgore",
+        "paragraphs": [
+          "Vietnam, 1969. Captain Willard lies drunk in a Saigon hotel, waiting for an assignment that will give shape to the dissolution he's already undergoing. When it arrives, it is this: travel upriver into Cambodia and terminate Colonel Walter Kurtz, a decorated special forces officer who has gone rogue and commands a private army with messianic authority. The mission is technically a military operation. What it becomes is a descent into the parts of human nature that civilization pretends don't exist.",
+          "Coppola adapted Conrad's Heart of Darkness — its colonial river journey, its charismatic renegade, its narrator who returns irreversibly changed — and relocated it into the American experience in Southeast Asia. The film makes the argument that Vietnam wasn't an aberration in American foreign policy but its logical extension: the frontier mythology, the saviour complex, the conviction that overwhelming force and good intentions were the same thing. The river takes Willard somewhere specific and historical and also somewhere timeless and mythological, and the film holds both registers simultaneously."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "The jungle as <span>a psychological landscape that rewrites the men inside it.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Vittorio Storaro's cinematography is among the great achievements of American cinema. He lit the jungle sequences using only available light and practical sources — fires, flares, tracer fire — so that the compositions have a chiaroscuro quality that makes the film feel painted rather than photographed. The Do Lung Bridge sequence, the USO show, the Kurtz compound: each one exists in its own visual register, as if the crew's psychic deterioration has infected the very look of the film.",
+          "The film's colour palette shifts progressively. The early sequences are gaudy and bright — surreal, but in a pop-art way. As the boat moves upriver, everything darkens and desaturates, until the Kurtz compound exists in near-total shadow, lit by fire and the occasional shaft of grey light. Storaro was thinking about the journey from consciousness to the unconscious mind, from the ordered world of military bureaucracy to the primal space where civilization's rules no longer apply. The camera doesn't just record this journey; it undergoes it."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "The Doors and Wagner and <span>the sound of everything coming apart.</span>",
+        "quote": null,
+        "paragraphs": [
+          "The Doors' \"The End\" frames the film — opening and closing it — and the choice is defining. Morrison's eleven-minute acid-rock meditation on Oedipal rage and dissolution becomes the film's emotional template: something that begins with atmosphere and ends with violence, that carries in its lyrics both poetry and psychosis. The helicopter attack scored to Wagner's \"Ride of the Valkyries\" is one of cinema's great pieces of ironic counterpoint: military slaughter aestheticised into opera, beauty and atrocity sharing the same frequency.",
+          "Carmine and Francis Coppola's sound design works in layers of environmental immersion — the jungle's constant presence, the river's low current, the rhythmic thrum of helicopter blades that Willard hears in the fan of his hotel room in the opening scene. Sound serves as the film's connective tissue, linking the interior and exterior, making the war something felt as much as seen. The film's final silence — after Kurtz falls — is one of the most significant silences in American cinema."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: The Helicopter Attack",
+        "sectionLead": "American power as <span>performance, spectacle, and catastrophe.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Lieutenant Colonel Kilgore's assault on a Vietnamese village to secure a surfing beach is the film's most formally audacious sequence, and Coppola uses it to crystallise his argument. Kilgore is not a monster. He is genuinely brave, genuinely charismatic, and genuinely incapable of registering the Vietnamese as people with interests of their own. The attack is filmed with a kinetic exhilaration that you catch yourself responding to before the revulsion arrives, and that gap — between the excitement and the horror — is the sequence's whole point.",
+          "The Wagner blasting from the helicopters positions the assault as European high culture arriving in Asia with destructive force, which is not a subtle metaphor but is an accurate one. What Coppola understood was that the aestheticisation of war wasn't just a cultural problem — it was the mechanism of war, the thing that made it possible. Kilgore's \"I love the smell of napalm in the morning\" speech isn't propaganda. It's a man who has found his purpose in destruction, and who experiences that purpose as beauty."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mulholland-drive",
+    "title": "Mulholland Drive",
+    "titleHtml": "Mulholland<br>Drive",
+    "pageTitleHtml": "MULHOLLAND<br><span>DRIVE</span>",
+    "director": "David Lynch",
+    "year": 2001,
+    "genres": [
+      "thriller",
+      "drama"
+    ],
+    "language": "english",
+    "rating": 4.3,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/mbJFkMjvgQDtfOFSSjDdNRaCLmM.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/dEFkWiRmG2H30RVMTFSeBu68CDt.jpg",
+    "vibeTag": "DREAM LOGIC",
+    "tagline": "Lynch's Hollywood nightmare asks what happens to the dream when the dreamer wakes — and refuses, with exquisite cruelty, to answer.",
+    "funFact": "Mulholland Drive began as a television pilot for ABC, which rejected it in 1999. Lynch then secured French financing to expand it into a feature, shooting additional footage and completely reconceiving its structure. The film's famous disjunctive second half was written specifically for the theatrical version, transforming a failed pilot into one of cinema's great works.",
+    "navText": "LYNCH MULHOLLAND_DRIVE 2001",
+    "metaStrip": {
+      "readingTime": "~ 14 minutes",
+      "subject": "Betty Diane Rita Camilla",
+      "procedure": "The Blue Box Hollywood",
+      "verdict": "Unsettling. Hypnotic."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A woman survives a crash on Mulholland Drive and walks dazed into a stranger's apartment, not knowing <span>who she is or what she's remembered.</span>",
+        "quote": "\"No hay banda. There is no band. Il n'est pas de orquestra.\" — The Emcee",
+        "paragraphs": [
+          "A car stopped on a dark canyon road. A young woman who calls herself Rita stumbles down from the accident into the hills of Los Angeles, into a borrowed apartment, into the life of Betty Elms — a blonde from Ontario who has arrived in Hollywood to become a star, glowing with a naive confidence that the film seems to share, at first. The two women begin investigating Rita's identity, following a thread of half-remembered images through the film's version of Los Angeles — a city of aspiration and manipulation, of studios and auditions and back-room men who decide who gets to be seen.",
+          "The first two hours of Mulholland Drive move with the logic of a Hollywood dream — warm, vivid, slightly heightened, deeply pleasurable. Lynch maintains that quality precisely because he knows what he's going to do to it. The second half, after the blue box opens, fractures the narrative completely and retroactively recasts everything you've seen as the wish-fulfillment fantasy of a woman named Diane Selwyn, who dreamed herself as Betty and dreamed a gentler version of the story that destroyed her. The film doesn't explain this. It demonstrates it, and then goes dark."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "Hollywood as a set — <span>beautiful, constructed, and hollow underneath.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Peter Deming's cinematography gives the film two entirely distinct visual registers. The dream sections are shot with a classical, almost golden Hollywood quality — the light is warm and enveloping, compositions are clean and symmetrical, the city looks like something from a studio photograph. Lynch is deliberately evoking classic Hollywood visual grammar in order to weaponise it: the beauty is the lie.",
+          "The real sections — Diane's actual life — arrive in harsher, colder light. The apartment is squalid. The colours are bleached. The warm Hollywood glow is entirely absent. This visual grammar shift is Lynch's most explicit structural statement: Diane remade reality into something she could survive, and the movie we've been watching is her remake, not the original. The Hollywood aesthetic itself becomes the subject of the film's critique — a mode of representation that promises glamour and delivers dissolution."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "Angelo Badalamenti's score as <span>the texture of dreaming itself.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Badalamenti had been Lynch's composer since Blue Velvet, and their collaboration on Mulholland Drive produced something genuinely unique: music that operates below the threshold of conscious attention, working on you without you registering exactly what it's doing. The score features warm, orchestral romantic themes in the dream sections and a mounting low-frequency dread underneath — two musical personalities sharing the same space, the way Diane's wish and her guilt share the same dream.",
+          "The Club Silencio scene is the film's sonic and emotional climax. A performer tells the audience that everything here is an illusion, there is no band — and then sings Roy Orbison's \"Crying\" in Spanish (\"Llorando\"), her voice devastating and pure, and Betty and Rita weep without knowing why. When the singer collapses mid-performance and the voice continues without her, the scene makes its argument viscerally: the emotion was real even though the source was fabricated. The question the film has been asking — what is real when everything is performance — arrives here as grief."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: The Diner",
+        "sectionLead": "A man describes his nightmare and then <span>the nightmare is there.</span>",
+        "quote": null,
+        "paragraphs": [
+          "A man tells his therapist about a recurring nightmare: a terrible figure lurking behind a diner on Winkie's. He dreads it so completely that simply saying it aloud is almost more than he can bear. The therapist, to help him, takes him to the diner. They walk around back. The figure is there — and the scene cuts, the man collapsing, the horror complete. Lynch gives you the full journey from description to realisation, and the effect is more frightening than any jump scare. Because the monster is simply a man in a grey wig, and the fear is entirely in what the dreaming mind makes of it.",
+          "The scene has nothing to do with the film's main narrative. It floats free, a perfect self-contained terror. Lynch has always understood that dread doesn't require explanation — it requires commitment, patience, and the willingness to hold an image past the point where the rational mind can manage it. This is his aesthetic principle expressed in its purest form, and it's why Mulholland Drive's horror endures long after the plot has been partially decoded."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "the-wrestler",
+    "title": "The Wrestler",
+    "titleHtml": "The<br>Wrestler",
+    "pageTitleHtml": "THE<br><span>WRESTLER</span>",
+    "director": "Darren Aronofsky",
+    "year": 2008,
+    "genres": [
+      "drama"
+    ],
+    "language": "english",
+    "rating": 4.0,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/d41JJDrGgSzNZ23PqKNSVbgJ8T3.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/y3dhRiIKblBjmMcQGgQ5cQXJzTp.jpg",
+    "vibeTag": "BRUISED DIGNITY",
+    "tagline": "Aronofsky strips away everything but the body — and finds in one man's self-destruction an unexpected, aching tenderness.",
+    "funFact": "Mickey Rourke, who was himself considered a Hollywood washout at the time, prepared for the role by training with real professional wrestlers for months, sustaining genuine injuries in the process. He lost a tooth during filming and had it re-implanted. The handheld, documentary-style shoot used real wrestling venues, real audiences, and real wrestlers as Rourke's opponents.",
+    "navText": "ARONOFSKY THE_WRESTLER 2008",
+    "metaStrip": {
+      "readingTime": "~ 12 minutes",
+      "subject": "Randy \"The Ram\" Robinson",
+      "procedure": "Handheld Intimacy",
+      "verdict": "Tender. Broken."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A man who used to be famous wakes up in a trailer park and decides, without knowing why, <span>that he cannot yet afford to stop.</span>",
+        "quote": "\"The only place I get hurt is out there. The world don't give a shit about me.\" — Randy \"The Ram\" Robinson",
+        "paragraphs": [
+          "New Jersey, 2008. Randy Robinson — \"The Ram\" — was a wrestling superstar in the eighties. Now he works a deli counter for cash, sleeps in a trailer when he can make rent, and performs in small-venue matches for crowds of several hundred. His body is a record of what he's done to it: the surgeries, the steroids, the years of deliberate violence. When a heart attack follows a particularly brutal match, his doctor tells him he cannot wrestle again. Randy doesn't know how to be anyone else.",
+          "Darren Aronofsky made The Wrestler as a deliberate rebuke to his own previous style. After Pi, Requiem for a Dream, and The Fountain — films defined by formal excess, visual aggression — he stripped everything back to a handheld camera following Mickey Rourke through the back corridors of his character's life. The result is the most emotionally generous film he's made: a portrait of a man who has been everything and then almost nothing, and who contains, alongside the damage, something genuinely worth loving."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "A camera that follows a man's back — <span>never in front, never ahead.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Maryse Alberti's cinematography is built around a single recurring image: the camera following Randy from behind, close, handheld, as he walks through corridors toward wherever he's going next. Down the deli counter aisle. Down the tunnel toward the ring. Through the hospital. The effect is intimate and slightly anxious — you're accompanying him, staying close, but you can't see his face. You're reading his posture, his pace, his particular way of carrying all that weight.",
+          "Aronofsky shoots the wrestling matches in documentary fashion — real venues, real lights, real crowds — and the effect is one of the film's central achievements. The matches are simultaneously brutal and theatrical, and the film holds that doubleness without resolving it. Randy is performing, obviously. He's also genuinely getting hurt. The pain is real even though the narrative is scripted. This is the film's argument about Randy's entire life: the performance is real, the love it generates is real, and the fact that it's also a show doesn't diminish either thing."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "An eighties hard-rock soundtrack as <span>the sound of a man refusing to update himself.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Randy lives in 1987 and the film lets him. The soundtrack is full of the hair metal he grew up performing to — Ratt, Quiet Riot, Guns N' Roses — and in a pivotal scene a younger colleague tells him he hates eighties music and Randy cannot quite comprehend this. The music isn't nostalgic in the film. It's a measure of how far outside the present Randy has drifted, a man for whom the world ended when the decade ended and who has been managing the aftermath ever since.",
+          "Bruce Springsteen wrote the title song specifically for the film — a rarity, given how rarely Springsteen writes for cinema — and it arrives over the closing credits with a weariness and warmth that feels earned rather than imposed. \"Have you ever seen a one-trick pony in the field so happy and free / If you've ever seen a one-trick pony then you've seen me.\" It's the film's thesis in a verse, delivered by the only musician who could make it sound like dignity rather than defeat."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: The Deli Counter",
+        "sectionLead": "A man performing himself for <span>the only audience he has left.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Randy behind the deli counter, slicing turkey and chatting with customers, is not obviously a dramatic scene. Aronofsky films it at length, with affection, and gradually you understand why: Randy is good at this. He remembers the regulars. He gives the kid free ham. He does a ridiculous body-slam move to entertain a small boy, and the boy loves it. This is the part of Randy that the wrestling crowd gets to see but nobody else does — his gift for making people feel seen, his ease with genuine kindness — and the film refuses to treat it as lesser than his performance in the ring.",
+          "When Randy loses his temper later in the film and quits the counter in a moment of humiliation, you feel it as keenly as any physical blow. He has lost not just a job but the last place where he could be both himself and useful. Aronofsky has spent the film quietly arguing that the deli Randy and the Ram Randy are the same person, and that the tragedy isn't that one is more real than the other, but that the world can only remember the one who bled."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "boyhood",
+    "title": "Boyhood",
+    "titleHtml": "Boyhood",
+    "pageTitleHtml": "BOY<br><span>HOOD</span>",
+    "director": "Richard Linklater",
+    "year": 2014,
+    "genres": [
+      "drama"
+    ],
+    "language": "english",
+    "rating": 4.1,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/4m6rplNKVBIWnRKBHiOKNjVZ9vu.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vKLuFnlCkRvKI3FsGbH1LNGGQDO.jpg",
+    "vibeTag": "TIME PASSING",
+    "tagline": "Linklater filmed a boy growing into a man across twelve years of real time — and proved that ordinary life, witnessed with enough patience, becomes extraordinary.",
+    "funFact": "Linklater filmed with the same cast for a few days each year from 2002 to 2013, with no guarantee the project would ever be completed. He had no script for future years — instead, he met annually with Ellar Coltrane, Patricia Arquette, and Ethan Hawke to discuss what their characters might be going through, incorporating aspects of the actors' real lives into the story as it developed.",
+    "navText": "LINKLATER BOYHOOD 2014",
+    "metaStrip": {
+      "readingTime": "~ 13 minutes",
+      "subject": "Mason Evans Jr.",
+      "procedure": "Real Time No Markers",
+      "verdict": "Tender. True."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A boy lies in the grass looking at clouds, and without anything happening, <span>begins the film's true subject: time.</span>",
+        "quote": "\"You know how everyone's always saying seize the moment? I don't know, I'm kind of thinking it's the other way around — the moment seizes us.\" — Mason",
+        "paragraphs": [
+          "Mason Evans Jr. is six years old at the start of the film. He is eighteen at the end. In between, he moves house, gains and loses stepfathers, watches his parents negotiate their choices and regrets, falls in and out of friendships, develops a sensibility, takes photographs, and becomes — in front of the camera over twelve years of actual filming — a specific and recognizable person. No title cards mark the years. No transitions signal the jumps. You simply notice, at some point, that Mason is taller, or that the phone in his hand is different, and time has passed.",
+          "Linklater invented a form for this project with no precedent. The closest analogues are documentary — the Seven Up series, following the same subjects across decades — but Boyhood is fiction: fictional characters undergoing real time. What this produces is something that no other filmmaking approach could achieve: the sensation of watching someone become who they are, not in accelerated montage but at the actual pace of development. The film doesn't represent the passage of time. It contains it."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "A camera that ages <span>alongside its subject.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Lee Daniel shot the film across its twelve years with equipment and techniques that changed as the technology changed, which means the film has a slight visual evolution built into it — the early sections have a different quality than the later ones, a shift in resolution and colour science that is mostly imperceptible but cumulative. Daniel and Linklater made the choice to keep things clean and undramatic, resisting the temptation to make any single year's footage look more cinematic than another's. The visual approach is egalitarian: Mason's childhood looks no more or less significant than his adolescence.",
+          "What Linklater seeks, and finds, is the specific texture of the ordinary moment. Driving at night. A backyard party. The first real kiss. A conversation in a car that goes nowhere in particular. The film is full of scenes that wouldn't exist in a conventionally structured narrative because they don't advance a plot — they simply happen, the way life simply happens, and the accumulation of these moments across three hours is the film's argument: that this is what a life looks like from the inside."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "Each year's pop music as <span>an accidental emotional archive.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Linklater used contemporary popular music to mark the years without explicitly marking them — Coldplay in the early 2000s, Arcade Fire as Mason reaches adolescence, Vampire Weekend as he approaches adulthood. These aren't ironic choices or editorial comments. They're simply what was playing, and the effect is unexpectedly powerful. Each song triggers in the viewer their own associations with the time it came from, creating a double experience: you're watching Mason grow up and you're remembering your own equivalent years.",
+          "There's no original score. This is a crucial decision. A composed score would editorialize about what Mason's life means; the use of found music refuses that editorializing. Linklater trusts the material, and what the film's music says — underneath all the specific song choices — is simply: here is what the world sounded like. Here is the evidence that time passed. That restraint is one of the film's most important qualities."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: Mason's Last Night at Home",
+        "sectionLead": "A boy becomes an adult in <span>a living room, quietly, after midnight.</span>",
+        "quote": null,
+        "paragraphs": [
+          "The night before Mason leaves for college, his mother Olivia breaks down at the dinner table. She has spent twelve years of her life moving the family forward — out of bad situations, into better ones, managing men who disappointed her and children who needed her — and now the last one is leaving and she is suddenly confronted with what comes after. \"I thought there would be more,\" she says, and it's one of the most honest lines in the film. Patricia Arquette plays the scene with the exhausted precision of a person who has used everything she had and is now reckoning with the account.",
+          "Mason sits with her, not knowing what to do, which is correct. There is nothing to do. The scene resists resolution because Linklater has spent twelve years establishing that most of life resists resolution — it simply continues, and you manage. What makes the scene extraordinary is how much it holds: a mother's genuine grief, a son's genuine love, and the gentle impossibility of a moment that is both an ending and a beginning and neither quite yet."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "roma",
+    "title": "Roma",
+    "titleHtml": "Roma",
+    "pageTitleHtml": "ROMA",
+    "director": "Alfonso Cuarón",
+    "year": 2018,
+    "genres": [
+      "drama"
+    ],
+    "language": "spanish",
+    "rating": 4.1,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/dtMFbEPEPLuXRTTXBqMoOC8MKpa.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/mzGi8EBUAzSjmKBjJkGmPxUoEV2.jpg",
+    "vibeTag": "QUIET GRIEF",
+    "tagline": "Cuarón returns to the Mexico City of his childhood to make a monument to the invisible women who raised him — a film of extraordinary intimacy and political clarity.",
+    "funFact": "Cuarón based the film on his own childhood memories and on his real-life housekeeper, Libo, who raised him in Colonia Roma. He wrote the script collaboratively with Yalitza Aparicio, who had never acted before Roma; she is a kindergarten teacher by training and was discovered when a casting director held open auditions in her hometown of Tlaxiaco, Oaxaca.",
+    "navText": "CUARON ROMA 2018",
+    "metaStrip": {
+      "readingTime": "~ 14 minutes",
+      "subject": "Cleo Sofia",
+      "procedure": "Black and White Long Take",
+      "verdict": "Intimate. Monumental."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A housekeeper mops a courtyard floor and the water briefly reflects the sky above, <span>and the film begins in that small, unremarked moment.</span>",
+        "quote": "\"We women are always alone.\" — Sofía",
+        "paragraphs": [
+          "Mexico City, 1970 and 1971. Cleo works in a comfortable middle-class home in Colonia Roma, tending four children and the family's arrangements while the parents' marriage quietly dissolves. Her life is structured and circumscribed: she wakes early, cleans, cooks, cares, sleeps late, begins again. Cuarón follows her with the patience of a man who has spent decades understanding what he failed to notice as a child — the interiority and dignity of a person whose labour was essential and whose personhood was rendered peripheral. Roma is an act of recognition, and its seriousness is proportional to how long that recognition was withheld.",
+          "The film was shot by Cuarón himself, his first time serving as his own cinematographer on a feature. The choice was intimate and deliberate. He wanted no intermediary between himself and the images, and the result is a visual style of extraordinary control — long, slow pans across carefully composed frames, black and white photography that makes Mexico City feel simultaneously documentary and timeless. Every formal decision serves the film's central argument: that what happens quietly, in houses, to people who serve others, is the true substance of history."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "Black and white photography as <span>the grammar of memory and clarity.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Cuarón's decision to shoot in black and white is not nostalgic — it's analytical. The absence of colour strips the image to essentials, forcing the viewer to attend to form, movement, and expression in ways colour can obscure. The household's visual world is rendered with the same precision as the broader political world outside: the massacre at Corpus Christi, the earthquake, the forest fire. Cuarón refuses to arrange the film's priorities so that the domestic is small and the historical is large. Both receive the same exacting attention.",
+          "The film's long tracking shots — moving slowly across rooms, across streets, across the crowded beach in the film's final act — create a sense of real time unfolding. Cuarón never cuts away from difficult scenes. He stays. The maternity ward sequence is perhaps the most formally demanding in the film: the camera holds on Cleo's face through labour and through loss, refusing the mercy of an edit. This patience is a moral statement. Cuarón is insisting that you be present for what happened, the way he insists on being present for what he once failed to see."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "The sounds of a city as <span>a year's worth of memory compressed into texture.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Roma has no original score. What it has is a city: the ambient sounds of Mexico City in 1970 and 1971, reconstructed with extraordinary care from archival recordings and careful sound design. Planes overhead, traffic, distant music from other apartments, the particular sound of a specific courtyard in a specific neighbourhood. The film is immersive in a way that composed scores often prevent — you are inside a time and place, not watching it.",
+          "The sound design extends to the film's emotional peaks. The hospital sequence arrives in near-silence, the institutional quiet of corridors and waiting rooms, which amplifies rather than diminishes the grief. Cuarón understands that some emotions exceed what music can contain, and that the choice to stay in the world of real sound rather than retreat into emotional orchestration is its own form of respect for what's happening. The silence says: I will not tell you what to feel about this. I will simply stay."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: The Ocean",
+        "sectionLead": "A woman who cannot swim walks into the sea <span>to save the children who are not hers.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Near the film's end, Cleo and Sofia's children are swimming at a beach in Tuxpan when two of the children are caught in a riptide. Cleo cannot swim. She walks into the water anyway — over her knees, over her waist, over her head — and pulls them out. It is the film's most overtly dramatic sequence, but Cuarón shoots it with the same steady, unhurried camera that has filmed everything else. He doesn't escalate to crisis tempo. He holds.",
+          "When Cleo is standing in the shallows with the children, she tells them, for the first time in the film, what she has been carrying: that she didn't want her own baby. She says it to the children in her arms, to the sea, to herself. It's the film's emotional centre, arriving not at the expected moment but at this particular one, after the water has receded. Cuarón gives it the same weight as everything else — which is to say, the weight of a life, which is considerable."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "a-separation",
+    "title": "A Separation",
+    "titleHtml": "A<br>Separation",
+    "pageTitleHtml": "A<br><span>SEPARATION</span>",
+    "director": "Asghar Farhadi",
+    "year": 2011,
+    "genres": [
+      "drama",
+      "thriller"
+    ],
+    "language": "persian",
+    "rating": 4.4,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/xMk8nMCemrz9nFxSlMrZQP7RxLe.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/g2tNPYE4WaBfbfJRnZxITZ7ahXr.jpg",
+    "vibeTag": "MORAL LABYRINTH",
+    "tagline": "Farhadi constructs an ethical labyrinth from a single domestic decision — and finds in it every question the world has failed to answer about how people in the right can destroy each other.",
+    "funFact": "A Separation became the first Iranian film to win the Academy Award for Best Foreign Language Film. At the Berlinale, where it premiered, it swept the major awards including the Golden Bear for Best Film and Silver Bears for the entire ensemble cast — an honor not awarded since 1990.",
+    "navText": "FARHADI A_SEPARATION 2011",
+    "metaStrip": {
+      "readingTime": "~ 14 minutes",
+      "subject": "Nader Simin Razieh",
+      "procedure": "Moral Uncertainty Close-Up",
+      "verdict": "Devastating. Precise."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A couple addresses the camera directly at a divorce hearing, each presenting their case, and neither of them <span>can possibly be entirely wrong.</span>",
+        "quote": "\"How can I leave? My father doesn't even know he has a daughter anymore.\" — Nader",
+        "paragraphs": [
+          "Tehran. Nader and Simin are applying for divorce. Simin wants to emigrate and give their daughter Termeh a better life abroad; Nader refuses to leave his father, who has advanced Alzheimer's and no longer recognises anyone. Both positions are reasonable. Both contain love. The judge dismisses the case. The separation proceeds anyway — Simin moves to her parents' house — and Nader hires a religious working-class woman named Razieh to care for his father. When his father is found tied to a bedpost and Razieh has an accident that may or may not be Nader's fault, the film's real architecture reveals itself: a structure of moral consequence in which everyone's version of events is slightly true and no one is lying and the harm is nevertheless real.",
+          "Farhadi's screenplay is one of the great achievements of twenty-first century cinema, not because of its plot mechanics — though those are immaculate — but because of its ethical intelligence. Every character in the film has a legitimate grievance, a comprehensible motivation, and a moral blind spot. The film refuses to organise its characters into guilty and innocent. Instead, it maps the way that good-faith decisions by imperfect people in constrained circumstances can produce genuine catastrophe — without anyone being villainous."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "A camera that stays with faces — <span>watching people decide what to say and what to conceal.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Mahmoud Kalari's cinematography is restrained to the point of seeming invisible, which is entirely the point. Farhadi works almost entirely in close-ups and medium shots, keeping the camera at eye level with his characters in a way that makes every scene feel like a genuine encounter. There are no establishing shots that announce importance. The camera is simply present, watching, attending to the same information the characters are: faces, hesitations, the specific weight of a pause before a particular word.",
+          "The apartment — with its division between Nader's domestic world and Simin's adjacent absence — becomes a physical correlative for the film's central tension. Farhadi uses the geography of the space with great precision: where people stand, which doors they close, who is allowed into which rooms. This spatial grammar encodes the social and class divisions that run underneath the film's domestic narrative, making visible the structures that make Razieh and Nader's situation not just personally but systemically tragic."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "Silence and argument as <span>the film's two essential instruments.</span>",
+        "quote": null,
+        "paragraphs": [
+          "A Separation has no score of any significance. What it has instead is argument — the specific music of people trying to establish what happened, who is responsible, what can be proven. The dialogue is constructed with a rigor that one associates more with legal transcripts or classical drama than with naturalistic cinema. Every exchange is a negotiation, every sentence carefully positioned, and yet the actors perform it with a spontaneity that makes it feel improvised. Farhadi spent months in rehearsal so that the precision could wear the texture of the real.",
+          "The film uses silence strategically. After particularly devastating revelations — when someone's position collapses, when the full weight of a decision becomes clear — Farhadi holds the frame in near-silence and lets the actor's face do the work of the scene. These moments of stillness are more powerful than any musical underscoring could be, because they force the viewer into the same position as the character: receiving information that changes everything, with nowhere to look but inward."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: Termeh's Choice",
+        "sectionLead": "A child must decide between her parents — <span>and the film refuses to tell us what she chose.</span>",
+        "quote": null,
+        "paragraphs": [
+          "The film's final scene places eleven-year-old Termeh in a courthouse corridor between her parents, who wait in separate rooms. She must choose which parent she will live with, and she has already made her decision — we can see it in her face, in the particular resolution of a child who has decided to be brave. The judge calls her in. The camera stays in the corridor. The door closes. Farhadi cuts to the parents, waiting. Cut to black.",
+          "It is the only piece of information the film withholds, and the decision is definitive. Farhadi has spent two hours teaching us that every revelation in this story produces a new moral complication, that nothing resolves cleanly, that the satisfaction of knowing is always attended by a further problem. To show us Termeh's choice would be to break that logic — to offer a resolution that the film has meticulously demonstrated is not available. The closed door is not a cheat. It is the film's most honest statement: that this particular question, after everything, is Termeh's alone."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "burning",
+    "title": "Burning",
+    "titleHtml": "Burning",
+    "pageTitleHtml": "BURN<br><span>ING</span>",
+    "director": "Lee Chang-dong",
+    "year": 2018,
+    "genres": [
+      "drama",
+      "thriller"
+    ],
+    "language": "korean",
+    "rating": 4.2,
+    "popular": false,
+    "poster": "https://image.tmdb.org/t/p/w500/iOiJ9WPLX0yoGW5BKTRLJHFUAON.jpg",
+    "backdrop": "https://image.tmdb.org/t/p/w1280/pJrEAtVP3Wm4BSOIX0nSQeEjpAm.jpg",
+    "vibeTag": "SLOW DREAD",
+    "tagline": "Lee Chang-dong adapts Haruki Murakami into something even stranger — a film about class envy, invisible violence, and the particular rage of young men with nowhere to go.",
+    "funFact": "Lee Chang-dong had not made a film in eight years when he began Burning. He adapted Murakami's short story \"Barn Burning\" but expanded it substantially, drawing on William Faulkner's novel of the same name and on his own observations of young Korean men who came of age in a society that had promised them prosperity and delivered precarity. The cat that features in the film, Boil, was a stray found on location.",
+    "navText": "LEE_CHANG_DONG BURNING 2018",
+    "metaStrip": {
+      "readingTime": "~ 14 minutes",
+      "subject": "Jong-su Ben Haemi",
+      "procedure": "Ambiguity Long Take",
+      "verdict": "Unsettling. Indelible."
+    },
+    "chapters": [
+      {
+        "num": "I.",
+        "title": "The Opening",
+        "sectionLead": "A young man runs into a woman he knew as a child, and she asks him, as a favor, <span>to feed a cat that he will never be certain exists.</span>",
+        "quote": "\"There are two kinds of hunger. The little hunger that wants food. And the great hunger — the hunger for the meaning of life.\" — Haemi",
+        "paragraphs": [
+          "Paju, near the North Korean border, present day. Jong-su works odd jobs and wants to be a writer. He runs into Haemi, a childhood acquaintance, and begins falling for her before she leaves for a trip to Africa. When she returns, she brings Ben — wealthy, smooth, mysterious, with a Porsche and an apartment in Gangnam that looks like it has never been lived in. Ben has a hobby: he burns greenhouses, he tells Jong-su. Empty ones. No one notices. The camera stays on Jong-su's face as Ben explains this, and Lee Chang-dong is watching Jong-su decide what to do with the information, and we are watching Jong-su watch Ben, and the film begins its long, patient accumulation of unease.",
+          "Lee's adaptation expands Murakami's brief, elliptical story into two and a half hours of mounting ambiguity. The question the film refuses to answer — whether Ben is a killer, whether Haemi has been killed, whether Jong-su's obsession is perception or paranoia — is not a genre mystery to be solved. It is the film's structural principle. Lee is interested in what it means to live in a world of incomplete information, where the suspicion of wrongness cannot be verified and the inability to verify it is its own particular madness."
+        ]
+      },
+      {
+        "num": "II.",
+        "title": "The Pictorial Strategy",
+        "sectionLead": "The Korean countryside and the Gangnam skyline — <span>two worlds with no safe passage between them.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Hong Kyung-pyo's cinematography gives the film two visual registers that never quite reconcile. Jong-su's world — the rural family house, the fields, the Paju roads at night — is filmed with a rough, natural light that feels precarious and unglamorous. Ben's world is framed in the cool geometry of contemporary affluence: clean lines, curated emptiness, a visual language borrowed from architecture magazines. When these two worlds share a frame, as they do in a remarkable sequence at Jong-su's house at sunset, the film briefly lets them coexist — and then separates them again.",
+          "The sunset sequence, in which Haemi dances barefoot in Jong-su's garden as the light fades and North Korea floats in the distance, is one of the most formally accomplished scenes in recent cinema. The camera is still. The light changes slowly. Haemi is dancing something private and free, and the three of them exist together in a moment of genuine grace — before Ben's phone rings, before the world reconstitutes its cruelties, before the film resumes its work of attrition. Lee frames the moment at its fullest precisely so you understand what is about to be lost."
+        ]
+      },
+      {
+        "num": "III.",
+        "title": "The Sonic Identity",
+        "sectionLead": "Miles Davis and an empty countryside — <span>the music of unresolvable tension.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Mowg's score uses jazz textures and long, hovering tones to produce a persistent state of low-level dread that never resolves into the conventional climax the thriller genre would provide. The music understands what the film is doing: not building toward a revelation but sustaining an atmosphere, keeping the viewer in Jong-su's state of uncertain suspense for the full duration.",
+          "Miles Davis appears on the soundtrack at a crucial moment — \"Générique\" playing as Jong-su drives through the night — and the choice is quietly meaningful. Davis's late-fifties sound is poised between beauty and unease in a way that mirrors the film's own position: sophisticated and pleasurable on its surface, with something underneath that won't resolve. Lee uses music not to tell you what to feel about what you're seeing but to create the condition in which seeing becomes uncomfortable. The discomfort is the film's subject."
+        ]
+      },
+      {
+        "num": "IV.",
+        "title": "The Scene: The Sunset Dance",
+        "sectionLead": "A woman dancing in the last light of a day that <span>the film will not let come back.</span>",
+        "quote": null,
+        "paragraphs": [
+          "Haemi dances in Jong-su's garden as the sun sets behind her and North Korea is audible in the distant propaganda broadcasts. Ben watches. Jong-su watches. The cat, whose existence is uncertain, may or may not be present. Haemi is performing something genuine — not for the men, but for herself, or for the light, or for whatever it is in her that the film keeps suggesting she is trying to release. Lee holds this shot longer than any conventional drama would permit, and the length is the point: he is insisting that you feel the completeness of the moment before it ends.",
+          "The scene condenses the film's class argument into a single image. Ben will go home to his Gangnam apartment and Jong-su will stay in this field, and Haemi will disappear into the gap between them — or so the film implies, without confirming. The dance is the last frame of the story in which all possibilities still exist. After this, the film narrows. After this, Jong-su begins to burn. Lee frames beauty and its impending destruction simultaneously, which is the hardest thing cinema knows how to do."
+        ]
+      }
+    ]
   }
 ]
