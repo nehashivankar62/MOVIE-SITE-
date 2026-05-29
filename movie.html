@@ -372,16 +372,20 @@
         const meta = (text) => lines.push({ text, cls: 'meta' });
         const gap  = ()     => lines.push({ type: 'gap' });
 
-        // ── Fun fact ──
-        if (m.funFact) {
-            lines.push({ text: 'FUN FACT', cls: 'fun-fact-label' });
-            const factWords = m.funFact.split(' ');
-            let factChunk = [];
-            factWords.forEach((w, i) => {
-                factChunk.push(w);
-                if (factChunk.length === 7 || i === factWords.length - 1) {
-                    lines.push({ text: factChunk.join(' '), cls: 'fun-fact' });
-                    factChunk = [];
+        // ── Famous quote ──
+        const raw = m.chapters?.find(c => c.quote)?.quote;
+        if (raw) {
+            const clean = raw.replace(/^[""\u201c]|[""\u201d]$/g, '').trim();
+            const words = clean.split(' ');
+            let chunk = [];
+            words.forEach((w, i) => {
+                chunk.push(w);
+                if (chunk.length === 6 || i === words.length - 1) {
+                    const isFirst = lines.filter(l => l.cls === 'quote').length === 0;
+                    const isLast  = i === words.length - 1;
+                    const text    = (isFirst ? '\u201c' : '') + chunk.join(' ') + (isLast ? '\u201d' : '');
+                    lines.push({ text, cls: 'quote' });
+                    chunk = [];
                 }
             });
             gap();
