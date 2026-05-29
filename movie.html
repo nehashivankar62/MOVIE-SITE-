@@ -132,10 +132,13 @@
             bottom: 10vh;
             z-index: 5;
             pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
         }
-        .hero-title-left .idx { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.45rem; text-transform: uppercase; color: var(--c-amber); opacity: 0.55; margin-bottom: 0.5rem; }
+        .hero-title-left .idx { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.45rem; text-transform: uppercase; color: var(--c-amber); opacity: 0.55; }
         .hero-title-left h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 400; font-style: italic; line-height: 1; }
-        .hero-title-left .dir { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.22rem; text-transform: uppercase; opacity: 0.42; margin-top: 0.6rem; }
+        .hero-title-left .dir { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.22rem; text-transform: uppercase; opacity: 0.42; }
 
         /* ── EDITORIAL CONTENT ──────────────────────────── */
         #root { position: relative; z-index: 1; background: var(--c-dark); }
