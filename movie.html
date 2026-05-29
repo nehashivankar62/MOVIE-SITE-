@@ -136,8 +136,7 @@
             flex-direction: column;
             gap: 0;
         }
-        .hero-title-left .idx { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.45rem; text-transform: uppercase; color: var(--c-amber); opacity: 0.55; }
-        .hero-title-left .verdict { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.3rem; text-transform: uppercase; color: var(--c-offwhite); opacity: 0.5; margin-bottom: 1.4rem; }
+        .hero-title-left .idx { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; letter-spacing: 0.45rem; text-transform: uppercase; color: var(--c-amber); opacity: 0.55; margin-bottom: 0.3rem; }
         .hero-title-left h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 400; font-style: italic; line-height: 1; }
         .hero-title-left .dir { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.22rem; text-transform: uppercase; opacity: 0.42; margin-top: 1.4rem; }
 
@@ -191,7 +190,6 @@
 
             <div class="hero-title-left">
                 <div class="idx" id="hero-vibe"></div>
-                <div class="verdict" id="hero-verdict"></div>
                 <h1 id="hero-name"></h1>
                 <div class="dir" id="hero-dir"></div>
             </div>
@@ -238,7 +236,6 @@
 
         // ── Left title ──
         document.getElementById('hero-vibe').textContent = movie.vibeTag || '';
-        document.getElementById('hero-verdict').textContent = movie.metaStrip?.verdict || '';
         document.getElementById('hero-name').textContent = movie.title;
         document.getElementById('hero-dir').textContent = `${movie.director}  ·  ${movie.year}`;
 
