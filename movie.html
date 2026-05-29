@@ -182,7 +182,7 @@
         <div class="scroll-stage">
             <div class="hero-bg" id="bg-image"></div>
 
-            <img class="hero-poster" id="hero-poster" src="" alt="">
+            <img class="hero-poster" id="hero-poster" src="" alt="" referrerpolicy="no-referrer">
 
             <div class="scroll-words-wrap">
                 <div class="scroll-words-track" id="scroll-track"></div>
@@ -229,9 +229,56 @@
         const heroImg = movie.backdrop || movie.poster;
         bgEl.style.backgroundImage = `url('${escAttr(heroImg)}')`;
 
+        // ── Dynamic colour theme from backdrop ──
+        if (movie.backdrop) {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function () {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 80; canvas.height = 45;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, 80, 45);
+                    const d = ctx.getImageData(0, 0, 80, 45).data;
+                    // Bucket pixels by hue, skip near-black and near-white
+                    const buckets = new Array(36).fill(0);
+                    let rSum = new Array(36).fill(0), gSum = new Array(36).fill(0), bSum = new Array(36).fill(0);
+                    for (let i = 0; i < d.length; i += 4) {
+                        const r = d[i], g = d[i+1], b = d[i+2];
+                        const brightness = (r + g + b) / 3;
+                        const sat = (Math.max(r,g,b) - Math.min(r,g,b)) / (Math.max(r,g,b) || 1);
+                        if (brightness < 30 || brightness > 230 || sat < 0.2) continue;
+                        const max = Math.max(r,g,b), min = Math.min(r,g,b), delta = max - min;
+                        let h = 0;
+                        if (delta) {
+                            if (max === r) h = ((g - b) / delta) % 6;
+                            else if (max === g) h = (b - r) / delta + 2;
+                            else h = (r - g) / delta + 4;
+                        }
+                        const bucket = Math.floor(((h * 60 + 360) % 360) / 10);
+                        buckets[bucket]++; rSum[bucket]+=r; gSum[bucket]+=g; bSum[bucket]+=b;
+                    }
+                    const top = buckets.indexOf(Math.max(...buckets));
+                    if (buckets[top] > 10) {
+                        const n = buckets[top];
+                        const R = Math.round(rSum[top]/n), G = Math.round(gSum[top]/n), B = Math.round(bSum[top]/n);
+                        // Boost saturation for accent
+                        const max = Math.max(R,G,B), scale = Math.min(255/max, 1.5);
+                        const aR = Math.min(255,Math.round(R*scale)), aG = Math.min(255,Math.round(G*scale)), aB = Math.min(255,Math.round(B*scale));
+                        const accent = `rgb(${aR},${aG},${aB})`;
+                        const dim = `rgba(${aR},${aG},${aB},0.25)`;
+                        document.documentElement.style.setProperty('--c-amber', accent);
+                        document.documentElement.style.setProperty('--c-dim', dim);
+                    }
+                } catch(e) {}
+            };
+            img.src = movie.backdrop;
+        }
+
         // ── Vertical poster ──
         const posterEl = document.getElementById('hero-poster');
         posterEl.src = movie.poster;
+        posterEl.referrerPolicy = 'no-referrer';
         posterEl.alt = movie.title;
 
         // ── Left title ──
