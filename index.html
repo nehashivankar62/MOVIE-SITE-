@@ -343,8 +343,21 @@
             <div class="meta-info">DECODING CINEMATIC VISUAL SYSTEMS</div>
         </header>
 
-        <section class="archive-header" style="border: none; margin-bottom: 2rem;">
+        <section class="archive-header" id="browse-bar" style="border: none; margin-bottom: 0; padding-bottom: 0;">
             <style>
+                #browse-bar {
+                    position: sticky;
+                    top: 0;
+                    z-index: 900;
+                    background: rgba(10, 10, 10, 0.97);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+                    border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+                    /* break out of the archive-container padding to span full width */
+                    margin-left: -2rem;
+                    margin-right: -2rem;
+                    padding: 0.85rem 2rem !important;
+                }
                 .browse-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; padding: 0.35rem 1rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: inherit; display: flex; align-items: center; gap: 0.5rem; transition: border-color 0.2s; white-space: nowrap; }
                 .browse-btn:hover { border-color: rgba(255,255,255,0.7); }
                 .browse-btn.active-filter { border-color: #e8a050; color: #e8a050; }
@@ -363,13 +376,8 @@
                 .movie-poster-wrap .poster-fallback { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.3; }
                 .movie-poster-wrap .poster-fallback svg { width: 32px; height: 32px; opacity: 0.4; }
             </style>
-            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-                <div class="search-wrap">
-                    <span class="search-icon">⌕</span>
-                    <input type="text" id="search-input" placeholder="SEARCH FILMS..." autocomplete="off">
-                    <div class="search-dropdown" id="search-dropdown"></div>
-                </div>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.4; margin-right: 0.5rem; margin-left: 0.5rem;">BROWSE BY</span>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: nowrap;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.4; white-space: nowrap;">BROWSE BY</span>
 
                 <div class="browse-dropdown" data-type="genre" style="position: relative;">
                     <button class="browse-btn" id="genre-btn">Genre <span class="drop-arrow">▼</span></button>
@@ -427,10 +435,17 @@
                         <div class="browse-option" data-value="spanish">Spanish</div>
                     </div>
                 </div>
+
+                <!-- Search at the far right -->
+                <div class="search-wrap" style="margin-left: auto;">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="search-input" placeholder="SEARCH FILMS..." autocomplete="off">
+                    <div class="search-dropdown" id="search-dropdown"></div>
+                </div>
             </div>
         </section>
 
-        <section class="movie-list" id="movie-grid"></section>
+        <section class="movie-list" id="movie-grid" style="margin-top: 2rem;"></section>
     </main>
 
     <footer style="padding: 4rem 2rem; border-top: 1px solid var(--border-color); margin-top: 8rem; text-align: center; font-family: 'JetBrains Mono'; font-size: 0.7rem; opacity: 0.5;">
@@ -641,6 +656,14 @@
     document.addEventListener('click', e => {
         if (!e.target.closest('.search-wrap')) closeSearchDropdown();
     });
+
+    // Set browse bar sticky top to match actual nav height
+    const browseBar = document.getElementById('browse-bar');
+    function syncBrowseTop() {
+        browseBar.style.top = document.querySelector('nav').offsetHeight + 'px';
+    }
+    syncBrowseTop();
+    window.addEventListener('resize', syncBrowseTop);
 
     // Load movies from API and render
     (async () => {
