@@ -33,7 +33,6 @@
             opacity: 0.5;
         }
         .movie-card[hidden] { display: none; }
-        .search-wrap { position: relative; }
         #search-input {
             background: rgba(255,255,255,0.08);
             border: 1px solid rgba(255,255,255,0.4);
@@ -41,8 +40,8 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
             letter-spacing: 0.12rem;
-            padding: 0.5rem 1rem;
-            width: 240px;
+            padding: 0.5rem 1rem 0.5rem 2.2rem;
+            width: 220px;
             outline: none;
             text-transform: uppercase;
             transition: background 0.3s, border-color 0.3s;
@@ -52,7 +51,60 @@
         #search-input:focus {
             background: rgba(255,255,255,0.14);
             border-color: rgba(255,255,255,0.9);
+            width: 280px;
         }
+        .search-wrap { position: relative; }
+        .search-icon {
+            position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%);
+            opacity: 0.4; pointer-events: none; font-size: 0.75rem;
+        }
+        .search-dropdown {
+            display: none; position: absolute; top: calc(100% + 6px); left: 0;
+            width: 360px; background: #0d0f1a; border: 1px solid rgba(255,255,255,0.18);
+            z-index: 500; max-height: 480px; overflow-y: auto;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+        }
+        .search-dropdown.open { display: block; }
+        .search-result-item {
+            display: flex; align-items: center; gap: 0.9rem; padding: 0.6rem 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer;
+            text-decoration: none; color: inherit; transition: background 0.15s;
+        }
+        .search-result-item:hover, .search-result-item.focused { background: rgba(255,255,255,0.07); }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-poster {
+            width: 34px; height: 50px; object-fit: cover; flex-shrink: 0;
+            background: rgba(255,255,255,0.05);
+        }
+        .search-result-poster-placeholder {
+            width: 34px; height: 50px; flex-shrink: 0; background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.5rem; opacity: 0.3; font-family: 'JetBrains Mono', monospace;
+        }
+        .search-result-info { flex: 1; min-width: 0; }
+        .search-result-title {
+            font-size: 0.82rem; font-weight: 600;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .search-result-meta {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+            opacity: 0.45; margin-top: 0.2rem; letter-spacing: 0.05rem;
+        }
+        .search-result-vibe {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.52rem;
+            color: #e8a050; letter-spacing: 0.08rem; margin-top: 0.15rem;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .search-no-results {
+            padding: 1.2rem; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem; opacity: 0.4; text-transform: uppercase; letter-spacing: 0.1rem;
+        }
+        .search-dropdown-footer {
+            padding: 0.5rem 0.9rem; border-top: 1px solid rgba(255,255,255,0.08);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; opacity: 0.35;
+            letter-spacing: 0.05rem;
+        }
+        #search-input { transition: background 0.3s, border-color 0.3s, width 0.2s; }
         .meta-year { font-family: 'JetBrains Mono', monospace; font-size: 0.7em; opacity: 0.55; letter-spacing: 0.05rem; }
 
         /* USER AUTH STYLES */
@@ -224,9 +276,6 @@
     <nav>
         <div class="logo">CineArchive</div>
         <div class="nav-right">
-            <div class="search-wrap">
-                <input type="text" id="search-input" placeholder="SEARCH ARCHIVE..." autocomplete="off">
-            </div>
             <button class="signin-btn" id="signin-btn">SIGN IN</button>
             <button class="user-avatar-btn" id="user-avatar-btn" title="My Account"></button>
         </div>
@@ -315,7 +364,12 @@
                 .movie-poster-wrap .poster-fallback svg { width: 32px; height: 32px; opacity: 0.4; }
             </style>
             <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.4; margin-right: 0.5rem;">BROWSE BY</span>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="search-input" placeholder="SEARCH FILMS..." autocomplete="off">
+                    <div class="search-dropdown" id="search-dropdown"></div>
+                </div>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2rem; opacity: 0.4; margin-right: 0.5rem; margin-left: 0.5rem;">BROWSE BY</span>
 
                 <div class="browse-dropdown" data-type="genre" style="position: relative;">
                     <button class="browse-btn" id="genre-btn">Genre <span class="drop-arrow">▼</span></button>
@@ -386,7 +440,10 @@
     <script>
     const movieGrid = document.getElementById('movie-grid');
     const searchInput = document.getElementById('search-input');
+    const searchDropdown = document.getElementById('search-dropdown');
     let activeGenre = 'all', activeYear = 'all', activeRating = 'none', activePopular = 'all', activeLanguage = 'all';
+    let allMoviesData = [];
+    let focusedResultIndex = -1;
 
     function starsHTML(rating) {
         let s = '<span class="star-rating">';
@@ -515,13 +572,82 @@
         });
     }
 
-    searchInput.addEventListener('input', applyFilters);
+    searchInput.addEventListener('input', () => {
+        applyFilters();
+        updateSearchDropdown();
+    });
+
+    searchInput.addEventListener('keydown', e => {
+        const items = searchDropdown.querySelectorAll('.search-result-item');
+        if (!items.length) return;
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            focusedResultIndex = Math.min(focusedResultIndex + 1, items.length - 1);
+            updateFocus(items);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            focusedResultIndex = Math.max(focusedResultIndex - 1, 0);
+            updateFocus(items);
+        } else if (e.key === 'Enter') {
+            const focused = searchDropdown.querySelector('.search-result-item.focused');
+            if (focused) { e.preventDefault(); window.location.href = focused.getAttribute('href'); }
+        } else if (e.key === 'Escape') {
+            closeSearchDropdown();
+            searchInput.blur();
+        }
+    });
+
+    function updateFocus(items) {
+        items.forEach((el, i) => el.classList.toggle('focused', i === focusedResultIndex));
+        if (items[focusedResultIndex]) items[focusedResultIndex].scrollIntoView({ block: 'nearest' });
+    }
+
+    function closeSearchDropdown() {
+        searchDropdown.classList.remove('open');
+        focusedResultIndex = -1;
+    }
+
+    function updateSearchDropdown() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (!query) { closeSearchDropdown(); return; }
+
+        const matches = allMoviesData.filter(mv => {
+            const title = (mv.title || '').toLowerCase();
+            const director = (mv.director || '').toLowerCase();
+            const vibe = (mv.vibeTag || '').toLowerCase();
+            return title.includes(query) || director.includes(query) || vibe.includes(query);
+        }).slice(0, 9);
+
+        focusedResultIndex = -1;
+        if (!matches.length) {
+            searchDropdown.innerHTML = `<div class="search-no-results">No films found for "${query.toUpperCase()}"</div>`;
+        } else {
+            searchDropdown.innerHTML = matches.map(mv => `
+                <a class="search-result-item" href="/${mv.slug}">
+                    ${mv.poster
+                        ? `<img class="search-result-poster" src="${mv.poster}" alt="${mv.title}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
+                        : `<div class="search-result-poster-placeholder">◻</div>`}
+                    <div class="search-result-info">
+                        <div class="search-result-title">${mv.title}</div>
+                        <div class="search-result-meta">${mv.director} &nbsp;·&nbsp; ${mv.year || ''}</div>
+                        <div class="search-result-vibe">${mv.vibeTag || ''}</div>
+                    </div>
+                </a>`).join('') +
+                (matches.length === 9 ? `<div class="search-dropdown-footer">Showing top 9 — refine to narrow results</div>` : '');
+        }
+        searchDropdown.classList.add('open');
+    }
+
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.search-wrap')) closeSearchDropdown();
+    });
 
     // Load movies from API and render
     (async () => {
         try {
             const data = await fetch('/api/movies').then(r => r.json());
             const movies = data.movies || [];
+            allMoviesData = movies;
 
             // Render all cards
             const fragment = document.createDocumentFragment();
