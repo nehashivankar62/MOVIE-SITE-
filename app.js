@@ -90,7 +90,7 @@ function initComments() {
         } catch (_) {
             button.textContent = 'ERROR';
         }
-        setTimeout(() => { button.textContent = 'POST'; button.disabled = false; }, 2000);
+        setTimeout(() => { button.textContent = 'SHARE'; button.disabled = false; }, 2000);
     });
 }
 
