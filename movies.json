@@ -998,7 +998,8 @@
           "The film's sound design foregrounds the ambient noise of family life: arguments overlapping, cooking sounds, children, television, the street bleeding through thin walls. This density is the environment Bauji is trying to perceive clearly — and heard this way, his project starts to feel genuinely heroic. The score is spare and folk-inflected, deployed sparingly, always in service of the emotional moment. Never imposed. Never explaining what the scene already knows how to say."
         ]
       }
-    ]
+    ],
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3HIOpxqnrJ9TwyhMCacI2GZlhUP.jpg"
   },
   {
     "slug": "a-death-in-the-gunj",
@@ -9265,7 +9266,7 @@
       "drama"
     ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/d41JJDrGgSzNZ23PqKNSVbgJ8T3.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/y3dhRiIKblBjmMcQGgQ5cQXJzTp.jpg",
@@ -9603,7 +9604,9 @@
     "pageTitleHtml": "BICYCLE<br><span>THIEVES</span>",
     "director": "Vittorio De Sica",
     "year": 1948,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "italian",
     "rating": 4.5,
     "popular": false,
@@ -9659,7 +9662,9 @@
     "pageTitleHtml": "TOKYO<br><span>STORY</span>",
     "director": "Yasujirō Ozu",
     "year": 1953,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "japanese",
     "rating": 4.6,
     "popular": false,
@@ -9715,7 +9720,9 @@
     "pageTitleHtml": "WILD<br><span>STRAWBERRIES</span>",
     "director": "Ingmar Bergman",
     "year": 1957,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "swedish",
     "rating": 4.4,
     "popular": false,
@@ -9771,7 +9778,9 @@
     "pageTitleHtml": "<span>8½</span>",
     "director": "Federico Fellini",
     "year": 1963,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "italian",
     "rating": 4.4,
     "popular": false,
@@ -9827,7 +9836,9 @@
     "pageTitleHtml": "AU REVOIR<br><span>LES ENFANTS</span>",
     "director": "Louis Malle",
     "year": 1987,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "french",
     "rating": 4.3,
     "popular": false,
@@ -9883,7 +9894,9 @@
     "pageTitleHtml": "THREE COLOURS:<br><span>BLUE</span>",
     "director": "Krzysztof Kieślowski",
     "year": 1993,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "french",
     "rating": 4.3,
     "popular": false,
@@ -9939,7 +9952,9 @@
     "pageTitleHtml": "YI<br><span>YI</span>",
     "director": "Edward Yang",
     "year": 2000,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "mandarin",
     "rating": 4.5,
     "popular": false,
@@ -9995,7 +10010,9 @@
     "pageTitleHtml": "TALK<br><span>TO HER</span>",
     "director": "Pedro Almodóvar",
     "year": 2002,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "spanish",
     "rating": 4.3,
     "popular": false,
@@ -10051,9 +10068,11 @@
     "pageTitleHtml": "ELE<span>PHANT</span>",
     "director": "Gus Van Sant",
     "year": 2003,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/wNhVxTPbfTZyDMlzZb0BgJLH9dY.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/pJzFKJVTCaPlvGx7y2SRH2BjJqL.jpg",
@@ -10107,7 +10126,10 @@
     "pageTitleHtml": "CA<span>CHÉ</span>",
     "director": "Michael Haneke",
     "year": 2005,
-    "genres": ["thriller", "drama"],
+    "genres": [
+      "thriller",
+      "drama"
+    ],
     "language": "french",
     "rating": 4.2,
     "popular": false,
@@ -10163,7 +10185,9 @@
     "pageTitleHtml": "4 MONTHS,<br><span>3 WEEKS AND 2 DAYS</span>",
     "director": "Cristian Mungiu",
     "year": 2007,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "romanian",
     "rating": 4.4,
     "popular": false,
@@ -10219,7 +10243,9 @@
     "pageTitleHtml": "THE WHITE<br><span>RIBBON</span>",
     "director": "Michael Haneke",
     "year": 2009,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "german",
     "rating": 4.2,
     "popular": false,
@@ -10275,7 +10301,9 @@
     "pageTitleHtml": "ONCE UPON A TIME<br><span>IN ANATOLIA</span>",
     "director": "Nuri Bilge Ceylan",
     "year": 2011,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "turkish",
     "rating": 4.3,
     "popular": false,
@@ -10331,7 +10359,10 @@
     "pageTitleHtml": "BLUE IS THE<br><span>WARMEST COLOUR</span>",
     "director": "Abdellatif Kechiche",
     "year": 2013,
-    "genres": ["drama", "romance"],
+    "genres": [
+      "drama",
+      "romance"
+    ],
     "language": "french",
     "rating": 4.1,
     "popular": false,
@@ -10387,7 +10418,9 @@
     "pageTitleHtml": "MOM<span>MY</span>",
     "director": "Xavier Dolan",
     "year": 2014,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "french",
     "rating": 4.2,
     "popular": false,
@@ -10443,7 +10476,9 @@
     "pageTitleHtml": "SON OF<br><span>SAUL</span>",
     "director": "László Nemes",
     "year": 2015,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "hungarian",
     "rating": 4.3,
     "popular": false,
@@ -10499,7 +10534,10 @@
     "pageTitleHtml": "TONI<br><span>ERDMANN</span>",
     "director": "Maren Ade",
     "year": 2016,
-    "genres": ["drama", "comedy"],
+    "genres": [
+      "drama",
+      "comedy"
+    ],
     "language": "german",
     "rating": 4.1,
     "popular": false,
@@ -10555,7 +10593,10 @@
     "pageTitleHtml": "COLD<br><span>WAR</span>",
     "director": "Paweł Pawlikowski",
     "year": 2018,
-    "genres": ["drama", "romance"],
+    "genres": [
+      "drama",
+      "romance"
+    ],
     "language": "polish",
     "rating": 4.2,
     "popular": false,
@@ -10611,7 +10652,9 @@
     "pageTitleHtml": "AFTER<span>SUN</span>",
     "director": "Charlotte Wells",
     "year": 2022,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "english",
     "rating": 4.3,
     "popular": true,
@@ -10667,7 +10710,9 @@
     "pageTitleHtml": "THE ZONE<br><span>OF INTEREST</span>",
     "director": "Jonathan Glazer",
     "year": 2023,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "english",
     "rating": 4.4,
     "popular": true,
@@ -10961,7 +11006,7 @@
       "drama"
     ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/eXd8OjHBGVMBuBmIbPWE3pxFCJZ.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/ckJbKXYvLn3FqkJHpx6Wvd2uyJn.jpg",
@@ -11313,7 +11358,7 @@
       "drama"
     ],
     "language": "french",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/5eaKmGvpBuFNfS0zL9SszIwUoW6.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/zQWGHLdmUrJrjGpXPBBZ7g5R0FE.jpg",
@@ -11372,7 +11417,7 @@
       "romance"
     ],
     "language": "french",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/nOXFMfLJIKJkGSCiV41sMX1BXVT.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/fUgEFkQp3t5lVAnpSdEdPc2rYHh.jpg",
@@ -11430,7 +11475,7 @@
       "drama"
     ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/mRXkJJN3Gu8cqxAulP6TqkjnEsC.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/cLiGDlxhNu7WKWOz2gCMD04Vbkl.jpg",
@@ -11607,7 +11652,7 @@
       "action"
     ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/mCJAlrAqdA4jJBwkOCM2IaAWoKy.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/vkHQqJ9LBAK21MNHlVaGiOMRqmm.jpg",
@@ -12310,7 +12355,7 @@
       "drama"
     ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/hkzyJMAnrfZBNS7Y4djBVRAlqDx.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/jIgPWpLj8X4ykRuIbEeVpQ7H5rn.jpg",
@@ -12484,7 +12529,7 @@
       "drama"
     ],
     "language": "french",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/2LAqSi5a8zCDHZVHJTjHqRaBXIq.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/2VYlgJhLLAnJv7sSxkEQXlluTKc.jpg",
@@ -12542,7 +12587,7 @@
       "drama"
     ],
     "language": "french",
-      "rating": 4.3,
+    "rating": 4.3,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/BRBzXByWlmGGHYEVc3TqpYNrBr.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/1DLVLB61QpqO2QeBD8kC6bL7jGm.jpg",
@@ -12659,7 +12704,7 @@
       "comedy"
     ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/exnHSZABPACfzXgVFfLWM4V7E6W.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/k1B5XMaWg5h7XNRl4uqm3lEItAw.jpg",
@@ -13062,7 +13107,10 @@
     "pageTitleHtml": "CASA<span>BLANCA</span>",
     "director": "Michael Curtiz",
     "year": 1942,
-    "genres": ["drama", "romance"],
+    "genres": [
+      "drama",
+      "romance"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -13128,7 +13176,9 @@
     "pageTitleHtml": "THE<br><span>SHINING</span>",
     "director": "Stanley Kubrick",
     "year": 1980,
-    "genres": ["horror"],
+    "genres": [
+      "horror"
+    ],
     "language": "english",
     "rating": 4.3,
     "popular": false,
@@ -13194,7 +13244,10 @@
     "pageTitleHtml": "CHINA<span>TOWN</span>",
     "director": "Roman Polanski",
     "year": 1974,
-    "genres": ["thriller", "drama"],
+    "genres": [
+      "thriller",
+      "drama"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -13260,7 +13313,10 @@
     "pageTitleHtml": "VERTI<span>GO</span>",
     "director": "Alfred Hitchcock",
     "year": 1958,
-    "genres": ["thriller", "romance"],
+    "genres": [
+      "thriller",
+      "romance"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -13326,7 +13382,10 @@
     "pageTitleHtml": "SUNSET<br><span>BOULEVARD</span>",
     "director": "Billy Wilder",
     "year": 1950,
-    "genres": ["drama", "thriller"],
+    "genres": [
+      "drama",
+      "thriller"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -13392,7 +13451,10 @@
     "pageTitleHtml": "LAWRENCE<br><span>OF ARABIA</span>",
     "director": "David Lean",
     "year": 1962,
-    "genres": ["drama", "historical"],
+    "genres": [
+      "drama",
+      "historical"
+    ],
     "language": "english",
     "rating": 4.3,
     "popular": false,
@@ -13458,7 +13520,10 @@
     "pageTitleHtml": "PSY<span>CHO</span>",
     "director": "Alfred Hitchcock",
     "year": 1960,
-    "genres": ["thriller", "horror"],
+    "genres": [
+      "thriller",
+      "horror"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -13524,7 +13589,10 @@
     "pageTitleHtml": "AMA<span>DEUS</span>",
     "director": "Miloš Forman",
     "year": 1984,
-    "genres": ["drama", "historical"],
+    "genres": [
+      "drama",
+      "historical"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -13590,7 +13658,10 @@
     "pageTitleHtml": "BARRY<br><span>LYNDON</span>",
     "director": "Stanley Kubrick",
     "year": 1975,
-    "genres": ["drama", "historical"],
+    "genres": [
+      "drama",
+      "historical"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -13656,7 +13727,10 @@
     "pageTitleHtml": "FULL METAL<br><span>JACKET</span>",
     "director": "Stanley Kubrick",
     "year": 1987,
-    "genres": ["war", "drama"],
+    "genres": [
+      "war",
+      "drama"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -13722,7 +13796,9 @@
     "pageTitleHtml": "CITIZEN<br><span>KANE</span>",
     "director": "Orson Welles",
     "year": 1941,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "english",
     "rating": 4.3,
     "popular": false,
@@ -13788,7 +13864,10 @@
     "pageTitleHtml": "SOME LIKE<br><span>IT HOT</span>",
     "director": "Billy Wilder",
     "year": 1959,
-    "genres": ["comedy", "romance"],
+    "genres": [
+      "comedy",
+      "romance"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -13854,9 +13933,12 @@
     "pageTitleHtml": "THE<br><span>GRADUATE</span>",
     "director": "Mike Nichols",
     "year": 1967,
-    "genres": ["drama", "comedy"],
+    "genres": [
+      "drama",
+      "comedy"
+    ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/z1Z1tZMR66RxcNeHbwoEhYeqOlP.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/lIY8ZTp6OJTAMfiorDGsPsJ5LT.jpg",
@@ -13920,9 +14002,12 @@
     "pageTitleHtml": "ANNIE<br><span>HALL</span>",
     "director": "Woody Allen",
     "year": 1977,
-    "genres": ["comedy", "romance"],
+    "genres": [
+      "comedy",
+      "romance"
+    ],
     "language": "english",
-    "rating": 4.0,
+    "rating": 4,
     "popular": false,
     "poster": "https://image.tmdb.org/t/p/w500/dEtjPywhDbAXYjoFfhBC4U9unU7.jpg",
     "backdrop": "https://image.tmdb.org/t/p/w1280/8n9dYsTbXTykzm2Nuy7R2ftapXQ.jpg",
@@ -13986,7 +14071,10 @@
     "pageTitleHtml": "DR.<br><span>STRANGELOVE</span>",
     "director": "Stanley Kubrick",
     "year": 1964,
-    "genres": ["comedy", "drama"],
+    "genres": [
+      "comedy",
+      "drama"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -14052,7 +14140,10 @@
     "pageTitleHtml": "A CLOCKWORK<br><span>ORANGE</span>",
     "director": "Stanley Kubrick",
     "year": 1971,
-    "genres": ["sci-fi", "drama"],
+    "genres": [
+      "sci-fi",
+      "drama"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -14118,7 +14209,10 @@
     "pageTitleHtml": "NET<span>WORK</span>",
     "director": "Sidney Lumet",
     "year": 1976,
-    "genres": ["drama", "thriller"],
+    "genres": [
+      "drama",
+      "thriller"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -14184,7 +14278,9 @@
     "pageTitleHtml": "ONE FLEW OVER<br><span>THE CUCKOO'S NEST</span>",
     "director": "Miloš Forman",
     "year": 1975,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -14250,7 +14346,10 @@
     "pageTitleHtml": "DOG DAY<br><span>AFTERNOON</span>",
     "director": "Sidney Lumet",
     "year": 1975,
-    "genres": ["thriller", "drama"],
+    "genres": [
+      "thriller",
+      "drama"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -14316,7 +14415,10 @@
     "pageTitleHtml": "BLADE<br><span>RUNNER</span>",
     "director": "Ridley Scott",
     "year": 1982,
-    "genres": ["sci-fi", "thriller"],
+    "genres": [
+      "sci-fi",
+      "thriller"
+    ],
     "language": "english",
     "rating": 4.2,
     "popular": false,
@@ -14382,7 +14484,9 @@
     "pageTitleHtml": "THE 400<br><span>BLOWS</span>",
     "director": "François Truffaut",
     "year": 1959,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "french",
     "rating": 4.2,
     "popular": false,
@@ -14448,7 +14552,9 @@
     "pageTitleHtml": "LA DOLCE<br><span>VITA</span>",
     "director": "Federico Fellini",
     "year": 1960,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "italian",
     "rating": 4.2,
     "popular": false,
@@ -14514,7 +14620,9 @@
     "pageTitleHtml": "THE SEVENTH<br><span>SEAL</span>",
     "director": "Ingmar Bergman",
     "year": 1957,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "swedish",
     "rating": 4.2,
     "popular": false,
@@ -14580,7 +14688,9 @@
     "pageTitleHtml": "PER<span>SONA</span>",
     "director": "Ingmar Bergman",
     "year": 1966,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "swedish",
     "rating": 4.3,
     "popular": false,
@@ -14646,7 +14756,10 @@
     "pageTitleHtml": "THE RULES<br><span>OF THE GAME</span>",
     "director": "Jean Renoir",
     "year": 1939,
-    "genres": ["drama", "comedy"],
+    "genres": [
+      "drama",
+      "comedy"
+    ],
     "language": "french",
     "rating": 4.2,
     "popular": false,
@@ -14712,7 +14825,10 @@
     "pageTitleHtml": "THE GOOD,<br><span>THE BAD AND THE UGLY</span>",
     "director": "Sergio Leone",
     "year": 1966,
-    "genres": ["western", "action"],
+    "genres": [
+      "western",
+      "action"
+    ],
     "language": "italian",
     "rating": 4.3,
     "popular": false,
@@ -14778,7 +14894,10 @@
     "pageTitleHtml": "RASH<span>OMON</span>",
     "director": "Akira Kurosawa",
     "year": 1950,
-    "genres": ["drama", "thriller"],
+    "genres": [
+      "drama",
+      "thriller"
+    ],
     "language": "japanese",
     "rating": 4.1,
     "popular": false,
@@ -14844,7 +14963,11 @@
     "pageTitleHtml": "SINGIN'<br><span>IN THE RAIN</span>",
     "director": "Stanley Donen & Gene Kelly",
     "year": 1952,
-    "genres": ["musical", "comedy", "romance"],
+    "genres": [
+      "musical",
+      "comedy",
+      "romance"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -14910,7 +15033,9 @@
     "pageTitleHtml": "ALL ABOUT<br><span>EVE</span>",
     "director": "Joseph L. Mankiewicz",
     "year": 1950,
-    "genres": ["drama"],
+    "genres": [
+      "drama"
+    ],
     "language": "english",
     "rating": 4.1,
     "popular": false,
@@ -14976,7 +15101,10 @@
     "pageTitleHtml": "AGUIRRE,<br><span>THE WRATH OF GOD</span>",
     "director": "Werner Herzog",
     "year": 1972,
-    "genres": ["drama", "historical"],
+    "genres": [
+      "drama",
+      "historical"
+    ],
     "language": "german",
     "rating": 4.2,
     "popular": false,
