@@ -43,7 +43,6 @@ nav {
     align-items: center;
     z-index: 1000;
     background: #000000;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .logo {

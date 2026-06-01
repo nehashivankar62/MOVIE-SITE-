@@ -658,7 +658,7 @@
     // Set browse bar sticky top to match actual nav height
     const browseBar = document.getElementById('browse-bar');
     function syncBrowseTop() {
-        browseBar.style.top = document.querySelector('nav').offsetHeight + 'px';
+        browseBar.style.top = (document.querySelector('nav').offsetHeight - 1) + 'px';
     }
     syncBrowseTop();
     window.addEventListener('resize', syncBrowseTop);
