@@ -161,13 +161,17 @@ const stmtUpsert = db.prepare(`
     movie        = excluded.movie
 `);
 
-app.get('/api/comments', async (req, res) => {
-  try {
-    const response = await fetch(EXTERNAL_API);
-    if (!response.ok) throw new Error(`External API ${response.status}`);
-    const raw = await response.json();
-    const records = Array.isArray(raw) ? raw : (raw.records ?? raw.data ?? raw.items ?? []);
+app.get('/api/comments', (req, res) => {
+  const { movie } = req.query;
+  const q = movie
+    ? `SELECT c.*, u.name AS user_name FROM comments c LEFT JOIN users u ON c.user_id = u.id WHERE c.movie = ? ORDER BY c.created_at DESC`
+    : `SELECT c.*, u.name AS user_name FROM comments c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.created_at DESC`;
+  const comments = movie ? db.prepare(q).all(movie) : db.prepare(q).all();
+  res.json({ ok: true, comments });
 
+  // Fire-and-forget background sync from external API — never blocks the response
+  fetch(EXTERNAL_API).then(r => r.json()).then(raw => {
+    const records = Array.isArray(raw) ? raw : (raw.records ?? raw.data ?? raw.items ?? []);
     let inserted = 0;
     db.transaction((items) => {
       for (const item of items) {
@@ -181,17 +185,8 @@ app.get('/api/comments', async (req, res) => {
         }).changes) inserted++;
       }
     })(records);
-
     db.prepare('INSERT INTO sync_log (fetched, inserted) VALUES (?, ?)').run(records.length, inserted);
-
-    const { movie } = req.query;
-    const q = movie
-      ? `SELECT c.*, u.name AS user_name FROM comments c LEFT JOIN users u ON c.user_id = u.id WHERE c.movie = ? ORDER BY c.created_at DESC`
-      : `SELECT c.*, u.name AS user_name FROM comments c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.created_at DESC`;
-    res.json({ ok: true, fetched: records.length, inserted, comments: movie ? db.prepare(q).all(movie) : db.prepare(q).all() });
-  } catch (err) {
-    res.status(500).json({ ok: false, error: err.message });
-  }
+  }).catch(() => {}); // silently ignore if external API is unreachable
 });
 
 app.post('/api/comments', optionalAuth, async (req, res) => {

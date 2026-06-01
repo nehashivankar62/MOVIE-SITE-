@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function () {
+function initComments() {
     const button = document.querySelector('.comment-form button');
     const textarea = document.querySelector('.comment-form textarea');
     const postsList = document.getElementById('posts-list');
@@ -92,4 +92,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         setTimeout(() => { button.textContent = 'POST'; button.disabled = false; }, 2000);
     });
-});
+}
+
+// app.js is injected dynamically after DOM is ready, so DOMContentLoaded has
+// already fired. Run directly; fall back to the event if somehow loaded early.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initComments);
+} else {
+    initComments();
+}
