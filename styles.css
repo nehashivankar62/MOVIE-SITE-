@@ -42,7 +42,7 @@ nav {
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
-    background: #0a0a0a;
+    background: #000000;
     border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
