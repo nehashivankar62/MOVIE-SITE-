@@ -58,10 +58,12 @@ function initComments() {
     async function loadComments() {
         try {
             const url = '/api/comments' + (movie ? '?movie=' + encodeURIComponent(movie) : '');
-            const data = await fetch(url, { headers: authHeaders() }).then(r => r.json());
-            if (!data.ok || !data.comments?.length) return;
+            const res = await fetch(url, { headers: authHeaders() });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data.ok) return;
             postsList.innerHTML = '';
-            data.comments.forEach(c => {
+            (data.comments || []).forEach(c => {
                 postsList.appendChild(makePostEl(c.post_decoded, c.created_at, c.user_name));
             });
         } catch (_) {}
@@ -74,21 +76,24 @@ function initComments() {
         const text = textarea.value.trim();
         if (!text) return;
 
-        // Optimistic render
-        postsList.insertBefore(makePostEl(text, null, null), postsList.firstChild);
-        textarea.value = '';
-
         button.disabled = true;
         button.textContent = 'POSTING...';
         try {
-            await fetch('/api/comments', {
+            const res = await fetch('/api/comments', {
                 method: 'POST',
                 headers: authHeaders(),
                 body: JSON.stringify({ post_decoded: text, movie }),
             });
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({}));
+                throw new Error(err.error || `Server error ${res.status}`);
+            }
+            textarea.value = '';
             button.textContent = 'POSTED ✓';
-        } catch (_) {
+            await loadComments();
+        } catch (e) {
             button.textContent = 'ERROR';
+            console.error('Post failed:', e.message);
         }
         setTimeout(() => { button.textContent = 'SHARE'; button.disabled = false; }, 2000);
     });
