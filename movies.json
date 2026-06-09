@@ -187,7 +187,57 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg",
+    "runtime": 132,
+    "cast": [
+      {
+        "name": "Song Kang-ho",
+        "role": "Kim Ki-taek"
+      },
+      {
+        "name": "Lee Sun-kyun",
+        "role": "Park Dong-ik"
+      },
+      {
+        "name": "Cho Yeo-jeong",
+        "role": "Choi Yeon-gyo"
+      },
+      {
+        "name": "Choi Woo-shik",
+        "role": "Kim Ki-woo"
+      },
+      {
+        "name": "Park So-dam",
+        "role": "Kim Ki-jung"
+      },
+      {
+        "name": "Chang Hyae-jin",
+        "role": "Chung-sook"
+      }
+    ],
+    "crew": {
+      "writer": "Bong Joon-ho",
+      "cinematographer": "Hong Kyung-pyo",
+      "editor": "Yang Jin-mo",
+      "composer": "Jung Jae-il",
+      "producer": "Kwak Sin-ae"
+    },
+    "studios": [
+      "Barunson E&A"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Hulu",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "dune",
@@ -255,7 +305,54 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg",
+    "runtime": 155,
+    "cast": [
+      {
+        "name": "Timothée Chalamet",
+        "role": "Paul Atreides"
+      },
+      {
+        "name": "Rebecca Ferguson",
+        "role": "Lady Jessica"
+      },
+      {
+        "name": "Oscar Isaac",
+        "role": "Duke Leto Atreides"
+      },
+      {
+        "name": "Zendaya",
+        "role": "Chani"
+      },
+      {
+        "name": "Josh Brolin",
+        "role": "Gurney Halleck"
+      },
+      {
+        "name": "Jason Momoa",
+        "role": "Duncan Idaho"
+      }
+    ],
+    "crew": {
+      "writer": "Denis Villeneuve",
+      "cinematographer": "Greig Fraser",
+      "editor": "Joe Walker",
+      "composer": "Hans Zimmer",
+      "producer": "Mary Parent"
+    },
+    "studios": [
+      "Legendary Pictures",
+      "Warner Bros. Pictures"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Max",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "moonlight",
@@ -322,7 +419,58 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/jm1oD3eB08LImSwL1LrzF9AJQ5b.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/jm1oD3eB08LImSwL1LrzF9AJQ5b.jpg",
+    "runtime": 111,
+    "cast": [
+      {
+        "name": "Trevante Rhodes",
+        "role": "Chiron (adult)"
+      },
+      {
+        "name": "Ashton Sanders",
+        "role": "Chiron (teen)"
+      },
+      {
+        "name": "Alex Hibbert",
+        "role": "Chiron (child)"
+      },
+      {
+        "name": "Mahershala Ali",
+        "role": "Juan"
+      },
+      {
+        "name": "Naomie Harris",
+        "role": "Paula"
+      },
+      {
+        "name": "André Holland",
+        "role": "Kevin (adult)"
+      }
+    ],
+    "crew": {
+      "writer": "Barry Jenkins",
+      "cinematographer": "James Laxton",
+      "editor": "Nat Sanders",
+      "composer": "Nicholas Britell",
+      "producer": "Adele Romanski"
+    },
+    "studios": [
+      "A24",
+      "Plan B Entertainment"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Amazon Prime Video",
+        "type": "subscription"
+      },
+      {
+        "platform": "Paramount+",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "in-the-mood-for-love",
@@ -379,7 +527,51 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/ffQFnAUm2Uu4RU0nijpjPRf9TBT.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ffQFnAUm2Uu4RU0nijpjPRf9TBT.jpg",
+    "runtime": 98,
+    "cast": [
+      {
+        "name": "Tony Leung Chiu-wai",
+        "role": "Chow Mo-wan"
+      },
+      {
+        "name": "Maggie Cheung",
+        "role": "Su Li-zhen"
+      },
+      {
+        "name": "Rebecca Pan",
+        "role": "Mrs. Suen"
+      },
+      {
+        "name": "Lai Chin",
+        "role": "Mr. Ho"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Christopher Doyle",
+      "editor": "William Chang",
+      "composer": "Michael Galasso",
+      "producer": "Wong Kar-wai"
+    },
+    "studios": [
+      "Jet Tone Films",
+      "Block 2 Pictures"
+    ],
+    "country": [
+      "Hong Kong",
+      "France"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "chungking-express",
@@ -436,7 +628,52 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/vuglA60RqvpHK9rIcG8sXaiWw1L.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vuglA60RqvpHK9rIcG8sXaiWw1L.jpg",
+    "runtime": 102,
+    "cast": [
+      {
+        "name": "Brigitte Lin",
+        "role": "Woman in Blonde Wig"
+      },
+      {
+        "name": "Takeshi Kaneshiro",
+        "role": "He Qiwu (Cop 223)"
+      },
+      {
+        "name": "Tony Leung Chiu-wai",
+        "role": "Cop 663"
+      },
+      {
+        "name": "Faye Wong",
+        "role": "Faye"
+      },
+      {
+        "name": "Valerie Chow",
+        "role": "Air Hostess"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Christopher Doyle",
+      "editor": "William Chang",
+      "producer": "Chan Yi-kan"
+    },
+    "studios": [
+      "Jet Tone Films"
+    ],
+    "country": [
+      "Hong Kong"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "happy-together",
@@ -492,7 +729,45 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/2Xkd3WeAx11cHxb4Lr3wnSNDWcd.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/2Xkd3WeAx11cHxb4Lr3wnSNDWcd.jpg",
+    "runtime": 97,
+    "cast": [
+      {
+        "name": "Tony Leung Chiu-wai",
+        "role": "Lai Yiu-fai"
+      },
+      {
+        "name": "Leslie Cheung",
+        "role": "Ho Po-wing"
+      },
+      {
+        "name": "Chang Chen",
+        "role": "Chang"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Christopher Doyle",
+      "editor": "William Chang",
+      "producer": "Wong Kar-wai"
+    },
+    "studios": [
+      "Jet Tone Films",
+      "Block 2 Pictures"
+    ],
+    "country": [
+      "Hong Kong"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "days-of-being-wild",
@@ -547,7 +822,52 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/4TvipgMIlm0Pvk3mCICAodsKP6m.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/4TvipgMIlm0Pvk3mCICAodsKP6m.jpg",
+    "runtime": 94,
+    "cast": [
+      {
+        "name": "Leslie Cheung",
+        "role": "Yuddy"
+      },
+      {
+        "name": "Maggie Cheung",
+        "role": "Su Li-zhen"
+      },
+      {
+        "name": "Andy Lau",
+        "role": "Tide"
+      },
+      {
+        "name": "Carina Lau",
+        "role": "Leung Fung-ying"
+      },
+      {
+        "name": "Tony Leung Chiu-wai",
+        "role": "Smirk"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Christopher Doyle",
+      "editor": "William Chang",
+      "producer": "Rover Tang"
+    },
+    "studios": [
+      "In-Gear Film"
+    ],
+    "country": [
+      "Hong Kong"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "2046",
@@ -604,7 +924,61 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/h3JAMIeywbzobkhu2rt3mQAwRR1.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/h3JAMIeywbzobkhu2rt3mQAwRR1.jpg",
+    "runtime": 129,
+    "cast": [
+      {
+        "name": "Tony Leung Chiu-wai",
+        "role": "Chow Mo-wan"
+      },
+      {
+        "name": "Gong Li",
+        "role": "Su Li-zhen"
+      },
+      {
+        "name": "Faye Wong",
+        "role": "Wang Jingwen / Android WJW1967"
+      },
+      {
+        "name": "Ziyi Zhang",
+        "role": "Bai Ling"
+      },
+      {
+        "name": "Maggie Cheung",
+        "role": "Su Li-zhen (brief)"
+      },
+      {
+        "name": "Takeshi Kaneshiro",
+        "role": "Tak"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Christopher Doyle",
+      "editor": "William Chang",
+      "composer": "Shigeru Umebayashi",
+      "producer": "Wong Kar-wai"
+    },
+    "studios": [
+      "Jet Tone Films",
+      "Block 2 Pictures"
+    ],
+    "country": [
+      "Hong Kong",
+      "France",
+      "Germany",
+      "China"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "the-grandmaster",
@@ -660,7 +1034,47 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/H4mLTEtxBpjuMRNyL0MVqw1EdN.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/H4mLTEtxBpjuMRNyL0MVqw1EdN.jpg",
+    "runtime": 130,
+    "cast": [
+      {
+        "name": "Tony Leung Chiu-wai",
+        "role": "Ip Man"
+      },
+      {
+        "name": "Ziyi Zhang",
+        "role": "Gong Er"
+      },
+      {
+        "name": "Chang Chen",
+        "role": "Razor"
+      },
+      {
+        "name": "Song Hye-kyo",
+        "role": "Zhang Yongcheng"
+      },
+      {
+        "name": "Zhao Benshan",
+        "role": "Ding Lianshan"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Philippe Le Sourd",
+      "editor": "William Chang",
+      "composer": "Ennio Morricone",
+      "producer": "Wong Kar-wai"
+    },
+    "studios": [
+      "Block 2 Pictures",
+      "Jet Tone Films",
+      "Sil-Metropole Organisation"
+    ],
+    "country": [
+      "Hong Kong",
+      "China"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "ashes-of-time",
@@ -717,7 +1131,53 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/smtzZRpE8hQkQNnhQg2TIRfcWcj.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/smtzZRpE8hQkQNnhQg2TIRfcWcj.jpg",
+    "runtime": 100,
+    "cast": [
+      {
+        "name": "Leslie Cheung",
+        "role": "Ouyang Feng"
+      },
+      {
+        "name": "Tony Leung Ka-fai",
+        "role": "Huang Yaoshi"
+      },
+      {
+        "name": "Brigitte Lin",
+        "role": "Murong Yin / Murong Yang"
+      },
+      {
+        "name": "Maggie Cheung",
+        "role": "The Woman"
+      },
+      {
+        "name": "Tony Leung Chiu-wai",
+        "role": "Blind Swordsman"
+      },
+      {
+        "name": "Jacky Cheung",
+        "role": "Hong Qi"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Christopher Doyle",
+      "editor": "William Chang",
+      "composer": "Frankie Chan",
+      "producer": "Tsai Mu-ho"
+    },
+    "studios": [
+      "Jet Tone Films"
+    ],
+    "country": [
+      "Hong Kong"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "as-tears-go-by",
@@ -773,7 +1233,48 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/tEqeyPPBJfyDJl0lO08YiqefYqd.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tEqeyPPBJfyDJl0lO08YiqefYqd.jpg",
+    "runtime": 102,
+    "cast": [
+      {
+        "name": "Andy Lau",
+        "role": "Wah"
+      },
+      {
+        "name": "Maggie Cheung",
+        "role": "Ngor"
+      },
+      {
+        "name": "Jacky Cheung",
+        "role": "Fly"
+      },
+      {
+        "name": "Alex Man",
+        "role": "Tony"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Andrew Lau",
+      "editor": "Peter Chiang",
+      "producer": "Rover Tang"
+    },
+    "studios": [
+      "In-Gear Film"
+    ],
+    "country": [
+      "Hong Kong"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "fallen-angels",
@@ -829,7 +1330,52 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/v4FepSc09TsRy2fQtUg6vvzrTq0.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/v4FepSc09TsRy2fQtUg6vvzrTq0.jpg",
+    "runtime": 96,
+    "cast": [
+      {
+        "name": "Leon Lai",
+        "role": "Wong Chi-ming, the Killer"
+      },
+      {
+        "name": "Michelle Reis",
+        "role": "The Killer's Agent"
+      },
+      {
+        "name": "Takeshi Kaneshiro",
+        "role": "He Zhiwu"
+      },
+      {
+        "name": "Charlie Yeung",
+        "role": "Cherry"
+      },
+      {
+        "name": "Karen Mok",
+        "role": "Blondie"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Christopher Doyle",
+      "editor": "William Chang",
+      "producer": "Wong Kar-wai"
+    },
+    "studios": [
+      "Jet Tone Films"
+    ],
+    "country": [
+      "Hong Kong"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "my-blueberry-nights",
@@ -885,7 +1431,46 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/tj8T9OIM0E51Jf61RJbRbG6vnIJ.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tj8T9OIM0E51Jf61RJbRbG6vnIJ.jpg",
+    "runtime": 95,
+    "cast": [
+      {
+        "name": "Norah Jones",
+        "role": "Elizabeth"
+      },
+      {
+        "name": "Jude Law",
+        "role": "Jeremy"
+      },
+      {
+        "name": "Natalie Portman",
+        "role": "Leslie"
+      },
+      {
+        "name": "Rachel Weisz",
+        "role": "Sue Lynne"
+      },
+      {
+        "name": "David Strathairn",
+        "role": "Arnie"
+      }
+    ],
+    "crew": {
+      "writer": "Wong Kar-wai",
+      "cinematographer": "Darius Khondji",
+      "editor": "William Chang",
+      "producer": "Wong Kar-wai"
+    },
+    "studios": [
+      "Jet Tone Films",
+      "Lou Yi Limited"
+    ],
+    "country": [
+      "Hong Kong",
+      "France",
+      "United States"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "masaan",
@@ -941,7 +1526,51 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/6vTv4OEy7Qq4FGeDpWxBsAXyTH.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6vTv4OEy7Qq4FGeDpWxBsAXyTH.jpg",
+    "runtime": 109,
+    "cast": [
+      {
+        "name": "Richa Chadha",
+        "role": "Devi Pathak"
+      },
+      {
+        "name": "Vicky Kaushal",
+        "role": "Deepak Kumar"
+      },
+      {
+        "name": "Sanjay Mishra",
+        "role": "Vidyadhar Pathak"
+      },
+      {
+        "name": "Shweta Tripathi",
+        "role": "Shaalu Gupta"
+      },
+      {
+        "name": "Vineet Kumar Singh",
+        "role": "Jhonta"
+      }
+    ],
+    "crew": {
+      "writer": "Varun Grover",
+      "cinematographer": "Avinash Arun",
+      "editor": "Nitin Baid",
+      "composer": "Indian Ocean",
+      "producer": "Manish Mundra"
+    },
+    "studios": [
+      "Drishyam Films",
+      "Phantom Films"
+    ],
+    "country": [
+      "India",
+      "France"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Amazon Prime Video",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "udaan",
@@ -996,7 +1625,50 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/ddkcwMd6H7kGfgqntkt2Af52mgl.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/ddkcwMd6H7kGfgqntkt2Af52mgl.jpg",
+    "runtime": 134,
+    "cast": [
+      {
+        "name": "Rajat Barmecha",
+        "role": "Rohan"
+      },
+      {
+        "name": "Ronit Roy",
+        "role": "Bhairav Singh"
+      },
+      {
+        "name": "Ram Kapoor",
+        "role": "Jimmy"
+      },
+      {
+        "name": "Manjot Singh",
+        "role": "Arjun"
+      },
+      {
+        "name": "Anand Tiwari",
+        "role": "Vivaan"
+      }
+    ],
+    "crew": {
+      "writer": "Vikramaditya Motwane",
+      "cinematographer": "Mahendra Shetty",
+      "editor": "Namrata Rao",
+      "composer": "Amit Trivedi",
+      "producer": "Anurag Kashyap"
+    },
+    "studios": [
+      "Anurag Kashyap Films",
+      "UTV Motion Pictures"
+    ],
+    "country": [
+      "India"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Amazon Prime Video",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "aankhon-dekhi",
@@ -1052,7 +1724,49 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/3HIOpxqnrJ9TwyhMCacI2GZlhUP.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3HIOpxqnrJ9TwyhMCacI2GZlhUP.jpg",
+    "runtime": 102,
+    "cast": [
+      {
+        "name": "Sanjay Mishra",
+        "role": "Bauji"
+      },
+      {
+        "name": "Rajat Kapoor",
+        "role": "Narrator / Himself"
+      },
+      {
+        "name": "Seema Pahwa",
+        "role": "Bauji's wife"
+      },
+      {
+        "name": "Harsh Mayar",
+        "role": "Sanjay"
+      },
+      {
+        "name": "Taranjit Kaur",
+        "role": "Sakhi"
+      }
+    ],
+    "crew": {
+      "writer": "Rajat Kapoor",
+      "cinematographer": "Ranu Ghosh",
+      "editor": "Jabeen Merchant",
+      "composer": "Tajdar Junaid",
+      "producer": "Shailendra Kumar"
+    },
+    "studios": [
+      "Shailendra Kumar Productions"
+    ],
+    "country": [
+      "India"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Amazon Prime Video",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "a-death-in-the-gunj",
@@ -1108,7 +1822,50 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/wRe8Et2LzalpcSgEsUuTQeU7UIS.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wRe8Et2LzalpcSgEsUuTQeU7UIS.jpg",
+    "runtime": 95,
+    "cast": [
+      {
+        "name": "Vikrant Massey",
+        "role": "Shutu"
+      },
+      {
+        "name": "Tillotama Shome",
+        "role": "Mimi"
+      },
+      {
+        "name": "Kalki Koechlin",
+        "role": "Bonnie"
+      },
+      {
+        "name": "Jim Sarbh",
+        "role": "Vikram"
+      },
+      {
+        "name": "Om Puri",
+        "role": "Ananda"
+      }
+    ],
+    "crew": {
+      "writer": "Konkona Sen Sharma",
+      "cinematographer": "Sirsha Ray",
+      "editor": "Jabeen Merchant",
+      "composer": "Sagar Desai",
+      "producer": "Aditya Roy Kapur"
+    },
+    "studios": [
+      "Roy Kapur Films",
+      "Drishyam Films"
+    ],
+    "country": [
+      "India"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Amazon Prime Video",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "ship-of-theseus",
@@ -1163,7 +1920,49 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/442KB0zDUd69ecKTqaQulnZsKst.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/442KB0zDUd69ecKTqaQulnZsKst.jpg",
+    "runtime": 140,
+    "cast": [
+      {
+        "name": "Aida El-Kashef",
+        "role": "Aliya"
+      },
+      {
+        "name": "Neeraj Kabi",
+        "role": "Maitreya"
+      },
+      {
+        "name": "Sohum Shah",
+        "role": "Navin"
+      },
+      {
+        "name": "Farrukh Jaffar",
+        "role": "Aaliya's grandmother"
+      },
+      {
+        "name": "Vinay Shukla",
+        "role": "Charvaka"
+      }
+    ],
+    "crew": {
+      "writer": "Anand Gandhi",
+      "cinematographer": "Pankaj Kumar",
+      "editor": "Anand Gandhi",
+      "composer": "Naren Chandavarkar",
+      "producer": "Sohum Shah"
+    },
+    "studios": [
+      "Recyclewala Films"
+    ],
+    "country": [
+      "India"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "aligarh",
@@ -1218,7 +2017,49 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/3UjXgAqwYvc72yN2lRxervMaM00.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3UjXgAqwYvc72yN2lRxervMaM00.jpg",
+    "runtime": 114,
+    "cast": [
+      {
+        "name": "Manoj Bajpayee",
+        "role": "Prof. Siras"
+      },
+      {
+        "name": "Rajkummar Rao",
+        "role": "Deepu Sebastian"
+      },
+      {
+        "name": "Ashish Vidyarthi",
+        "role": "Neeraj Kumar"
+      },
+      {
+        "name": "Anjali Patil",
+        "role": "Aparna"
+      },
+      {
+        "name": "Sanjay Narvekar",
+        "role": "Advocate Pandhare"
+      }
+    ],
+    "crew": {
+      "writer": "Apurva Asrani",
+      "cinematographer": "Satya Rai Nagpaul",
+      "editor": "Apurva Asrani",
+      "composer": "Shantanu Moitra",
+      "producer": "Manish Mundra"
+    },
+    "studios": [
+      "Drishyam Films"
+    ],
+    "country": [
+      "India"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Amazon Prime Video",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "love-911",
@@ -1275,7 +2116,38 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/eqwx1JR3zAMTi7NV79uwiCc54wk.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/eqwx1JR3zAMTi7NV79uwiCc54wk.jpg",
+    "runtime": 115,
+    "cast": [
+      {
+        "name": "Cha Seung-won",
+        "role": "Gu Guk"
+      },
+      {
+        "name": "Han Hyo-joo",
+        "role": "Oh Jin-kang"
+      },
+      {
+        "name": "Jo Han-chul",
+        "role": "Detective Oh"
+      },
+      {
+        "name": "Park Chul-min",
+        "role": "Squad chief"
+      }
+    ],
+    "crew": {
+      "writer": "Kwon Gye-hong",
+      "producer": "Kim Hyun-woo"
+    },
+    "studios": [
+      "Sponge ENT",
+      "CJ Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "oldboy",
@@ -1333,7 +2205,54 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/sdwjQEM869JFwMytTmvr6ggvaUl.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sdwjQEM869JFwMytTmvr6ggvaUl.jpg",
+    "runtime": 120,
+    "cast": [
+      {
+        "name": "Choi Min-sik",
+        "role": "Oh Dae-su"
+      },
+      {
+        "name": "Yoo Ji-tae",
+        "role": "Lee Woo-jin"
+      },
+      {
+        "name": "Kang Hye-jung",
+        "role": "Mi-do"
+      },
+      {
+        "name": "Ji Dae-han",
+        "role": "No Joo-hwan"
+      },
+      {
+        "name": "Oh Dal-su",
+        "role": "Park Cheol-woong"
+      }
+    ],
+    "crew": {
+      "writer": "Park Chan-wook",
+      "cinematographer": "Chung Chung-hoon",
+      "editor": "Kim Sang-bum",
+      "composer": "Jo Yeong-wook",
+      "producer": "Lim Seung-yong"
+    },
+    "studios": [
+      "Show East",
+      "Egg Films"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      },
+      {
+        "platform": "Amazon Prime Video",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "when-harry-met-sally",
@@ -1388,7 +2307,54 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/i8aIbji5vcPoHwcLBZYQSniGkAI.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/i8aIbji5vcPoHwcLBZYQSniGkAI.jpg",
+    "runtime": 96,
+    "cast": [
+      {
+        "name": "Billy Crystal",
+        "role": "Harry Burns"
+      },
+      {
+        "name": "Meg Ryan",
+        "role": "Sally Albright"
+      },
+      {
+        "name": "Carrie Fisher",
+        "role": "Marie"
+      },
+      {
+        "name": "Bruno Kirby",
+        "role": "Jess"
+      },
+      {
+        "name": "Steven Ford",
+        "role": "Joe"
+      }
+    ],
+    "crew": {
+      "writer": "Nora Ephron",
+      "cinematographer": "Barry Sonnenfeld",
+      "editor": "Robert Leighton",
+      "composer": "Harry Connick Jr.",
+      "producer": "Rob Reiner"
+    },
+    "studios": [
+      "Castle Rock Entertainment",
+      "Nelson Entertainment"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Max",
+        "type": "subscription"
+      },
+      {
+        "platform": "Tubi",
+        "type": "free"
+      }
+    ]
   },
   {
     "slug": "pretty-woman",
@@ -1443,7 +2409,50 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/sGEqHTylawwS6hwKultk1mKUjdB.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sGEqHTylawwS6hwKultk1mKUjdB.jpg",
+    "runtime": 119,
+    "cast": [
+      {
+        "name": "Richard Gere",
+        "role": "Edward Lewis"
+      },
+      {
+        "name": "Julia Roberts",
+        "role": "Vivian Ward"
+      },
+      {
+        "name": "Jason Alexander",
+        "role": "Philip Stuckey"
+      },
+      {
+        "name": "Hector Elizondo",
+        "role": "Barney Thompson"
+      },
+      {
+        "name": "Laura San Giacomo",
+        "role": "Kit De Luca"
+      }
+    ],
+    "crew": {
+      "writer": "J.F. Lawton",
+      "cinematographer": "Charles Minsky",
+      "editor": "Raja Gosnell",
+      "composer": "James Newton Howard",
+      "producer": "Arnon Milchan"
+    },
+    "studios": [
+      "Touchstone Pictures",
+      "Silver Screen Partners IV"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Disney+",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "notting-hill",
@@ -1498,7 +2507,55 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/h2oRH3xY2DJx06EwdXq76tInFTH.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/h2oRH3xY2DJx06EwdXq76tInFTH.jpg",
+    "runtime": 124,
+    "cast": [
+      {
+        "name": "Hugh Grant",
+        "role": "William Thacker"
+      },
+      {
+        "name": "Julia Roberts",
+        "role": "Anna Scott"
+      },
+      {
+        "name": "Rhys Ifans",
+        "role": "Spike"
+      },
+      {
+        "name": "Emma Chambers",
+        "role": "Honey"
+      },
+      {
+        "name": "Hugh Bonneville",
+        "role": "Bernie"
+      },
+      {
+        "name": "Gina McKee",
+        "role": "Bella"
+      }
+    ],
+    "crew": {
+      "writer": "Richard Curtis",
+      "cinematographer": "Michael Coulter",
+      "editor": "Nick Moore",
+      "composer": "Trevor Jones",
+      "producer": "Duncan Kenworthy"
+    },
+    "studios": [
+      "PolyGram Filmed Entertainment",
+      "Working Title Films"
+    ],
+    "country": [
+      "United Kingdom",
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Peacock",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "sleepless-in-seattle",
@@ -1553,7 +2610,49 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/7ME0fJZxjEoSGPP4E4bbYT5zoqt.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/7ME0fJZxjEoSGPP4E4bbYT5zoqt.jpg",
+    "runtime": 105,
+    "cast": [
+      {
+        "name": "Tom Hanks",
+        "role": "Sam Baldwin"
+      },
+      {
+        "name": "Meg Ryan",
+        "role": "Annie Reed"
+      },
+      {
+        "name": "Bill Pullman",
+        "role": "Walter"
+      },
+      {
+        "name": "Ross Malinger",
+        "role": "Jonah Baldwin"
+      },
+      {
+        "name": "Rita Wilson",
+        "role": "Suzy"
+      }
+    ],
+    "crew": {
+      "writer": "Nora Ephron",
+      "cinematographer": "Sven Nykvist",
+      "editor": "Robert Reitano",
+      "composer": "Marc Shaiman",
+      "producer": "Gary Foster"
+    },
+    "studios": [
+      "TriStar Pictures"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "youve-got-mail",
@@ -1608,7 +2707,49 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/wZM9vnatKefMHUNolmGMTr8sZrd.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wZM9vnatKefMHUNolmGMTr8sZrd.jpg",
+    "runtime": 119,
+    "cast": [
+      {
+        "name": "Tom Hanks",
+        "role": "Joe Fox"
+      },
+      {
+        "name": "Meg Ryan",
+        "role": "Kathleen Kelly"
+      },
+      {
+        "name": "Greg Kinnear",
+        "role": "Frank Navasky"
+      },
+      {
+        "name": "Parker Posey",
+        "role": "Patricia Eden"
+      },
+      {
+        "name": "Jean Stapleton",
+        "role": "Birdie Conrad"
+      }
+    ],
+    "crew": {
+      "writer": "Nora Ephron",
+      "cinematographer": "John Lindley",
+      "editor": "Richard Marks",
+      "composer": "George Fenton",
+      "producer": "Nora Ephron"
+    },
+    "studios": [
+      "Warner Bros. Pictures"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Max",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "10-things-i-hate-about-you",
@@ -1663,7 +2804,49 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/yvPbncYhMu9FfTjDhq0N5lgnVkO.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/yvPbncYhMu9FfTjDhq0N5lgnVkO.jpg",
+    "runtime": 97,
+    "cast": [
+      {
+        "name": "Heath Ledger",
+        "role": "Patrick Verona"
+      },
+      {
+        "name": "Julia Stiles",
+        "role": "Kat Stratford"
+      },
+      {
+        "name": "Joseph Gordon-Levitt",
+        "role": "Cameron James"
+      },
+      {
+        "name": "Larisa Oleynik",
+        "role": "Bianca Stratford"
+      },
+      {
+        "name": "Larry Miller",
+        "role": "Walter Stratford"
+      }
+    ],
+    "crew": {
+      "writer": "Karen McCullah Lutz",
+      "cinematographer": "Mark Irwin",
+      "editor": "Lee Percy",
+      "composer": "Richard Gibbs",
+      "producer": "Andrew Lazar"
+    },
+    "studios": [
+      "Touchstone Pictures"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Disney+",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "crazy-stupid-love",
@@ -1719,7 +2902,54 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/vyrCniZsrXZAW08eECKIp1BMLPh.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vyrCniZsrXZAW08eECKIp1BMLPh.jpg",
+    "runtime": 118,
+    "cast": [
+      {
+        "name": "Steve Carell",
+        "role": "Cal Weaver"
+      },
+      {
+        "name": "Ryan Gosling",
+        "role": "Jacob Palmer"
+      },
+      {
+        "name": "Julianne Moore",
+        "role": "Emily Weaver"
+      },
+      {
+        "name": "Emma Stone",
+        "role": "Hannah"
+      },
+      {
+        "name": "Jonah Bobo",
+        "role": "Robbie Weaver"
+      },
+      {
+        "name": "Marisa Tomei",
+        "role": "Kate"
+      }
+    ],
+    "crew": {
+      "writer": "Dan Fogelman",
+      "cinematographer": "Andrew Dunn",
+      "editor": "Jeff Betancourt",
+      "composer": "Christophe Beck",
+      "producer": "Denise Di Novi"
+    },
+    "studios": [
+      "Warner Bros. Pictures",
+      "Carousel Productions"
+    ],
+    "country": [
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "bridget-jones",
@@ -1774,7 +3004,52 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/9rSpxsMhG1FnFtUDdvSAXdtLtb3.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9rSpxsMhG1FnFtUDdvSAXdtLtb3.jpg",
+    "runtime": 97,
+    "cast": [
+      {
+        "name": "Renée Zellweger",
+        "role": "Bridget Jones"
+      },
+      {
+        "name": "Colin Firth",
+        "role": "Mark Darcy"
+      },
+      {
+        "name": "Hugh Grant",
+        "role": "Daniel Cleaver"
+      },
+      {
+        "name": "Gemma Jones",
+        "role": "Bridget's Mother"
+      },
+      {
+        "name": "Jim Broadbent",
+        "role": "Bridget's Father"
+      }
+    ],
+    "crew": {
+      "writer": "Helen Fielding",
+      "cinematographer": "Stuart Dryburgh",
+      "editor": "Martin Walsh",
+      "composer": "Patrick Doyle",
+      "producer": "Tim Bevan"
+    },
+    "studios": [
+      "Working Title Films",
+      "StudioCanal"
+    ],
+    "country": [
+      "United Kingdom",
+      "France",
+      "United States"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Peacock",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "my-sassy-girl",
@@ -1833,7 +3108,40 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/13uKAt4M87HQi1lMZAwBmsNZRGg.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/13uKAt4M87HQi1lMZAwBmsNZRGg.jpg",
+    "runtime": 137,
+    "cast": [
+      {
+        "name": "Cha Tae-hyun",
+        "role": "Kyun-woo"
+      },
+      {
+        "name": "Jun Ji-hyun",
+        "role": "The Girl"
+      },
+      {
+        "name": "Kim In-moon",
+        "role": "Kyun-woo's uncle"
+      },
+      {
+        "name": "Song Ok-sook",
+        "role": "Kyun-woo's mother"
+      }
+    ],
+    "crew": {
+      "writer": "Kwak Jae-yong",
+      "cinematographer": "Kim Sung-bok",
+      "editor": "Park Gok-ji",
+      "composer": "Kim Hyung-suk",
+      "producer": "Shin Chul"
+    },
+    "studios": [
+      "Shin Cine Communications"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "a-moment-to-remember",
@@ -1891,7 +3199,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/uRkIlvBtvwOWBBY3GtpCJGJsGug.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uRkIlvBtvwOWBBY3GtpCJGJsGug.jpg",
+    "runtime": 117,
+    "cast": [
+      {
+        "name": "Jung Woo-sung",
+        "role": "Choi Cheol-su"
+      },
+      {
+        "name": "Son Ye-jin",
+        "role": "Kim Su-jin"
+      },
+      {
+        "name": "Jung Chan",
+        "role": "Kim Young-min"
+      },
+      {
+        "name": "Yeom Jeong-a",
+        "role": "Oh Hye-jin"
+      }
+    ],
+    "crew": {
+      "writer": "Lee Jang-hyun",
+      "cinematographer": "Kim Byung-il",
+      "composer": "Kim Hyung-suk",
+      "producer": "Oh Jung-wan"
+    },
+    "studios": [
+      "Sidus Pictures"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "the-classic",
@@ -1949,7 +3289,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/aUskYggZkaoU2BhvIaRF1QehNdj.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/aUskYggZkaoU2BhvIaRF1QehNdj.jpg",
+    "runtime": 129,
+    "cast": [
+      {
+        "name": "Son Ye-jin",
+        "role": "Ji-hye / Joo-hee"
+      },
+      {
+        "name": "Jo In-sung",
+        "role": "Sang-min"
+      },
+      {
+        "name": "Cho Seung-woo",
+        "role": "Joon-ha"
+      },
+      {
+        "name": "Lee Ki-woo",
+        "role": "Tae-su"
+      }
+    ],
+    "crew": {
+      "writer": "Kwak Jae-yong",
+      "cinematographer": "Kim Sung-bok",
+      "composer": "Kim Hyung-suk",
+      "producer": "Shin Chul"
+    },
+    "studios": [
+      "Shin Cine Communications"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "il-mare",
@@ -2008,7 +3380,40 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/vd3jQVFeFo8pFlhKlZdHWyqmB4K.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/vd3jQVFeFo8pFlhKlZdHWyqmB4K.jpg",
+    "runtime": 96,
+    "cast": [
+      {
+        "name": "Lee Jung-jae",
+        "role": "Han Sung-hyun"
+      },
+      {
+        "name": "Jun Ji-hyun",
+        "role": "Kim Eun-ju"
+      },
+      {
+        "name": "Mun Gyu-dong",
+        "role": "Han Ji-su"
+      },
+      {
+        "name": "Jung Gyu-su",
+        "role": "Han Ji-su"
+      }
+    ],
+    "crew": {
+      "writer": "Yeo Ji-na",
+      "cinematographer": "Ryu Seong-hee",
+      "composer": "Kim Hyung-suk",
+      "producer": "Jung Hoon-tak"
+    },
+    "studios": [
+      "Dongseo Video",
+      "Samsung Entertainment Group"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "architecture-101",
@@ -2066,7 +3471,44 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/mhYkTN7wcb53nzEerIt0RSojLCw.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/mhYkTN7wcb53nzEerIt0RSojLCw.jpg",
+    "runtime": 118,
+    "cast": [
+      {
+        "name": "Eom Tae-woong",
+        "role": "Seung-min (adult)"
+      },
+      {
+        "name": "Uhm Jung-hwa",
+        "role": "Yang Seo-yeon (adult)"
+      },
+      {
+        "name": "Ellin",
+        "role": "Yang Seo-yeon (young)"
+      },
+      {
+        "name": "Um Tae-goo",
+        "role": "Seung-min (young)"
+      },
+      {
+        "name": "Jo Jung-suk",
+        "role": "납도"
+      }
+    ],
+    "crew": {
+      "writer": "Eom Tae-hwa",
+      "cinematographer": "Kim Woo-hyung",
+      "editor": "Nam Na-young",
+      "composer": "Lee Byung-hoon",
+      "producer": "Oh Gi-min"
+    },
+    "studios": [
+      "Lotte Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "the-beauty-inside",
@@ -2125,7 +3567,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/iNNMyaPB1NI7L96YPxPu7UCcFXG.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/iNNMyaPB1NI7L96YPxPu7UCcFXG.jpg",
+    "runtime": 127,
+    "cast": [
+      {
+        "name": "Han Hyo-joo",
+        "role": "Yi-soo"
+      },
+      {
+        "name": "Yoo Yeon-seok",
+        "role": "Woo-jin"
+      },
+      {
+        "name": "Park Seo-joon",
+        "role": "Woo-jin's friend"
+      },
+      {
+        "name": "Lee Dong-hwi",
+        "role": "Sang-baek"
+      }
+    ],
+    "crew": {
+      "writer": "Baek Jong-yeol",
+      "cinematographer": "Kim Tae-soo",
+      "composer": "Mowg",
+      "producer": "Jeon Dong-hyeon"
+    },
+    "studios": [
+      "Lewis Pictures"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "more-than-blue",
@@ -2183,7 +3657,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/g0a62Nui7spwCRGVP8SSJQpD2jQ.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/g0a62Nui7spwCRGVP8SSJQpD2jQ.jpg",
+    "runtime": 111,
+    "cast": [
+      {
+        "name": "Kwon Sang-woo",
+        "role": "K"
+      },
+      {
+        "name": "Lee Bo-young",
+        "role": "Cream"
+      },
+      {
+        "name": "Kim Yu-mi",
+        "role": "Song Hye-won"
+      },
+      {
+        "name": "Lee Tae-sung",
+        "role": "Jung Won-jae"
+      }
+    ],
+    "crew": {
+      "writer": "Kim Yong-hwa",
+      "cinematographer": "Kim Tae-kyung",
+      "composer": "Lee Byung-hoon",
+      "producer": "Kim Yong-hwa"
+    },
+    "studios": [
+      "CJ Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "tune-in-for-love",
@@ -2241,7 +3747,44 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/5sSCPzLhX9Ho7Llpj5N3ECjqYai.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/5sSCPzLhX9Ho7Llpj5N3ECjqYai.jpg",
+    "runtime": 122,
+    "cast": [
+      {
+        "name": "Kim Go-eun",
+        "role": "Mi-soo"
+      },
+      {
+        "name": "Jung Hae-in",
+        "role": "Hyun-woo"
+      },
+      {
+        "name": "Ahn Bo-hyun",
+        "role": "Ji-su"
+      },
+      {
+        "name": "Kim Sung-oh",
+        "role": "Mi-soo's father"
+      }
+    ],
+    "crew": {
+      "writer": "Jung Ji-woo",
+      "cinematographer": "Lee Tae-yoon",
+      "composer": "Mowg",
+      "producer": "Kim Hyun-soo"
+    },
+    "studios": [
+      "Next Entertainment World"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "be-with-you",
@@ -2300,7 +3843,44 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/dw9KDRImNzj3jWYSkTte7wvzamO.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/dw9KDRImNzj3jWYSkTte7wvzamO.jpg",
+    "runtime": 130,
+    "cast": [
+      {
+        "name": "So Ji-sub",
+        "role": "Woo-jin"
+      },
+      {
+        "name": "Son Ye-jin",
+        "role": "Soo-ah"
+      },
+      {
+        "name": "Kim Ji-hwan",
+        "role": "Ji-ho"
+      },
+      {
+        "name": "Oh Eui-shik",
+        "role": "Duk-soo"
+      }
+    ],
+    "crew": {
+      "writer": "Im Soon-rye",
+      "cinematographer": "Park Hyun-cheol",
+      "composer": "Kim Hyung-suk",
+      "producer": "Lee Hwan-kyung"
+    },
+    "studios": [
+      "Lotte Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "on-your-wedding-day",
@@ -2359,7 +3939,40 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/Zn02vzXRrHv0nyC8pChFFxX5F4.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/Zn02vzXRrHv0nyC8pChFFxX5F4.jpg",
+    "runtime": 110,
+    "cast": [
+      {
+        "name": "Park Bo-young",
+        "role": "Seung-hee"
+      },
+      {
+        "name": "Kim Young-kwang",
+        "role": "Hoon"
+      },
+      {
+        "name": "Jeon Hye-bin",
+        "role": "Na-yeon"
+      },
+      {
+        "name": "Lee Yi-kyung",
+        "role": "Sung-jae"
+      }
+    ],
+    "crew": {
+      "writer": "Lee Seok-geun",
+      "cinematographer": "Park Hyun-cheol",
+      "composer": "Mowg",
+      "producer": "Lee Tae-hun"
+    },
+    "studios": [
+      "Lotte Entertainment",
+      "Merry Christmas"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "a-werewolf-boy",
@@ -2418,7 +4031,45 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/8wKDBmmSoLRMtf42dhu7uUDKS1c.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8wKDBmmSoLRMtf42dhu7uUDKS1c.jpg",
+    "runtime": 126,
+    "cast": [
+      {
+        "name": "Song Joong-ki",
+        "role": "Cheol-su (the werewolf boy)"
+      },
+      {
+        "name": "Park Bo-young",
+        "role": "Soon-yi"
+      },
+      {
+        "name": "Yoo Yeon-seok",
+        "role": "Ji-tae"
+      },
+      {
+        "name": "Lee Young-ran",
+        "role": "Soon-yi's mother"
+      }
+    ],
+    "crew": {
+      "writer": "Jo Sung-hee",
+      "cinematographer": "Lee Tae-yoon",
+      "editor": "Kim Jae-bum",
+      "composer": "Lee Byung-hoon",
+      "producer": "Park Kee-hyun"
+    },
+    "studios": [
+      "CJ Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "miss-granny",
@@ -2477,7 +4128,44 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/wpRDpG37F1EKCqsCO0iwyfIxfQ.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wpRDpG37F1EKCqsCO0iwyfIxfQ.jpg",
+    "runtime": 124,
+    "cast": [
+      {
+        "name": "Shim Eun-kyung",
+        "role": "Oh Doo-ri / 20-year-old Oh Mal-soon"
+      },
+      {
+        "name": "Na Moon-hee",
+        "role": "Oh Mal-soon (elderly)"
+      },
+      {
+        "name": "Park In-hwan",
+        "role": "Park Hyun-soo"
+      },
+      {
+        "name": "Son Ho-jun",
+        "role": "Park Il-chul"
+      },
+      {
+        "name": "Lee Jin-wook",
+        "role": "Han Seung-woo"
+      }
+    ],
+    "crew": {
+      "writer": "Hwang Dong-hyuk",
+      "cinematographer": "Park Jung-hun",
+      "editor": "Nam Na-young",
+      "composer": "Lee Byung-hoon",
+      "producer": "Kim Sung-hwan"
+    },
+    "studios": [
+      "CJ Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "200-pounds-beauty",
@@ -2536,7 +4224,44 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/j9SW48pEJpbBJoeLN45QdmN2ZNV.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/j9SW48pEJpbBJoeLN45QdmN2ZNV.jpg",
+    "runtime": 121,
+    "cast": [
+      {
+        "name": "Kim Ah-joong",
+        "role": "Han Na / Jenny"
+      },
+      {
+        "name": "Joo Jin-mo",
+        "role": "Sang-jun"
+      },
+      {
+        "name": "Kim Hyun-sook",
+        "role": "Amy"
+      },
+      {
+        "name": "Park Yong-woo",
+        "role": "Soo-il"
+      }
+    ],
+    "crew": {
+      "writer": "Kim Yong-hwa",
+      "cinematographer": "Lee Tae-yoon",
+      "composer": "Lee Byung-hoon",
+      "producer": "Kim Yong-hwa"
+    },
+    "studios": [
+      "CJ Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "windstruck",
@@ -2594,7 +4319,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/fE3DxK3zjWZwhdNpyPY0guCTTgm.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/fE3DxK3zjWZwhdNpyPY0guCTTgm.jpg",
+    "runtime": 129,
+    "cast": [
+      {
+        "name": "Jun Ji-hyun",
+        "role": "Yun Myung-woo"
+      },
+      {
+        "name": "Jang Hyuk",
+        "role": "Gang Ha-na"
+      },
+      {
+        "name": "Ryu Seung-ryong",
+        "role": "Jang-goon"
+      },
+      {
+        "name": "Kim Sang-ho",
+        "role": "Dong-kwan"
+      }
+    ],
+    "crew": {
+      "writer": "Kwak Jae-yong",
+      "cinematographer": "Kim Sung-bok",
+      "composer": "Kim Hyung-suk",
+      "producer": "Shin Chul"
+    },
+    "studios": [
+      "Shin Cine Communications"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "oasis",
@@ -2652,7 +4409,45 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/zUnF9O3Wy8XVtz9GXgouA4k8Gu2.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zUnF9O3Wy8XVtz9GXgouA4k8Gu2.jpg",
+    "runtime": 132,
+    "cast": [
+      {
+        "name": "Sol Kyung-gu",
+        "role": "Hong Jong-du"
+      },
+      {
+        "name": "Moon So-ri",
+        "role": "Han Gong-ju"
+      },
+      {
+        "name": "Ahn Nae-sang",
+        "role": "Hong Jong-il"
+      },
+      {
+        "name": "Ryoo Seung-wan",
+        "role": "Hong Jong-sae"
+      }
+    ],
+    "crew": {
+      "writer": "Lee Chang-dong",
+      "cinematographer": "Choi Young-taek",
+      "editor": "Kim Hyun",
+      "composer": "Lee Jae-jin",
+      "producer": "Myung Kay-nam"
+    },
+    "studios": [
+      "UniKorea Pictures"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "spellbound",
@@ -2711,7 +4506,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/25sOU3sPkxPI04oDk8tsW17OEtU.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/25sOU3sPkxPI04oDk8tsW17OEtU.jpg",
+    "runtime": 113,
+    "cast": [
+      {
+        "name": "Son Hyun-joo",
+        "role": "Jo Hyun"
+      },
+      {
+        "name": "Lee Min-jung",
+        "role": "Lee Na"
+      },
+      {
+        "name": "Lee El",
+        "role": "Soo-ae"
+      },
+      {
+        "name": "Kim Hyun-sook",
+        "role": "Seo Yang-sook"
+      }
+    ],
+    "crew": {
+      "writer": "Hwang In-ho",
+      "cinematographer": "Lee Tae-yoon",
+      "composer": "Mowg",
+      "producer": "Cha Seung-jae"
+    },
+    "studios": [
+      "Sidus FNH"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "always",
@@ -2769,7 +4596,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/3GkiDyH2Mm8F8T4jIRcohSNIJNW.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3GkiDyH2Mm8F8T4jIRcohSNIJNW.jpg",
+    "runtime": 121,
+    "cast": [
+      {
+        "name": "So Ji-sub",
+        "role": "Chul-min"
+      },
+      {
+        "name": "Han Hyo-joo",
+        "role": "Jung-hwa"
+      },
+      {
+        "name": "Kim Min-jun",
+        "role": "Gyeong-pil"
+      },
+      {
+        "name": "Lee Jae-yong",
+        "role": "Manager Jin"
+      }
+    ],
+    "crew": {
+      "writer": "Song Il-gon",
+      "cinematographer": "Choi Young-hwan",
+      "composer": "Lee Byung-hoon",
+      "producer": "Lee Jae-sun"
+    },
+    "studios": [
+      "Sidus FNH"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "cyrano-agency",
@@ -2827,7 +4686,43 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/zL81haaTPijExkTH8S4nWrZCiBM.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/zL81haaTPijExkTH8S4nWrZCiBM.jpg",
+    "runtime": 114,
+    "cast": [
+      {
+        "name": "Uhm Tae-woong",
+        "role": "Byung-hoon"
+      },
+      {
+        "name": "Lim Soo-jung",
+        "role": "Hye-ri"
+      },
+      {
+        "name": "Park Shin-hye",
+        "role": "Se-kyung"
+      },
+      {
+        "name": "Lee Min-jung",
+        "role": "Mi-in"
+      },
+      {
+        "name": "Choi Daniel",
+        "role": "Gwang-jo"
+      }
+    ],
+    "crew": {
+      "writer": "Kim Hyun-seok",
+      "cinematographer": "Kim Woo-hyung",
+      "composer": "Lee Byung-hoon",
+      "producer": "Oh Gi-min"
+    },
+    "studios": [
+      "Lotte Entertainment"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "love-fiction",
@@ -2886,7 +4781,39 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/a8kIRyP2gqh0NtCTgesqDAwT1VZ.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/a8kIRyP2gqh0NtCTgesqDAwT1VZ.jpg",
+    "runtime": 123,
+    "cast": [
+      {
+        "name": "Ha Jung-woo",
+        "role": "Joo-wol"
+      },
+      {
+        "name": "Gong Hyo-jin",
+        "role": "Hee-jin"
+      },
+      {
+        "name": "Jung Jae-young",
+        "role": "Ki-bum"
+      },
+      {
+        "name": "Song Young-chang",
+        "role": "Jong-sik"
+      }
+    ],
+    "crew": {
+      "writer": "Jeon Gye-soo",
+      "cinematographer": "Choi Young-hwan",
+      "composer": "Mowg",
+      "producer": "Lee Joon-dong"
+    },
+    "studios": [
+      "Showbox"
+    ],
+    "country": [
+      "South Korea"
+    ],
+    "streamingOn": []
   },
   {
     "slug": "raise-the-red-lantern",
@@ -2940,7 +4867,59 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/9UCHfC9tYojD4mMVBm0boyzYEQq.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9UCHfC9tYojD4mMVBm0boyzYEQq.jpg",
+    "runtime": 125,
+    "cast": [
+      {
+        "name": "Gong Li",
+        "role": "Songlian"
+      },
+      {
+        "name": "Ma Jingwu",
+        "role": "Master Chen Zuoqian"
+      },
+      {
+        "name": "He Caifei",
+        "role": "Yan'er, Third Mistress"
+      },
+      {
+        "name": "Cao Cuifeng",
+        "role": "Yan'er"
+      },
+      {
+        "name": "Jin Shuyuan",
+        "role": "First Mistress"
+      },
+      {
+        "name": "Kong Lin",
+        "role": "Yan'er's maid"
+      }
+    ],
+    "crew": {
+      "writer": "Ni Zhen",
+      "cinematographer": "Zhao Fei",
+      "editor": "Du Yuan",
+      "composer": "Naoki Tachikawa",
+      "producer": "Chiu Fu-sheng"
+    },
+    "studios": [
+      "ERA International",
+      "China Film Co-Production Corporation"
+    ],
+    "country": [
+      "China",
+      "Hong Kong"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Criterion Channel",
+        "type": "subscription"
+      },
+      {
+        "platform": "Mubi",
+        "type": "subscription"
+      }
+    ]
   },
   {
     "slug": "all-about-my-wife",
