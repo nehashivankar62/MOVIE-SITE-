@@ -66,7 +66,60 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/tlm8UkiQsitc8rSuIAscQDCnP8d.jpg",
+    "runtime": 136,
+    "cast": [
+      {
+        "name": "Keanu Reeves",
+        "role": "Neo"
+      },
+      {
+        "name": "Laurence Fishburne",
+        "role": "Morpheus"
+      },
+      {
+        "name": "Carrie-Anne Moss",
+        "role": "Trinity"
+      },
+      {
+        "name": "Hugo Weaving",
+        "role": "Agent Smith"
+      },
+      {
+        "name": "Joe Pantoliano",
+        "role": "Cypher"
+      },
+      {
+        "name": "Gloria Foster",
+        "role": "The Oracle"
+      }
+    ],
+    "crew": {
+      "writer": "The Wachowskis",
+      "cinematographer": "Bill Pope",
+      "editor": "Zach Staenberg",
+      "composer": "Don Davis",
+      "producer": "Joel Silver"
+    },
+    "studios": [
+      "Warner Bros.",
+      "Village Roadshow Pictures",
+      "Groucho II Film Partnership"
+    ],
+    "country": [
+      "USA",
+      "Australia"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Max",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "parasite",
@@ -17969,7 +18022,62 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/sw7mordbZxgITU877yTpZCud90M.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/sw7mordbZxgITU877yTpZCud90M.jpg",
+    "runtime": 146,
+    "cast": [
+      {
+        "name": "Ray Liotta",
+        "role": "Henry Hill"
+      },
+      {
+        "name": "Robert De Niro",
+        "role": "Jimmy Conway"
+      },
+      {
+        "name": "Joe Pesci",
+        "role": "Tommy DeVito"
+      },
+      {
+        "name": "Lorraine Bracco",
+        "role": "Karen Hill"
+      },
+      {
+        "name": "Paul Sorvino",
+        "role": "Paul Cicero"
+      },
+      {
+        "name": "Frank Sivero",
+        "role": "Frankie Carbone"
+      }
+    ],
+    "crew": {
+      "writer": "Nicholas Pileggi & Martin Scorsese",
+      "cinematographer": "Michael Ballhaus",
+      "editor": "Thelma Schoonmaker",
+      "composer": "Various Artists (curated soundtrack)",
+      "producer": "Irwin Winkler"
+    },
+    "studios": [
+      "Warner Bros.",
+      "Irwin Winkler Productions"
+    ],
+    "country": [
+      "USA"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Max",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "forrest-gump",
@@ -18038,7 +18146,58 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/3h1JZGDhZ8nzxdgvkxha0qBqi05.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/3h1JZGDhZ8nzxdgvkxha0qBqi05.jpg",
+    "runtime": 142,
+    "cast": [
+      {
+        "name": "Tom Hanks",
+        "role": "Forrest Gump"
+      },
+      {
+        "name": "Robin Wright",
+        "role": "Jenny Curran"
+      },
+      {
+        "name": "Gary Sinise",
+        "role": "Lieutenant Dan"
+      },
+      {
+        "name": "Mykelti Williamson",
+        "role": "Bubba Blue"
+      },
+      {
+        "name": "Sally Field",
+        "role": "Mrs. Gump"
+      },
+      {
+        "name": "Haley Joel Osment",
+        "role": "Forrest Jr."
+      }
+    ],
+    "crew": {
+      "writer": "Eric Roth",
+      "cinematographer": "Don Burgess",
+      "editor": "Arthur Schmidt",
+      "composer": "Alan Silvestri",
+      "producer": "Wendy Finerman, Steve Tisch, Steve Starkey"
+    },
+    "studios": [
+      "Paramount Pictures",
+      "The Steve Tisch Company"
+    ],
+    "country": [
+      "USA"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Paramount+",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "saving-private-ryan",
@@ -18107,7 +18266,60 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/oFo0AXbpKMhC2cFRR6B1g3HnSuY.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/oFo0AXbpKMhC2cFRR6B1g3HnSuY.jpg",
+    "runtime": 169,
+    "cast": [
+      {
+        "name": "Tom Hanks",
+        "role": "Captain Miller"
+      },
+      {
+        "name": "Tom Sizemore",
+        "role": "Sergeant Horvath"
+      },
+      {
+        "name": "Matt Damon",
+        "role": "Private Ryan"
+      },
+      {
+        "name": "Edward Burns",
+        "role": "Private Reiben"
+      },
+      {
+        "name": "Barry Pepper",
+        "role": "Private Jackson"
+      },
+      {
+        "name": "Vin Diesel",
+        "role": "Private Caparzo"
+      }
+    ],
+    "crew": {
+      "writer": "Robert Rodat",
+      "cinematographer": "Janusz Kamiński",
+      "editor": "Michael Kahn",
+      "composer": "John Williams",
+      "producer": "Steven Spielberg, Ian Bryce, Mark Gordon, Gary Levinsohn"
+    },
+    "studios": [
+      "DreamWorks Pictures",
+      "Amblin Entertainment",
+      "Paramount Pictures"
+    ],
+    "country": [
+      "USA",
+      "UK"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Paramount+",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "gladiator",
@@ -18176,7 +18388,60 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/wXF4jmfEQxEEE1d7j9M9GK4LQRa.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/wXF4jmfEQxEEE1d7j9M9GK4LQRa.jpg",
+    "runtime": 155,
+    "cast": [
+      {
+        "name": "Russell Crowe",
+        "role": "Maximus"
+      },
+      {
+        "name": "Joaquin Phoenix",
+        "role": "Commodus"
+      },
+      {
+        "name": "Connie Nielsen",
+        "role": "Lucilla"
+      },
+      {
+        "name": "Oliver Reed",
+        "role": "Proximo"
+      },
+      {
+        "name": "Richard Harris",
+        "role": "Marcus Aurelius"
+      },
+      {
+        "name": "Derek Jacobi",
+        "role": "Senator Gracchus"
+      }
+    ],
+    "crew": {
+      "writer": "David Franzoni, John Logan, William Nicholson",
+      "cinematographer": "John Mathieson",
+      "editor": "Pietro Scalia",
+      "composer": "Hans Zimmer & Lisa Gerrard",
+      "producer": "Douglas Wick, David Franzoni, Branko Lustig"
+    },
+    "studios": [
+      "DreamWorks Pictures",
+      "Universal Pictures",
+      "Scott Free Productions"
+    ],
+    "country": [
+      "USA",
+      "UK"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Paramount+",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Apple TV+",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "the-terminator",
@@ -18245,7 +18510,59 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/6hOXeqJLHcO0Kujlk9cHjlMf3VM.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/6hOXeqJLHcO0Kujlk9cHjlMf3VM.jpg",
+    "runtime": 107,
+    "cast": [
+      {
+        "name": "Arnold Schwarzenegger",
+        "role": "The Terminator"
+      },
+      {
+        "name": "Linda Hamilton",
+        "role": "Sarah Connor"
+      },
+      {
+        "name": "Michael Biehn",
+        "role": "Kyle Reese"
+      },
+      {
+        "name": "Paul Winfield",
+        "role": "Lt. Traxler"
+      },
+      {
+        "name": "Lance Henriksen",
+        "role": "Detective Vukovich"
+      },
+      {
+        "name": "Bill Paxton",
+        "role": "Punk"
+      }
+    ],
+    "crew": {
+      "writer": "James Cameron & Gale Anne Hurd",
+      "cinematographer": "Adam Greenberg",
+      "editor": "Mark Goldblatt",
+      "composer": "Brad Fiedel",
+      "producer": "Gale Anne Hurd"
+    },
+    "studios": [
+      "Orion Pictures",
+      "Hemdale Film Corporation",
+      "Pacific Western Productions"
+    ],
+    "country": [
+      "USA"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Netflix",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "alien",
@@ -18314,7 +18631,63 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/AmR3JfT938pimoJn8SFPbkdBsLJ.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/AmR3JfT938pimoJn8SFPbkdBsLJ.jpg",
+    "runtime": 117,
+    "cast": [
+      {
+        "name": "Sigourney Weaver",
+        "role": "Ellen Ripley"
+      },
+      {
+        "name": "Tom Skerritt",
+        "role": "Captain Dallas"
+      },
+      {
+        "name": "John Hurt",
+        "role": "Executive Officer Kane"
+      },
+      {
+        "name": "Ian Holm",
+        "role": "Science Officer Ash"
+      },
+      {
+        "name": "Harry Dean Stanton",
+        "role": "Brett"
+      },
+      {
+        "name": "Yaphet Kotto",
+        "role": "Chief Engineer Parker"
+      }
+    ],
+    "crew": {
+      "writer": "Dan O'Bannon",
+      "cinematographer": "Derek Vanlint",
+      "editor": "Terry Rawlings",
+      "composer": "Jerry Goldsmith",
+      "producer": "Gordon Carroll, David Giler, Walter Hill"
+    },
+    "studios": [
+      "20th Century Fox",
+      "Brandywine Productions"
+    ],
+    "country": [
+      "USA",
+      "UK"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Hulu",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Disney+",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "et-the-extra-terrestrial",
@@ -18383,7 +18756,58 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/8q94A8pM2dBbPGILNe9oiNNVoQZ.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/8q94A8pM2dBbPGILNe9oiNNVoQZ.jpg",
+    "runtime": 115,
+    "cast": [
+      {
+        "name": "Henry Thomas",
+        "role": "Elliott"
+      },
+      {
+        "name": "Drew Barrymore",
+        "role": "Gertie"
+      },
+      {
+        "name": "Robert MacNaughton",
+        "role": "Michael"
+      },
+      {
+        "name": "Dee Wallace",
+        "role": "Mary"
+      },
+      {
+        "name": "Peter Coyote",
+        "role": "Keys"
+      },
+      {
+        "name": "Pat Welsh",
+        "role": "E.T. (voice)"
+      }
+    ],
+    "crew": {
+      "writer": "Melissa Mathison",
+      "cinematographer": "Allen Daviau",
+      "editor": "Carol Littleton",
+      "composer": "John Williams",
+      "producer": "Steven Spielberg, Kathleen Kennedy"
+    },
+    "studios": [
+      "Universal Pictures",
+      "Amblin Entertainment"
+    ],
+    "country": [
+      "USA"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Peacock",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "jurassic-park",
@@ -18452,7 +18876,58 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/9bbgVmCyKKnNaJ2fNe1gqJKRaYa.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/9bbgVmCyKKnNaJ2fNe1gqJKRaYa.jpg",
+    "runtime": 127,
+    "cast": [
+      {
+        "name": "Sam Neill",
+        "role": "Dr. Alan Grant"
+      },
+      {
+        "name": "Laura Dern",
+        "role": "Dr. Ellie Sattler"
+      },
+      {
+        "name": "Jeff Goldblum",
+        "role": "Dr. Ian Malcolm"
+      },
+      {
+        "name": "Richard Attenborough",
+        "role": "John Hammond"
+      },
+      {
+        "name": "Samuel L. Jackson",
+        "role": "Ray Arnold"
+      },
+      {
+        "name": "Wayne Knight",
+        "role": "Dennis Nedry"
+      }
+    ],
+    "crew": {
+      "writer": "Michael Crichton & David Koepp",
+      "cinematographer": "Dean Cundey",
+      "editor": "Michael Kahn",
+      "composer": "John Williams",
+      "producer": "Kathleen Kennedy, Gerald R. Molen"
+    },
+    "studios": [
+      "Universal Pictures",
+      "Amblin Entertainment"
+    ],
+    "country": [
+      "USA"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Peacock",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "back-to-the-future",
@@ -18521,7 +18996,58 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/uMNaA4gLal97xJpJpQkYoIDp4jU.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/uMNaA4gLal97xJpJpQkYoIDp4jU.jpg",
+    "runtime": 116,
+    "cast": [
+      {
+        "name": "Michael J. Fox",
+        "role": "Marty McFly"
+      },
+      {
+        "name": "Christopher Lloyd",
+        "role": "Dr. Emmett Brown"
+      },
+      {
+        "name": "Crispin Glover",
+        "role": "George McFly"
+      },
+      {
+        "name": "Lea Thompson",
+        "role": "Lorraine Baines"
+      },
+      {
+        "name": "Thomas F. Wilson",
+        "role": "Biff Tannen"
+      },
+      {
+        "name": "Claudia Wells",
+        "role": "Jennifer Parker"
+      }
+    ],
+    "crew": {
+      "writer": "Robert Zemeckis & Bob Gale",
+      "cinematographer": "Dean Cundey",
+      "editor": "Arthur Schmidt & Harry Keramidas",
+      "composer": "Alan Silvestri",
+      "producer": "Bob Gale, Neil Canton"
+    },
+    "studios": [
+      "Universal Pictures",
+      "Amblin Entertainment"
+    ],
+    "country": [
+      "USA"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Peacock",
+        "type": "Subscription"
+      },
+      {
+        "platform": "Prime Video",
+        "type": "Rent/Buy"
+      }
+    ]
   },
   {
     "slug": "the-lion-king",
@@ -18590,6 +19116,52 @@
         ]
       }
     ],
-    "backdrop": "https://image.tmdb.org/t/p/w1280/1TUg5pO1VZ4B0Q1amk3OlXvlpXV.jpg"
+    "backdrop": "https://image.tmdb.org/t/p/w1280/1TUg5pO1VZ4B0Q1amk3OlXvlpXV.jpg",
+    "runtime": 88,
+    "cast": [
+      {
+        "name": "Matthew Broderick",
+        "role": "Simba (adult)"
+      },
+      {
+        "name": "Jeremy Irons",
+        "role": "Scar"
+      },
+      {
+        "name": "James Earl Jones",
+        "role": "Mufasa"
+      },
+      {
+        "name": "Nathan Lane",
+        "role": "Timon"
+      },
+      {
+        "name": "Ernie Sabella",
+        "role": "Pumbaa"
+      },
+      {
+        "name": "Moira Kelly",
+        "role": "Nala (adult)"
+      }
+    ],
+    "crew": {
+      "writer": "Irene Mecchi, Jonathan Roberts, Linda Woolverton",
+      "editor": "Ivan Bilancio",
+      "composer": "Hans Zimmer",
+      "producer": "Don Hahn"
+    },
+    "studios": [
+      "Walt Disney Pictures",
+      "Walt Disney Animation Studios"
+    ],
+    "country": [
+      "USA"
+    ],
+    "streamingOn": [
+      {
+        "platform": "Disney+",
+        "type": "Subscription"
+      }
+    ]
   }
 ]

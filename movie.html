@@ -173,12 +173,42 @@
         .page-404 p { font-size: 0.7rem; letter-spacing: 0.3rem; text-transform: uppercase; opacity: 0.5; }
         .page-404 a { color: var(--c-amber); font-size: 0.7rem; letter-spacing: 0.2rem; text-transform: uppercase; }
 
+        /* ── FILM DETAILS: CAST + CREW ──────────────────── */
+        .film-details-block { margin: 4rem 0; }
+        .film-details-label { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; text-transform: uppercase; letter-spacing: 0.45rem; color: var(--c-amber); opacity: 0.5; margin-bottom: 1.4rem; display: block; }
+        .runtime-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.22rem; opacity: 0.55; text-transform: uppercase; margin-left: 1.5rem; }
+
+        .cast-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem 2rem; margin-bottom: 4rem; }
+        .cast-item { border-left: 2px solid var(--c-dim); padding-left: 0.85rem; }
+        .cast-name { font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
+        .cast-role { font-family: 'JetBrains Mono', monospace; font-size: 0.56rem; opacity: 0.42; margin-top: 0.2rem; letter-spacing: 0.06rem; text-transform: uppercase; }
+
+        .crew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; margin-bottom: 3rem; }
+        .crew-row { display: flex; flex-direction: column; gap: 0.2rem; }
+        .crew-label { font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; text-transform: uppercase; letter-spacing: 0.3rem; opacity: 0.38; }
+        .crew-value { font-size: 0.88rem; opacity: 0.82; line-height: 1.4; }
+
+        .studios-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 3rem; }
+        .studio-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.1rem; border: 1px solid var(--c-dim); padding: 0.28rem 0.65rem; opacity: 0.65; }
+
+        /* ── WHERE TO WATCH ──────────────────────────────── */
+        .where-to-watch { border-top: 1px solid var(--c-dim); padding-top: 3rem; margin-top: 6rem; }
+        .platform-list { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
+        .platform-badge { display: flex; align-items: center; gap: 0.7rem; padding: 0.65rem 1.1rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); transition: background 0.2s, border-color 0.2s; cursor: default; }
+        .platform-badge:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.22); }
+        .platform-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .platform-name { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1rem; font-weight: 700; }
+        .platform-type { font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1rem; text-transform: uppercase; opacity: 0.4; border-left: 1px solid rgba(255,255,255,0.15); padding-left: 0.7rem; }
+        .watch-note { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; opacity: 0.28; margin-top: 1rem; letter-spacing: 0.06rem; }
+
         @media (max-width: 768px) {
             .scroll-words-wrap { width: 40vw; right: 3vw; }
             .hero-poster { height: 50vh; max-width: 55vw; }
             .hero-title-left { left: 3vw; }
             .hero-title-left h1 { font-size: 2rem; }
             h2.section-lead { font-size: 1.8rem; }
+            .crew-grid { grid-template-columns: 1fr; }
+            .cast-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
         }
     </style>
 </head>
@@ -378,15 +408,76 @@
             return `<span style="letter-spacing:0.15rem;color:var(--c-amber)">${stars}</span><span style="opacity:0.5;margin-left:0.6rem">${movie.rating.toFixed(1)}</span>`;
         })() : '';
 
+        const platformColor = {
+            'Netflix': '#E50914', 'Prime Video': '#00A8E0', 'Hulu': '#1CE783',
+            'Disney+': '#113CCF', 'Max': '#7B2FBE', 'Peacock': '#8C8EFF',
+            'Apple TV+': '#a0a0a0', 'Paramount+': '#0064FF', 'Shudder': '#2FE4A2',
+            'Mubi': '#E6002C', 'Tubi': '#FA541C', 'Kanopy': '#F5B942',
+        };
+
+        function crewRow(label, value) {
+            if (!value) return '';
+            return `<div class="crew-row"><div class="crew-label">${escHtml(label)}</div><div class="crew-value">${escHtml(value)}</div></div>`;
+        }
+
+        const castHtml = movie.cast?.length ? `
+            <div class="film-details-block">
+                <span class="film-details-label">Cast</span>
+                <div class="cast-grid">
+                    ${movie.cast.map(c => `<div class="cast-item">
+                        <div class="cast-name">${escHtml(c.name)}</div>
+                        <div class="cast-role">${escHtml(c.role)}</div>
+                    </div>`).join('')}
+                </div>
+            </div>` : '';
+
+        const crewHtml = (movie.crew || movie.studios?.length || movie.country?.length) ? `
+            <div class="film-details-block">
+                <span class="film-details-label">Filmmakers</span>
+                <div class="crew-grid">
+                    ${crewRow('Direction', movie.director)}
+                    ${crewRow('Screenplay', movie.crew?.writer)}
+                    ${crewRow('Cinematography', movie.crew?.cinematographer)}
+                    ${crewRow('Editing', movie.crew?.editor)}
+                    ${crewRow('Music', movie.crew?.composer)}
+                    ${crewRow('Production Design', movie.crew?.productionDesigner)}
+                    ${crewRow('Producers', movie.crew?.producer)}
+                </div>
+                ${movie.studios?.length ? `<span class="film-details-label" style="margin-top:2rem;display:block;">Production</span>
+                <div class="studios-row">${movie.studios.map(s => `<span class="studio-chip">${escHtml(s)}</span>`).join('')}</div>` : ''}
+                ${movie.country?.length ? `<span class="film-details-label" style="margin-top:1rem;display:block;">Country</span>
+                <div class="studios-row">${movie.country.map(c => `<span class="studio-chip">${escHtml(c)}</span>`).join('')}</div>` : ''}
+            </div>` : '';
+
+        const streamingHtml = movie.streamingOn?.length ? `
+            <div class="where-to-watch">
+                <span class="film-details-label">Where to Watch</span>
+                <div class="platform-list">
+                    ${movie.streamingOn.map(s => {
+                        const color = platformColor[s.platform] || 'rgba(255,255,255,0.5)';
+                        return `<div class="platform-badge">
+                            <span class="platform-dot" style="background:${escAttr(color)}"></span>
+                            <span class="platform-name">${escHtml(s.platform)}</span>
+                            <span class="platform-type">${escHtml(s.type)}</span>
+                        </div>`;
+                    }).join('')}
+                </div>
+                <div class="watch-note">Availability varies by region and may change over time.</div>
+            </div>` : '';
+
         document.getElementById('root').innerHTML = `
             <div class="editorial-container">
                 <div class="metadata-strip">
                     <span>${escHtml(movie.director)}</span>
                     <span>${escHtml(String(movie.year))}</span>
                     <span>${escHtml(movie.genres?.join(' · ') || '')}</span>
+                    ${movie.runtime ? `<span class="runtime-chip">${Math.floor(movie.runtime/60)}h ${movie.runtime%60}m</span>` : ''}
                     <span>${ratingStars}</span>
                 </div>
+                ${castHtml}
+                ${crewHtml}
                 <article class="editorial-content">${chaptersHtml}</article>
+                ${streamingHtml}
                 <section class="community-section">
                     <span class="chapter-title">Share Your Thoughts</span>
                     <div class="comment-form" style="margin-top:2rem;max-width:none;margin-left:0;margin-right:0;">
