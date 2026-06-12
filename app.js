@@ -28,7 +28,12 @@ function initComments() {
 
         const meta = document.createElement('div');
         meta.style.cssText = 'font-family:"JetBrains Mono",monospace;font-size:0.6rem;opacity:0.5;text-transform:uppercase;letter-spacing:0.1rem;margin-bottom:0.6rem;display:flex;gap:1.5rem;';
-        meta.innerHTML = `<span>${id}</span><span>${formatDate(date)}</span>`;
+        const idSpan = document.createElement('span');
+        idSpan.textContent = id;
+        const dateSpan = document.createElement('span');
+        dateSpan.textContent = formatDate(date);
+        meta.appendChild(idSpan);
+        meta.appendChild(dateSpan);
 
         const body = document.createElement('p');
         body.textContent = text;

@@ -58,6 +58,8 @@ entrypoint: "index.js"
 build:
     builtin: dockerfile
 serverlessConfig:
+    Env:
+        JWT_SECRET: "set-this-via-boltic-ui-environment-variables"
     PortMap:
         - Name: "http"
           Port: 8080

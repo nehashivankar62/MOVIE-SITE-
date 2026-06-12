@@ -1,4 +1,6 @@
 import express from 'express';
+import helmet from 'helmet';
+import { rateLimit } from 'express-rate-limit';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { readFileSync } from 'fs';
@@ -11,10 +13,25 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 const app = express();
+app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json());
+app.use((req, res, next) => {
+  if (/\.(db|db-shm|db-wal|env|json)$/.test(req.path) && !req.path.startsWith('/api'))
+    return res.status(404).end();
+  next();
+});
 app.use(express.static(__dirname));
 
-const JWT_SECRET = process.env.JWT_SECRET || 'cinearchive-dev-secret';
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many attempts, please try again later' },
+});
+
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('JWT_SECRET env var is required');
 
 // ── Database adapter (PostgreSQL if DATABASE_URL set, else SQLite) ────────────
 
@@ -31,7 +48,7 @@ let db;
 if (USE_PG) {
   const pool = new pg.Pool({
     connectionString: process.env.DATABASE_URL,
-    ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false },
+    ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: true },
     max: 5,
   });
   db = {
@@ -43,12 +60,14 @@ if (USE_PG) {
   console.log('Using PostgreSQL');
 } else {
   const sqlite = new Database(join(__dirname, 'comments.db'));
+  sqlite.pragma('journal_mode = WAL');
+  sqlite.pragma('foreign_keys = ON');
+  sqlite.pragma('busy_timeout = 5000');
   db = {
     all:  (sql, p = []) => Promise.resolve(sqlite.prepare(sql).all(...p)),
     get:  (sql, p = []) => Promise.resolve(sqlite.prepare(sql).get(...p) ?? null),
     run:  (sql, p = []) => Promise.resolve(({ r: sqlite.prepare(sql).run(...p) })).then(({ r }) => ({ changes: r.changes, lastID: r.lastInsertRowid })),
     exec: (sql)         => { sqlite.exec(sql); return Promise.resolve(); },
-    // Expose sqlite instance for transactions
     _sqlite: sqlite,
   };
   console.log('Using SQLite (set DATABASE_URL env var for persistent PostgreSQL storage)');
@@ -96,6 +115,9 @@ const SCHEMA_SQLITE = `
     analytics        INTEGER NOT NULL DEFAULT 1,
     theme            TEXT    NOT NULL DEFAULT 'dark'
   );
+  CREATE INDEX IF NOT EXISTS idx_comments_movie   ON comments(movie);
+  CREATE INDEX IF NOT EXISTS idx_comments_user    ON comments(user_id);
+  CREATE INDEX IF NOT EXISTS idx_saves_user       ON saved_films(user_id);
 `;
 
 const SCHEMA_PG = `
@@ -138,6 +160,9 @@ const SCHEMA_PG = `
     analytics        BOOLEAN NOT NULL DEFAULT TRUE,
     theme            TEXT    NOT NULL DEFAULT 'dark'
   );
+  CREATE INDEX IF NOT EXISTS idx_comments_movie   ON comments(movie);
+  CREATE INDEX IF NOT EXISTS idx_comments_user    ON comments(user_id);
+  CREATE INDEX IF NOT EXISTS idx_saves_user       ON saved_films(user_id);
 `;
 
 await db.exec(USE_PG ? SCHEMA_PG : SCHEMA_SQLITE);
@@ -159,13 +184,19 @@ function optionalAuth(req, res, next) {
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
 
-app.post('/api/auth/register', async (req, res) => {
+app.post('/api/auth/register', authLimiter, async (req, res) => {
   try {
     const { name, email, password } = req.body ?? {};
     if (!name?.trim() || !email?.trim() || !password)
       return res.status(400).json({ ok: false, error: 'name, email and password required' });
+    if (name.trim().length > 100)
+      return res.status(400).json({ ok: false, error: 'Name too long' });
+    if (email.trim().length > 254)
+      return res.status(400).json({ ok: false, error: 'Email too long' });
     if (password.length < 6)
       return res.status(400).json({ ok: false, error: 'Password must be at least 6 characters' });
+    if (password.length > 128)
+      return res.status(400).json({ ok: false, error: 'Password too long' });
     if (await db.get('SELECT id FROM users WHERE email = ?', [email.trim()]))
       return res.status(409).json({ ok: false, error: 'Email already registered' });
 
@@ -180,10 +211,10 @@ app.post('/api/auth/register', async (req, res) => {
 
     const user = { id, name: name.trim(), email: email.trim() };
     res.status(201).json({ ok: true, token: jwt.sign(user, JWT_SECRET, { expiresIn: '30d' }), user });
-  } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
+  } catch (e) { console.error('register error:', e); res.status(500).json({ ok: false, error: 'Internal server error' }); }
 });
 
-app.post('/api/auth/login', async (req, res) => {
+app.post('/api/auth/login', authLimiter, async (req, res) => {
   try {
     const { email, password } = req.body ?? {};
     if (!email || !password)
@@ -195,7 +226,7 @@ app.post('/api/auth/login', async (req, res) => {
 
     const user = { id: row.id, name: row.name, email: row.email };
     res.json({ ok: true, token: jwt.sign(user, JWT_SECRET, { expiresIn: '30d' }), user });
-  } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
+  } catch (e) { console.error('login error:', e); res.status(500).json({ ok: false, error: 'Internal server error' }); }
 });
 
 app.get('/api/auth/me', requireAuth, async (req, res) => {
@@ -212,17 +243,23 @@ app.put('/api/auth/profile', requireAuth, async (req, res) => {
 
     const newName  = name?.trim()  || row.name;
     const newEmail = email?.trim() || row.email;
+    if (newName.length > 100)
+      return res.status(400).json({ ok: false, error: 'Name too long' });
+    if (newEmail.length > 254)
+      return res.status(400).json({ ok: false, error: 'Email too long' });
     if (newEmail !== row.email &&
         await db.get('SELECT id FROM users WHERE email = ? AND id != ?', [newEmail, row.id]))
       return res.status(409).json({ ok: false, error: 'Email already in use' });
 
+    if (password && password.length > 128)
+      return res.status(400).json({ ok: false, error: 'Password too long' });
     const hash = (password?.length >= 6) ? await bcrypt.hash(password, 10) : row.password_hash;
     await db.run('UPDATE users SET name = ?, email = ?, password_hash = ? WHERE id = ?',
       [newName, newEmail, hash, row.id]);
 
     const user = { id: row.id, name: newName, email: newEmail };
     res.json({ ok: true, token: jwt.sign(user, JWT_SECRET, { expiresIn: '30d' }), user });
-  } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
+  } catch (e) { console.error('profile update error:', e); res.status(500).json({ ok: false, error: 'Internal server error' }); }
 });
 
 app.delete('/api/auth/account', requireAuth, async (req, res) => {
@@ -240,24 +277,26 @@ app.get('/api/comments', async (req, res) => {
       : `SELECT c.*, u.name AS user_name FROM comments c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.created_at DESC`;
     const comments = await db.all(sql, movie ? [movie] : []);
     res.json({ ok: true, comments });
-  } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
+  } catch (e) { console.error('get comments error:', e); res.status(500).json({ ok: false, error: 'Internal server error' }); }
 });
 
-app.post('/api/comments', optionalAuth, async (req, res) => {
+app.post('/api/comments', requireAuth, async (req, res) => {
   try {
     const { post_decoded, movie = null } = req.body ?? {};
     if (!post_decoded?.trim())
       return res.status(400).json({ ok: false, error: 'post_decoded required' });
+    if (post_decoded.trim().length > 2000)
+      return res.status(400).json({ ok: false, error: 'Comment too long (max 2000 characters)' });
 
     const { lastID: id } = await db.run(
       USE_PG
         ? 'INSERT INTO comments (movie, post_decoded, user_id) VALUES (?, ?, ?) RETURNING id'
         : 'INSERT INTO comments (movie, post_decoded, user_id) VALUES (?, ?, ?)',
-      [movie, post_decoded.trim(), req.user?.id ?? null]
+      [movie, post_decoded.trim(), req.user.id]
     );
 
     res.status(201).json({ ok: true, id });
-  } catch (e) { res.status(500).json({ ok: false, error: e.message }); }
+  } catch (e) { console.error('post comment error:', e); res.status(500).json({ ok: false, error: 'Internal server error' }); }
 });
 
 app.delete('/api/comments/:id', requireAuth, async (req, res) => {

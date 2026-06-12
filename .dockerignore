@@ -1,0 +1,10 @@
+node_modules
+*.db
+.env
+.env.*
+batch_input_*.json
+batch_output_*.json
+cast_data_batch*.py
+merge_cast.py
+fetch_backdrops.mjs
+rewrite_content.mjs

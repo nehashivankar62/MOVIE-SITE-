@@ -636,21 +636,54 @@
         }).slice(0, 9);
 
         focusedResultIndex = -1;
+        searchDropdown.innerHTML = '';
         if (!matches.length) {
-            searchDropdown.innerHTML = `<div class="search-no-results">No films found for "${query.toUpperCase()}"</div>`;
+            const noRes = document.createElement('div');
+            noRes.className = 'search-no-results';
+            noRes.textContent = `No films found for "${query.toUpperCase()}"`;
+            searchDropdown.appendChild(noRes);
         } else {
-            searchDropdown.innerHTML = matches.map(mv => `
-                <a class="search-result-item" href="/${mv.slug}">
-                    ${mv.poster
-                        ? `<img class="search-result-poster" src="${mv.poster}" alt="${mv.title}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`
-                        : `<div class="search-result-poster-placeholder">◻</div>`}
-                    <div class="search-result-info">
-                        <div class="search-result-title">${mv.title}</div>
-                        <div class="search-result-meta">${mv.director} &nbsp;·&nbsp; ${mv.year || ''}</div>
-                        <div class="search-result-vibe">${mv.vibeTag || ''}</div>
-                    </div>
-                </a>`).join('') +
-                (matches.length === 9 ? `<div class="search-dropdown-footer">Showing top 9 — refine to narrow results</div>` : '');
+            matches.forEach(mv => {
+                const a = document.createElement('a');
+                a.className = 'search-result-item';
+                a.href = '/' + mv.slug;
+                if (mv.poster) {
+                    const img = document.createElement('img');
+                    img.className = 'search-result-poster';
+                    img.src = mv.poster;
+                    img.alt = mv.title;
+                    img.referrerPolicy = 'no-referrer';
+                    img.onerror = function() { this.style.display = 'none'; };
+                    a.appendChild(img);
+                } else {
+                    const ph = document.createElement('div');
+                    ph.className = 'search-result-poster-placeholder';
+                    ph.textContent = '◻';
+                    a.appendChild(ph);
+                }
+                const info = document.createElement('div');
+                info.className = 'search-result-info';
+                const titleEl = document.createElement('div');
+                titleEl.className = 'search-result-title';
+                titleEl.textContent = mv.title;
+                const metaEl = document.createElement('div');
+                metaEl.className = 'search-result-meta';
+                metaEl.textContent = `${mv.director} · ${mv.year || ''}`;
+                const vibeEl = document.createElement('div');
+                vibeEl.className = 'search-result-vibe';
+                vibeEl.textContent = mv.vibeTag || '';
+                info.appendChild(titleEl);
+                info.appendChild(metaEl);
+                info.appendChild(vibeEl);
+                a.appendChild(info);
+                searchDropdown.appendChild(a);
+            });
+            if (matches.length === 9) {
+                const footer = document.createElement('div');
+                footer.className = 'search-dropdown-footer';
+                footer.textContent = 'Showing top 9 — refine to narrow results';
+                searchDropdown.appendChild(footer);
+            }
         }
         searchDropdown.classList.add('open');
     }
@@ -761,14 +794,38 @@
         if (!saves.length) {
             savedList.innerHTML = '<div class="empty-state">No saved films yet</div>';
         } else {
-            savedList.innerHTML = saves.map(s => `
-                <div style="display:flex;align-items:center;gap:0.75rem;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-                    ${s.poster ? `<img src="${s.poster}" style="width:32px;height:48px;object-fit:cover;flex-shrink:0;opacity:0.8;">` : ''}
-                    <div style="min-width:0;">
-                        <a href="${s.href}" class="panel-nav-link" style="font-size:0.65rem;">${s.title || s.href}<span class="panel-nav-arrow">→</span></a>
-                        ${s.year ? `<div style="font-family:'JetBrains Mono';font-size:0.55rem;opacity:0.4;">${s.year}</div>` : ''}
-                    </div>
-                </div>`).join('');
+            savedList.innerHTML = '';
+            saves.forEach(s => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex;align-items:center;gap:0.75rem;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.06);';
+                if (s.poster) {
+                    const img = document.createElement('img');
+                    img.src = s.poster;
+                    img.style.cssText = 'width:32px;height:48px;object-fit:cover;flex-shrink:0;opacity:0.8;';
+                    row.appendChild(img);
+                }
+                const info = document.createElement('div');
+                info.style.cssText = 'min-width:0;';
+                const a = document.createElement('a');
+                const safeHref = s.href && /^\//.test(s.href) ? s.href : '#';
+                a.href = safeHref;
+                a.className = 'panel-nav-link';
+                a.style.fontSize = '0.65rem';
+                a.textContent = s.title || s.href;
+                const arrow = document.createElement('span');
+                arrow.className = 'panel-nav-arrow';
+                arrow.textContent = '→';
+                a.appendChild(arrow);
+                info.appendChild(a);
+                if (s.year) {
+                    const yr = document.createElement('div');
+                    yr.style.cssText = "font-family:'JetBrains Mono';font-size:0.55rem;opacity:0.4;";
+                    yr.textContent = s.year;
+                    info.appendChild(yr);
+                }
+                row.appendChild(info);
+                savedList.appendChild(row);
+            });
         }
     }
 
